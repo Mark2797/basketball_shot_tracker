@@ -1,0 +1,327 @@
+{
+  "run_status": "complete",
+  "requested_device": "mps",
+  "source_path": "/Users/mengtautsai/Documents/GitHub/basketball_shot_tracker/data/raw/session_01.mp4",
+  "start_time": 0.0,
+  "end_time": null,
+  "versions": {
+    "python": "3.12.16",
+    "ultralytics": "8.4.226",
+    "torch": "2.15.0",
+    "numpy": "2.5.5",
+    "opencv-python": "5.1.0.95",
+    "av": "19.0.2",
+    "lap": "0.5.14",
+    "matplotlib": "3.11.2"
+  },
+  "byte_preflight": "passed",
+  "method_order": [
+    "source_only",
+    "distance_60",
+    "distance_100",
+    "kalman",
+    "bytetrack"
+  ],
+  "input_mode": "fresh_shared_inference",
+  "source_sha256": "1f3bd6c8bf2448b0146c4e0267435a8e0e14e443ee27ca71462cc1e718447322",
+  "metadata": {
+    "source_video": "session_01.mp4",
+    "width": 1920,
+    "height": 1080,
+    "fps": 29.97850565723869,
+    "total_frames": 3537,
+    "duration_seconds": 117.98453333333333,
+    "codec": "h264"
+  },
+  "production_module_sha256": {
+    "video_processor.py": "1ce852b20332d0e4e4b5718675445b4d3c2313f9b11e0d3deb433de0b5d169c0",
+    "object_detector.py": "4e3d3dd695e3ccaa480079814e0883f15e76e5cf108f12e89ac59c550aa3a866",
+    "object_tracker.py": "5b3fa9fff832375fe9f2dad546763d715988794571ad0de14626d8fcbfc9d77c"
+  },
+  "actual_inference_device": "mps",
+  "model_sha256": {
+    "yolo11m.pt": "d5ffc1a674953a08e11a8d21e022781b1b23a19b730afc309290bd9fb5305b95",
+    "basketball_yolov8.pt": "72c1e7c64cc6054db3dc5429385630f81c2136f5935fed546e6887bfe158d306"
+  },
+  "detection_seconds": 305.1513301670002,
+  "raw_cache_sha256": "d49c0b97980f295324fb022ea55c419ebc5cc742e4d89775919adac715c108bb",
+  "detection_configuration": {
+    "person_imgsz": 640,
+    "basketball_imgsz": 1920,
+    "person_conf": 0.5,
+    "ball_conf": 0.15,
+    "hoop_conf": 0.5,
+    "roi_model": "YOLO11m",
+    "roi_imgsz": 640,
+    "roi_conf": 0.15
+  },
+  "frames": 3537,
+  "raw_candidate_frames": 2578,
+  "raw_candidate_coverage": 0.7288662708510036,
+  "person_detected_frames": 3128,
+  "multiple_merged_candidate_frames": 283,
+  "disagreement_frames_any_method": 1062,
+  "methods": {
+    "source_only": {
+      "accepted_frames": 2578,
+      "coverage": 0.7288662708510036,
+      "accepted_when_person_detected": 2503,
+      "coverage_when_person_detected": 0.8001918158567775,
+      "status_counts": {
+        "initialized": 2578,
+        "missing": 959
+      },
+      "rejected_given_candidates": 0.0,
+      "longest_unavailable_gap_frames": 113,
+      "association_seconds": 0.005242540999461198,
+      "association_fps": 674672.8352460219
+    },
+    "distance_60": {
+      "accepted_frames": 2545,
+      "coverage": 0.7195363302233532,
+      "accepted_when_person_detected": 2470,
+      "coverage_when_person_detected": 0.7896419437340153,
+      "status_counts": {
+        "initialized": 20,
+        "tracked": 2525,
+        "missing": 959,
+        "rejected": 33
+      },
+      "rejected_given_candidates": 0.012800620636152055,
+      "longest_unavailable_gap_frames": 113,
+      "association_seconds": 0.011242042000958463,
+      "association_fps": 314622.55697838933
+    },
+    "distance_100": {
+      "accepted_frames": 2561,
+      "coverage": 0.7240599378003958,
+      "accepted_when_person_detected": 2486,
+      "coverage_when_person_detected": 0.7947570332480819,
+      "status_counts": {
+        "initialized": 20,
+        "tracked": 2541,
+        "missing": 959,
+        "rejected": 17
+      },
+      "rejected_given_candidates": 0.0065942591155934835,
+      "longest_unavailable_gap_frames": 113,
+      "association_seconds": 0.011742833999960567,
+      "association_fps": 301204.97317869583
+    },
+    "kalman": {
+      "accepted_frames": 2511,
+      "coverage": 0.7099236641221374,
+      "accepted_when_person_detected": 2436,
+      "coverage_when_person_detected": 0.7787723785166241,
+      "status_counts": {
+        "initialized": 24,
+        "tracked": 2487,
+        "missing": 959,
+        "rejected": 67
+      },
+      "rejected_given_candidates": 0.025989138867339022,
+      "longest_unavailable_gap_frames": 113,
+      "association_seconds": 0.07831729099962104,
+      "association_fps": 45162.44056522735
+    },
+    "bytetrack": {
+      "accepted_frames": 1652,
+      "coverage": 0.4670624823296579,
+      "accepted_when_person_detected": 1619,
+      "coverage_when_person_detected": 0.5175831202046036,
+      "status_counts": {
+        "initialized": 131,
+        "tracked": 1521,
+        "rejected": 926,
+        "missing": 959
+      },
+      "rejected_given_candidates": 0.3591931730023274,
+      "longest_unavailable_gap_frames": 176,
+      "association_seconds": 0.31212212499849556,
+      "association_fps": 11332.102778734601,
+      "selected_distinct_ids": 119,
+      "selected_id_changes": 128,
+      "frames_with_multiple_active_tracks": 74
+    }
+  },
+  "pairwise": [
+    {
+      "method_a": "source_only",
+      "method_b": "distance_60",
+      "same_observation": 2458,
+      "both_unavailable": 959,
+      "a_only": 33,
+      "b_only": 0,
+      "different_observations": 87,
+      "disagreement_frames": 120,
+      "agreement_fraction": 0.9660729431721798
+    },
+    {
+      "method_a": "source_only",
+      "method_b": "distance_100",
+      "same_observation": 2485,
+      "both_unavailable": 959,
+      "a_only": 17,
+      "b_only": 0,
+      "different_observations": 76,
+      "disagreement_frames": 93,
+      "agreement_fraction": 0.9737065309584394
+    },
+    {
+      "method_a": "source_only",
+      "method_b": "kalman",
+      "same_observation": 2424,
+      "both_unavailable": 959,
+      "a_only": 67,
+      "b_only": 0,
+      "different_observations": 87,
+      "disagreement_frames": 154,
+      "agreement_fraction": 0.9564602770709641
+    },
+    {
+      "method_a": "source_only",
+      "method_b": "bytetrack",
+      "same_observation": 1582,
+      "both_unavailable": 959,
+      "a_only": 926,
+      "b_only": 0,
+      "different_observations": 70,
+      "disagreement_frames": 996,
+      "agreement_fraction": 0.7184054283290925
+    },
+    {
+      "method_a": "distance_60",
+      "method_b": "distance_100",
+      "same_observation": 2534,
+      "both_unavailable": 976,
+      "a_only": 0,
+      "b_only": 16,
+      "different_observations": 11,
+      "disagreement_frames": 27,
+      "agreement_fraction": 0.9923664122137404
+    },
+    {
+      "method_a": "distance_60",
+      "method_b": "kalman",
+      "same_observation": 2502,
+      "both_unavailable": 986,
+      "a_only": 40,
+      "b_only": 6,
+      "different_observations": 3,
+      "disagreement_frames": 49,
+      "agreement_fraction": 0.9861464517953068
+    },
+    {
+      "method_a": "distance_60",
+      "method_b": "bytetrack",
+      "same_observation": 1561,
+      "both_unavailable": 972,
+      "a_only": 913,
+      "b_only": 20,
+      "different_observations": 71,
+      "disagreement_frames": 1004,
+      "agreement_fraction": 0.7161436245405711
+    },
+    {
+      "method_a": "distance_100",
+      "method_b": "kalman",
+      "same_observation": 2495,
+      "both_unavailable": 974,
+      "a_only": 52,
+      "b_only": 2,
+      "different_observations": 14,
+      "disagreement_frames": 68,
+      "agreement_fraction": 0.9807746677975686
+    },
+    {
+      "method_a": "distance_100",
+      "method_b": "bytetrack",
+      "same_observation": 1571,
+      "both_unavailable": 964,
+      "a_only": 921,
+      "b_only": 12,
+      "different_observations": 69,
+      "disagreement_frames": 1002,
+      "agreement_fraction": 0.7167090754877015
+    },
+    {
+      "method_a": "kalman",
+      "method_b": "bytetrack",
+      "same_observation": 1552,
+      "both_unavailable": 992,
+      "a_only": 893,
+      "b_only": 34,
+      "different_observations": 66,
+      "disagreement_frames": 993,
+      "agreement_fraction": 0.719253604749788
+    }
+  ],
+  "evaluation_note": "Coverage/agreement are not accuracy. Review candidate IDs against the source video; shared errors are possible.",
+  "configurations": {
+    "source_only": {
+      "association": "source count, then person distance; independent frames"
+    },
+    "distance_60": {
+      "reference_px_per_frame": 60,
+      "speed_px_per_second": 1800.0,
+      "max_missing_seconds": 0.3333333333333333
+    },
+    "distance_100": {
+      "reference_px_per_frame": 100,
+      "speed_px_per_second": 3000.0,
+      "max_missing_seconds": 0.3333333333333333
+    },
+    "kalman": {
+      "hoop_smooth_seconds": 0.16666666666666666,
+      "hoop_max_missing_seconds": 0.16666666666666666,
+      "hoop_max_distance": 60.0,
+      "ball_duplicate_iou": 0.5,
+      "ball_duplicate_normalized_distance": 0.4,
+      "ball_duplicate_size_similarity": 0.6,
+      "ball_measurement_std": 0.003,
+      "ball_accel_noise": 1.0,
+      "ball_initial_velocity_std": 0.8,
+      "ball_gate_d2": 11.83,
+      "ball_max_missing_seconds": 0.3333333333333333,
+      "ball_association": "source_first_kalman",
+      "ball_coordinate_normalization": "image_diagonal"
+    },
+    "bytetrack": {
+      "tracker_type": "bytetrack",
+      "track_high_thresh": 0.25,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.25,
+      "track_buffer": 10,
+      "match_thresh": 0.8,
+      "fuse_score": true,
+      "constructor_frame_rate": null,
+      "effective_lost_buffer_frames": 10,
+      "score_aggregation": "max member confidence (uncalibrated heuristic)",
+      "selection": "retain selected ID while available; otherwise source count, person distance, ID",
+      "output_bbox": "original merged observation, not filtered track box",
+      "timing": "one tracker update per source frame; nominal FPS for buffer"
+    }
+  },
+  "merge_seconds": 0.024830000000292785,
+  "merged_cache_sha256": "736562bf7a52134091f763be1bcd3abecffcbac43f69f6f6674a0160666b2054",
+  "production_kalman_regression": "passed",
+  "cache_validation": "passed",
+  "timing_note": "Association timing excludes shared merging, detector, encoding, and regression check.",
+  "diagnostic_video": {
+    "decoded_frames": 3537,
+    "size_bytes": 81298442,
+    "fps": 29.97850566037736,
+    "width": 3840,
+    "height": 1572,
+    "codec": "h264",
+    "crf": 20,
+    "preset": "fast",
+    "maxrate_bps": 5492245,
+    "render_attempts": 1,
+    "size_limit_bytes": 90000000,
+    "panel_max_width": 1280,
+    "layout": "3 columns x 2 rows"
+  },
+  "render_and_verify_seconds": 89.90210837500126,
+  "total_seconds": 398.0240396249992
+}

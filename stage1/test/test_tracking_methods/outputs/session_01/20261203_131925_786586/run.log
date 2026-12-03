@@ -1,0 +1,32 @@
+2026-12-03 13:19:25,791 | INFO | Output: /Users/mengtautsai/Documents/GitHub/basketball_shot_tracker/stage1/test/test_tracking_methods/outputs/session_01/20261203_131925_786586
+2026-12-03 13:19:26,681 | INFO | ByteTrack API preflight passed
+2026-12-03 13:24:32,536 | INFO | source_only: 2578/3537 accepted in 0.005s
+2026-12-03 13:24:32,554 | INFO | distance_60: 2545/3537 accepted in 0.011s
+2026-12-03 13:24:32,573 | INFO | distance_100: 2561/3537 accepted in 0.012s
+2026-12-03 13:24:32,659 | INFO | kalman: 2511/3537 accepted in 0.078s
+2026-12-03 13:24:32,981 | INFO | bytetrack: 1652/3537 accepted in 0.312s
+2026-12-03 13:24:33,907 | INFO | Encoding comparison (attempt 1), cap 5.49 Mbps
+2026-12-03 13:24:37,221 | INFO | Rendered 150/3537 frames
+2026-12-03 13:24:40,744 | INFO | Rendered 300/3537 frames
+2026-12-03 13:24:44,365 | INFO | Rendered 450/3537 frames
+2026-12-03 13:24:47,497 | INFO | Rendered 600/3537 frames
+2026-12-03 13:24:51,349 | INFO | Rendered 750/3537 frames
+2026-12-03 13:24:55,009 | INFO | Rendered 900/3537 frames
+2026-12-03 13:24:58,549 | INFO | Rendered 1050/3537 frames
+2026-12-03 13:25:02,486 | INFO | Rendered 1200/3537 frames
+2026-12-03 13:25:05,824 | INFO | Rendered 1350/3537 frames
+2026-12-03 13:25:09,434 | INFO | Rendered 1500/3537 frames
+2026-12-03 13:25:12,874 | INFO | Rendered 1650/3537 frames
+2026-12-03 13:25:16,324 | INFO | Rendered 1800/3537 frames
+2026-12-03 13:25:19,751 | INFO | Rendered 1950/3537 frames
+2026-12-03 13:25:23,161 | INFO | Rendered 2100/3537 frames
+2026-12-03 13:25:26,872 | INFO | Rendered 2250/3537 frames
+2026-12-03 13:25:30,235 | INFO | Rendered 2400/3537 frames
+2026-12-03 13:25:33,773 | INFO | Rendered 2550/3537 frames
+2026-12-03 13:25:37,228 | INFO | Rendered 2700/3537 frames
+2026-12-03 13:25:40,776 | INFO | Rendered 2850/3537 frames
+2026-12-03 13:25:44,526 | INFO | Rendered 3000/3537 frames
+2026-12-03 13:25:47,808 | INFO | Rendered 3150/3537 frames
+2026-12-03 13:25:52,039 | INFO | Rendered 3300/3537 frames
+2026-12-03 13:25:55,667 | INFO | Rendered 3450/3537 frames
+2026-12-03 13:26:03,810 | INFO | Complete: /Users/mengtautsai/Documents/GitHub/basketball_shot_tracker/stage1/test/test_tracking_methods/outputs/session_01/20261203_131925_786586 | 1062 disagreement frames

@@ -1,0 +1,11 @@
+method_a,method_b,same_observation,both_unavailable,a_only,b_only,different_observations,disagreement_frames,agreement_fraction
+source_only,distance_60,2458,959,33,0,87,120,0.9660729431721798
+source_only,distance_100,2485,959,17,0,76,93,0.9737065309584394
+source_only,kalman,2424,959,67,0,87,154,0.9564602770709641
+source_only,bytetrack,1582,959,926,0,70,996,0.7184054283290925
+distance_60,distance_100,2534,976,0,16,11,27,0.9923664122137404
+distance_60,kalman,2502,986,40,6,3,49,0.9861464517953068
+distance_60,bytetrack,1561,972,913,20,71,1004,0.7161436245405711
+distance_100,kalman,2495,974,52,2,14,68,0.9807746677975686
+distance_100,bytetrack,1571,964,921,12,69,1002,0.7167090754877015
+kalman,bytetrack,1552,992,893,34,66,993,0.719253604749788

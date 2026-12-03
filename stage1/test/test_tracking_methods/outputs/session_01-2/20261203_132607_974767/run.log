@@ -1,0 +1,20 @@
+2026-12-03 13:26:07,980 | INFO | Output: /Users/mengtautsai/Documents/GitHub/basketball_shot_tracker/stage1/test/test_tracking_methods/outputs/session_01-2/20261203_132607_974767
+2026-12-03 13:26:08,479 | INFO | ByteTrack API preflight passed
+2026-12-03 13:28:40,846 | INFO | source_only: 1176/1688 accepted in 0.002s
+2026-12-03 13:28:40,854 | INFO | distance_60: 1171/1688 accepted in 0.005s
+2026-12-03 13:28:40,862 | INFO | distance_100: 1173/1688 accepted in 0.005s
+2026-12-03 13:28:40,896 | INFO | kalman: 1169/1688 accepted in 0.031s
+2026-12-03 13:28:41,016 | INFO | bytetrack: 740/1688 accepted in 0.116s
+2026-12-03 13:28:41,561 | INFO | Encoding comparison (attempt 1), cap 11.51 Mbps
+2026-12-03 13:28:45,191 | INFO | Rendered 150/1688 frames
+2026-12-03 13:28:49,506 | INFO | Rendered 300/1688 frames
+2026-12-03 13:28:54,416 | INFO | Rendered 450/1688 frames
+2026-12-03 13:28:58,799 | INFO | Rendered 600/1688 frames
+2026-12-03 13:29:02,987 | INFO | Rendered 750/1688 frames
+2026-12-03 13:29:07,489 | INFO | Rendered 900/1688 frames
+2026-12-03 13:29:11,909 | INFO | Rendered 1050/1688 frames
+2026-12-03 13:29:16,037 | INFO | Rendered 1200/1688 frames
+2026-12-03 13:29:20,571 | INFO | Rendered 1350/1688 frames
+2026-12-03 13:29:24,976 | INFO | Rendered 1500/1688 frames
+2026-12-03 13:29:29,486 | INFO | Rendered 1650/1688 frames
+2026-12-03 13:29:35,880 | INFO | Complete: /Users/mengtautsai/Documents/GitHub/basketball_shot_tracker/stage1/test/test_tracking_methods/outputs/session_01-2/20261203_132607_974767 | 447 disagreement frames
