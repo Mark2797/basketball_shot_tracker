@@ -1,0 +1,903 @@
+{
+  "run_status": "complete",
+  "source_path": "/Users/mengtautsai/Documents/GitHub/basketball_shot_tracker/data/raw/session_01-2.mp4",
+  "requested_start": 0.0,
+  "requested_end": null,
+  "requested_device": "mps",
+  "diagnostic_video_configuration": {
+    "codec": "h264",
+    "encoder": "libx264",
+    "crf": 20,
+    "preset": "fast",
+    "pixel_format": "yuv420p",
+    "size_limit_bytes": 90000000,
+    "comparison_panel_max_width": 1280,
+    "tracked_video_resolution": "source_with_header",
+    "rate_headroom": 0.9,
+    "max_attempts": 3
+  },
+  "frames": 1688,
+  "first_frame": 0,
+  "last_frame": 1687,
+  "first_timestamp": 0.0,
+  "last_timestamp": 56.289566666666666,
+  "raw_detection_counts": {
+    "persons": 1451,
+    "primary_balls": 994,
+    "fallback_balls": 613,
+    "hoops": 1685,
+    "roi_balls": 708
+  },
+  "raw_detection_coverage": {
+    "persons": 0.8595971563981043,
+    "primary_balls": 0.5799763033175356,
+    "fallback_balls": 0.3590047393364929,
+    "hoops": 0.9982227488151659,
+    "roi_balls": 0.4152843601895735
+  },
+  "raw_ball_candidate_frames": 1176,
+  "raw_ball_candidate_coverage": 0.6966824644549763,
+  "person_coverage": 0.8595971563981043,
+  "hoop_coverage": 1.0,
+  "hoop_status_counts": {
+    "smoothed": 1685,
+    "fallback": 3
+  },
+  "ball_status_counts": {
+    "initialized": 12,
+    "tracked": 1157,
+    "rejected": 7,
+    "missing": 512
+  },
+  "accepted_ball_frames": 1169,
+  "ball_tracking_coverage": 0.6925355450236966,
+  "rejected_frame_ids": [
+    262,
+    275,
+    657,
+    659,
+    759,
+    760,
+    985
+  ],
+  "initialization_frame_ids": [
+    0,
+    90,
+    276,
+    641,
+    651,
+    715,
+    883,
+    970,
+    1038,
+    1075,
+    1120,
+    1347
+  ],
+  "longest_raw_ball_gap_frames": 139,
+  "longest_tracked_ball_gap_frames": 139,
+  "raw_ball_missing_ranges": [
+    {
+      "first_frame": 21,
+      "last_frame": 21,
+      "start_timestamp": 0.7007,
+      "last_timestamp": 0.7007,
+      "frames": 1
+    },
+    {
+      "first_frame": 25,
+      "last_frame": 25,
+      "start_timestamp": 0.8341666666666666,
+      "last_timestamp": 0.8341666666666666,
+      "frames": 1
+    },
+    {
+      "first_frame": 60,
+      "last_frame": 60,
+      "start_timestamp": 2.002,
+      "last_timestamp": 2.002,
+      "frames": 1
+    },
+    {
+      "first_frame": 72,
+      "last_frame": 89,
+      "start_timestamp": 2.4024,
+      "last_timestamp": 2.9696333333333333,
+      "frames": 18
+    },
+    {
+      "first_frame": 96,
+      "last_frame": 99,
+      "start_timestamp": 3.2032,
+      "last_timestamp": 3.3033,
+      "frames": 4
+    },
+    {
+      "first_frame": 246,
+      "last_frame": 246,
+      "start_timestamp": 8.2082,
+      "last_timestamp": 8.2082,
+      "frames": 1
+    },
+    {
+      "first_frame": 261,
+      "last_frame": 261,
+      "start_timestamp": 8.7087,
+      "last_timestamp": 8.7087,
+      "frames": 1
+    },
+    {
+      "first_frame": 263,
+      "last_frame": 265,
+      "start_timestamp": 8.775433333333334,
+      "last_timestamp": 8.842166666666667,
+      "frames": 3
+    },
+    {
+      "first_frame": 267,
+      "last_frame": 274,
+      "start_timestamp": 8.9089,
+      "last_timestamp": 9.142466666666667,
+      "frames": 8
+    },
+    {
+      "first_frame": 310,
+      "last_frame": 310,
+      "start_timestamp": 10.343666666666667,
+      "last_timestamp": 10.343666666666667,
+      "frames": 1
+    },
+    {
+      "first_frame": 363,
+      "last_frame": 365,
+      "start_timestamp": 12.1121,
+      "last_timestamp": 12.178833333333333,
+      "frames": 3
+    },
+    {
+      "first_frame": 367,
+      "last_frame": 370,
+      "start_timestamp": 12.245566666666667,
+      "last_timestamp": 12.345666666666666,
+      "frames": 4
+    },
+    {
+      "first_frame": 375,
+      "last_frame": 376,
+      "start_timestamp": 12.5125,
+      "last_timestamp": 12.545866666666667,
+      "frames": 2
+    },
+    {
+      "first_frame": 380,
+      "last_frame": 384,
+      "start_timestamp": 12.679333333333334,
+      "last_timestamp": 12.8128,
+      "frames": 5
+    },
+    {
+      "first_frame": 410,
+      "last_frame": 410,
+      "start_timestamp": 13.680333333333333,
+      "last_timestamp": 13.680333333333333,
+      "frames": 1
+    },
+    {
+      "first_frame": 502,
+      "last_frame": 640,
+      "start_timestamp": 16.750066666666665,
+      "last_timestamp": 21.354666666666667,
+      "frames": 139
+    },
+    {
+      "first_frame": 642,
+      "last_frame": 650,
+      "start_timestamp": 21.4214,
+      "last_timestamp": 21.688333333333333,
+      "frames": 9
+    },
+    {
+      "first_frame": 653,
+      "last_frame": 655,
+      "start_timestamp": 21.788433333333334,
+      "last_timestamp": 21.855166666666666,
+      "frames": 3
+    },
+    {
+      "first_frame": 694,
+      "last_frame": 714,
+      "start_timestamp": 23.156466666666667,
+      "last_timestamp": 23.8238,
+      "frames": 21
+    },
+    {
+      "first_frame": 754,
+      "last_frame": 754,
+      "start_timestamp": 25.158466666666666,
+      "last_timestamp": 25.158466666666666,
+      "frames": 1
+    },
+    {
+      "first_frame": 764,
+      "last_frame": 764,
+      "start_timestamp": 25.492133333333335,
+      "last_timestamp": 25.492133333333335,
+      "frames": 1
+    },
+    {
+      "first_frame": 767,
+      "last_frame": 767,
+      "start_timestamp": 25.592233333333333,
+      "last_timestamp": 25.592233333333333,
+      "frames": 1
+    },
+    {
+      "first_frame": 774,
+      "last_frame": 774,
+      "start_timestamp": 25.8258,
+      "last_timestamp": 25.8258,
+      "frames": 1
+    },
+    {
+      "first_frame": 827,
+      "last_frame": 882,
+      "start_timestamp": 27.59423333333333,
+      "last_timestamp": 29.4294,
+      "frames": 56
+    },
+    {
+      "first_frame": 884,
+      "last_frame": 969,
+      "start_timestamp": 29.496133333333333,
+      "last_timestamp": 32.3323,
+      "frames": 86
+    },
+    {
+      "first_frame": 987,
+      "last_frame": 988,
+      "start_timestamp": 32.9329,
+      "last_timestamp": 32.96626666666667,
+      "frames": 2
+    },
+    {
+      "first_frame": 993,
+      "last_frame": 996,
+      "start_timestamp": 33.1331,
+      "last_timestamp": 33.2332,
+      "frames": 4
+    },
+    {
+      "first_frame": 998,
+      "last_frame": 999,
+      "start_timestamp": 33.299933333333335,
+      "last_timestamp": 33.3333,
+      "frames": 2
+    },
+    {
+      "first_frame": 1018,
+      "last_frame": 1019,
+      "start_timestamp": 33.96726666666667,
+      "last_timestamp": 34.00063333333333,
+      "frames": 2
+    },
+    {
+      "first_frame": 1021,
+      "last_frame": 1037,
+      "start_timestamp": 34.067366666666665,
+      "last_timestamp": 34.60123333333333,
+      "frames": 17
+    },
+    {
+      "first_frame": 1040,
+      "last_frame": 1047,
+      "start_timestamp": 34.70133333333333,
+      "last_timestamp": 34.9349,
+      "frames": 8
+    },
+    {
+      "first_frame": 1049,
+      "last_frame": 1050,
+      "start_timestamp": 35.00163333333333,
+      "last_timestamp": 35.035,
+      "frames": 2
+    },
+    {
+      "first_frame": 1055,
+      "last_frame": 1074,
+      "start_timestamp": 35.20183333333333,
+      "last_timestamp": 35.8358,
+      "frames": 20
+    },
+    {
+      "first_frame": 1111,
+      "last_frame": 1119,
+      "start_timestamp": 37.070366666666665,
+      "last_timestamp": 37.3373,
+      "frames": 9
+    },
+    {
+      "first_frame": 1138,
+      "last_frame": 1140,
+      "start_timestamp": 37.971266666666665,
+      "last_timestamp": 38.038,
+      "frames": 3
+    },
+    {
+      "first_frame": 1225,
+      "last_frame": 1225,
+      "start_timestamp": 40.87416666666667,
+      "last_timestamp": 40.87416666666667,
+      "frames": 1
+    },
+    {
+      "first_frame": 1233,
+      "last_frame": 1234,
+      "start_timestamp": 41.1411,
+      "last_timestamp": 41.17446666666667,
+      "frames": 2
+    },
+    {
+      "first_frame": 1335,
+      "last_frame": 1346,
+      "start_timestamp": 44.5445,
+      "last_timestamp": 44.91153333333333,
+      "frames": 12
+    },
+    {
+      "first_frame": 1369,
+      "last_frame": 1374,
+      "start_timestamp": 45.67896666666667,
+      "last_timestamp": 45.8458,
+      "frames": 6
+    },
+    {
+      "first_frame": 1376,
+      "last_frame": 1380,
+      "start_timestamp": 45.912533333333336,
+      "last_timestamp": 46.046,
+      "frames": 5
+    },
+    {
+      "first_frame": 1387,
+      "last_frame": 1388,
+      "start_timestamp": 46.27956666666667,
+      "last_timestamp": 46.31293333333333,
+      "frames": 2
+    },
+    {
+      "first_frame": 1410,
+      "last_frame": 1411,
+      "start_timestamp": 47.047,
+      "last_timestamp": 47.08036666666667,
+      "frames": 2
+    },
+    {
+      "first_frame": 1421,
+      "last_frame": 1421,
+      "start_timestamp": 47.414033333333336,
+      "last_timestamp": 47.414033333333336,
+      "frames": 1
+    },
+    {
+      "first_frame": 1426,
+      "last_frame": 1426,
+      "start_timestamp": 47.580866666666665,
+      "last_timestamp": 47.580866666666665,
+      "frames": 1
+    },
+    {
+      "first_frame": 1432,
+      "last_frame": 1439,
+      "start_timestamp": 47.78106666666667,
+      "last_timestamp": 48.014633333333336,
+      "frames": 8
+    },
+    {
+      "first_frame": 1467,
+      "last_frame": 1468,
+      "start_timestamp": 48.9489,
+      "last_timestamp": 48.98226666666667,
+      "frames": 2
+    },
+    {
+      "first_frame": 1475,
+      "last_frame": 1478,
+      "start_timestamp": 49.215833333333336,
+      "last_timestamp": 49.315933333333334,
+      "frames": 4
+    },
+    {
+      "first_frame": 1485,
+      "last_frame": 1490,
+      "start_timestamp": 49.5495,
+      "last_timestamp": 49.71633333333333,
+      "frames": 6
+    },
+    {
+      "first_frame": 1514,
+      "last_frame": 1518,
+      "start_timestamp": 50.517133333333334,
+      "last_timestamp": 50.6506,
+      "frames": 5
+    },
+    {
+      "first_frame": 1520,
+      "last_frame": 1520,
+      "start_timestamp": 50.717333333333336,
+      "last_timestamp": 50.717333333333336,
+      "frames": 1
+    },
+    {
+      "first_frame": 1577,
+      "last_frame": 1577,
+      "start_timestamp": 52.619233333333334,
+      "last_timestamp": 52.619233333333334,
+      "frames": 1
+    },
+    {
+      "first_frame": 1676,
+      "last_frame": 1687,
+      "start_timestamp": 55.922533333333334,
+      "last_timestamp": 56.289566666666666,
+      "frames": 12
+    }
+  ],
+  "tracked_ball_unavailable_ranges": [
+    {
+      "first_frame": 21,
+      "last_frame": 21,
+      "start_timestamp": 0.7007,
+      "last_timestamp": 0.7007,
+      "frames": 1
+    },
+    {
+      "first_frame": 25,
+      "last_frame": 25,
+      "start_timestamp": 0.8341666666666666,
+      "last_timestamp": 0.8341666666666666,
+      "frames": 1
+    },
+    {
+      "first_frame": 60,
+      "last_frame": 60,
+      "start_timestamp": 2.002,
+      "last_timestamp": 2.002,
+      "frames": 1
+    },
+    {
+      "first_frame": 72,
+      "last_frame": 89,
+      "start_timestamp": 2.4024,
+      "last_timestamp": 2.9696333333333333,
+      "frames": 18
+    },
+    {
+      "first_frame": 96,
+      "last_frame": 99,
+      "start_timestamp": 3.2032,
+      "last_timestamp": 3.3033,
+      "frames": 4
+    },
+    {
+      "first_frame": 246,
+      "last_frame": 246,
+      "start_timestamp": 8.2082,
+      "last_timestamp": 8.2082,
+      "frames": 1
+    },
+    {
+      "first_frame": 261,
+      "last_frame": 265,
+      "start_timestamp": 8.7087,
+      "last_timestamp": 8.842166666666667,
+      "frames": 5
+    },
+    {
+      "first_frame": 267,
+      "last_frame": 275,
+      "start_timestamp": 8.9089,
+      "last_timestamp": 9.175833333333333,
+      "frames": 9
+    },
+    {
+      "first_frame": 310,
+      "last_frame": 310,
+      "start_timestamp": 10.343666666666667,
+      "last_timestamp": 10.343666666666667,
+      "frames": 1
+    },
+    {
+      "first_frame": 363,
+      "last_frame": 365,
+      "start_timestamp": 12.1121,
+      "last_timestamp": 12.178833333333333,
+      "frames": 3
+    },
+    {
+      "first_frame": 367,
+      "last_frame": 370,
+      "start_timestamp": 12.245566666666667,
+      "last_timestamp": 12.345666666666666,
+      "frames": 4
+    },
+    {
+      "first_frame": 375,
+      "last_frame": 376,
+      "start_timestamp": 12.5125,
+      "last_timestamp": 12.545866666666667,
+      "frames": 2
+    },
+    {
+      "first_frame": 380,
+      "last_frame": 384,
+      "start_timestamp": 12.679333333333334,
+      "last_timestamp": 12.8128,
+      "frames": 5
+    },
+    {
+      "first_frame": 410,
+      "last_frame": 410,
+      "start_timestamp": 13.680333333333333,
+      "last_timestamp": 13.680333333333333,
+      "frames": 1
+    },
+    {
+      "first_frame": 502,
+      "last_frame": 640,
+      "start_timestamp": 16.750066666666665,
+      "last_timestamp": 21.354666666666667,
+      "frames": 139
+    },
+    {
+      "first_frame": 642,
+      "last_frame": 650,
+      "start_timestamp": 21.4214,
+      "last_timestamp": 21.688333333333333,
+      "frames": 9
+    },
+    {
+      "first_frame": 653,
+      "last_frame": 655,
+      "start_timestamp": 21.788433333333334,
+      "last_timestamp": 21.855166666666666,
+      "frames": 3
+    },
+    {
+      "first_frame": 657,
+      "last_frame": 657,
+      "start_timestamp": 21.9219,
+      "last_timestamp": 21.9219,
+      "frames": 1
+    },
+    {
+      "first_frame": 659,
+      "last_frame": 659,
+      "start_timestamp": 21.988633333333333,
+      "last_timestamp": 21.988633333333333,
+      "frames": 1
+    },
+    {
+      "first_frame": 694,
+      "last_frame": 714,
+      "start_timestamp": 23.156466666666667,
+      "last_timestamp": 23.8238,
+      "frames": 21
+    },
+    {
+      "first_frame": 754,
+      "last_frame": 754,
+      "start_timestamp": 25.158466666666666,
+      "last_timestamp": 25.158466666666666,
+      "frames": 1
+    },
+    {
+      "first_frame": 759,
+      "last_frame": 760,
+      "start_timestamp": 25.3253,
+      "last_timestamp": 25.358666666666668,
+      "frames": 2
+    },
+    {
+      "first_frame": 764,
+      "last_frame": 764,
+      "start_timestamp": 25.492133333333335,
+      "last_timestamp": 25.492133333333335,
+      "frames": 1
+    },
+    {
+      "first_frame": 767,
+      "last_frame": 767,
+      "start_timestamp": 25.592233333333333,
+      "last_timestamp": 25.592233333333333,
+      "frames": 1
+    },
+    {
+      "first_frame": 774,
+      "last_frame": 774,
+      "start_timestamp": 25.8258,
+      "last_timestamp": 25.8258,
+      "frames": 1
+    },
+    {
+      "first_frame": 827,
+      "last_frame": 882,
+      "start_timestamp": 27.59423333333333,
+      "last_timestamp": 29.4294,
+      "frames": 56
+    },
+    {
+      "first_frame": 884,
+      "last_frame": 969,
+      "start_timestamp": 29.496133333333333,
+      "last_timestamp": 32.3323,
+      "frames": 86
+    },
+    {
+      "first_frame": 985,
+      "last_frame": 985,
+      "start_timestamp": 32.866166666666665,
+      "last_timestamp": 32.866166666666665,
+      "frames": 1
+    },
+    {
+      "first_frame": 987,
+      "last_frame": 988,
+      "start_timestamp": 32.9329,
+      "last_timestamp": 32.96626666666667,
+      "frames": 2
+    },
+    {
+      "first_frame": 993,
+      "last_frame": 996,
+      "start_timestamp": 33.1331,
+      "last_timestamp": 33.2332,
+      "frames": 4
+    },
+    {
+      "first_frame": 998,
+      "last_frame": 999,
+      "start_timestamp": 33.299933333333335,
+      "last_timestamp": 33.3333,
+      "frames": 2
+    },
+    {
+      "first_frame": 1018,
+      "last_frame": 1019,
+      "start_timestamp": 33.96726666666667,
+      "last_timestamp": 34.00063333333333,
+      "frames": 2
+    },
+    {
+      "first_frame": 1021,
+      "last_frame": 1037,
+      "start_timestamp": 34.067366666666665,
+      "last_timestamp": 34.60123333333333,
+      "frames": 17
+    },
+    {
+      "first_frame": 1040,
+      "last_frame": 1047,
+      "start_timestamp": 34.70133333333333,
+      "last_timestamp": 34.9349,
+      "frames": 8
+    },
+    {
+      "first_frame": 1049,
+      "last_frame": 1050,
+      "start_timestamp": 35.00163333333333,
+      "last_timestamp": 35.035,
+      "frames": 2
+    },
+    {
+      "first_frame": 1055,
+      "last_frame": 1074,
+      "start_timestamp": 35.20183333333333,
+      "last_timestamp": 35.8358,
+      "frames": 20
+    },
+    {
+      "first_frame": 1111,
+      "last_frame": 1119,
+      "start_timestamp": 37.070366666666665,
+      "last_timestamp": 37.3373,
+      "frames": 9
+    },
+    {
+      "first_frame": 1138,
+      "last_frame": 1140,
+      "start_timestamp": 37.971266666666665,
+      "last_timestamp": 38.038,
+      "frames": 3
+    },
+    {
+      "first_frame": 1225,
+      "last_frame": 1225,
+      "start_timestamp": 40.87416666666667,
+      "last_timestamp": 40.87416666666667,
+      "frames": 1
+    },
+    {
+      "first_frame": 1233,
+      "last_frame": 1234,
+      "start_timestamp": 41.1411,
+      "last_timestamp": 41.17446666666667,
+      "frames": 2
+    },
+    {
+      "first_frame": 1335,
+      "last_frame": 1346,
+      "start_timestamp": 44.5445,
+      "last_timestamp": 44.91153333333333,
+      "frames": 12
+    },
+    {
+      "first_frame": 1369,
+      "last_frame": 1374,
+      "start_timestamp": 45.67896666666667,
+      "last_timestamp": 45.8458,
+      "frames": 6
+    },
+    {
+      "first_frame": 1376,
+      "last_frame": 1380,
+      "start_timestamp": 45.912533333333336,
+      "last_timestamp": 46.046,
+      "frames": 5
+    },
+    {
+      "first_frame": 1387,
+      "last_frame": 1388,
+      "start_timestamp": 46.27956666666667,
+      "last_timestamp": 46.31293333333333,
+      "frames": 2
+    },
+    {
+      "first_frame": 1410,
+      "last_frame": 1411,
+      "start_timestamp": 47.047,
+      "last_timestamp": 47.08036666666667,
+      "frames": 2
+    },
+    {
+      "first_frame": 1421,
+      "last_frame": 1421,
+      "start_timestamp": 47.414033333333336,
+      "last_timestamp": 47.414033333333336,
+      "frames": 1
+    },
+    {
+      "first_frame": 1426,
+      "last_frame": 1426,
+      "start_timestamp": 47.580866666666665,
+      "last_timestamp": 47.580866666666665,
+      "frames": 1
+    },
+    {
+      "first_frame": 1432,
+      "last_frame": 1439,
+      "start_timestamp": 47.78106666666667,
+      "last_timestamp": 48.014633333333336,
+      "frames": 8
+    },
+    {
+      "first_frame": 1467,
+      "last_frame": 1468,
+      "start_timestamp": 48.9489,
+      "last_timestamp": 48.98226666666667,
+      "frames": 2
+    },
+    {
+      "first_frame": 1475,
+      "last_frame": 1478,
+      "start_timestamp": 49.215833333333336,
+      "last_timestamp": 49.315933333333334,
+      "frames": 4
+    },
+    {
+      "first_frame": 1485,
+      "last_frame": 1490,
+      "start_timestamp": 49.5495,
+      "last_timestamp": 49.71633333333333,
+      "frames": 6
+    },
+    {
+      "first_frame": 1514,
+      "last_frame": 1518,
+      "start_timestamp": 50.517133333333334,
+      "last_timestamp": 50.6506,
+      "frames": 5
+    },
+    {
+      "first_frame": 1520,
+      "last_frame": 1520,
+      "start_timestamp": 50.717333333333336,
+      "last_timestamp": 50.717333333333336,
+      "frames": 1
+    },
+    {
+      "first_frame": 1577,
+      "last_frame": 1577,
+      "start_timestamp": 52.619233333333334,
+      "last_timestamp": 52.619233333333334,
+      "frames": 1
+    },
+    {
+      "first_frame": 1676,
+      "last_frame": 1687,
+      "start_timestamp": 55.922533333333334,
+      "last_timestamp": 56.289566666666666,
+      "frames": 12
+    }
+  ],
+  "note": "Coverage is not accuracy; no human ground truth is used.",
+  "metadata": {
+    "source_video": "session_01-2.mp4",
+    "width": 1920,
+    "height": 1080,
+    "fps": 29.98779525157711,
+    "total_frames": 1688,
+    "duration_seconds": 56.289566666666666,
+    "codec": "h264"
+  },
+  "device": "mps",
+  "detection_configuration": {
+    "person_imgsz": 640,
+    "basketball_imgsz": 1920,
+    "person_conf": 0.5,
+    "ball_conf": 0.15,
+    "hoop_conf": 0.5,
+    "roi_model": "YOLO11m",
+    "roi_imgsz": 640,
+    "roi_conf": 0.15
+  },
+  "tracking_configuration": {
+    "hoop_smooth_seconds": 0.16666666666666666,
+    "hoop_max_missing_seconds": 0.16666666666666666,
+    "hoop_max_distance": 60.0,
+    "ball_duplicate_iou": 0.5,
+    "ball_duplicate_normalized_distance": 0.4,
+    "ball_duplicate_size_similarity": 0.6,
+    "ball_measurement_std": 0.003,
+    "ball_accel_noise": 1.0,
+    "ball_initial_velocity_std": 0.8,
+    "ball_gate_d2": 11.83,
+    "ball_max_missing_seconds": 0.3333333333333333,
+    "ball_association": "source_first_kalman",
+    "ball_coordinate_normalization": "image_diagonal"
+  },
+  "detection_seconds": 142.7744966250002,
+  "tracking_seconds": 0.09916641700056061,
+  "detection_fps": 11.822839792134323,
+  "tracking_fps": 17021.891594514876,
+  "cache_validation": "passed",
+  "diagnostic_videos": {
+    "detection_vs_tracking.mp4": {
+      "decoded_frames": 1688,
+      "size_bytes": 17196807,
+      "fps": 29.987795251684982,
+      "width": 2560,
+      "height": 786,
+      "codec": "h264",
+      "crf": 20,
+      "preset": "fast",
+      "maxrate_bps": 11511902,
+      "render_attempts": 1,
+      "size_limit_bytes": 90000000
+    },
+    "tracked_video.mp4": {
+      "decoded_frames": 1688,
+      "size_bytes": 24431566,
+      "fps": 29.987795251684982,
+      "width": 1920,
+      "height": 1146,
+      "codec": "h264",
+      "crf": 20,
+      "preset": "fast",
+      "maxrate_bps": 11511902,
+      "render_attempts": 1,
+      "size_limit_bytes": 90000000
+    }
+  },
+  "video_render_and_verify_seconds": 26.91764887499994,
+  "total_seconds": 170.81776424999953
+}

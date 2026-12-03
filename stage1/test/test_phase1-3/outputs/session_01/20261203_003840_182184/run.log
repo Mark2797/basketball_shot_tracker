@@ -1,0 +1,38 @@
+2026-12-03 00:38:40,182 | INFO | Output: /Users/mengtautsai/Documents/GitHub/basketball_shot_tracker/stage1/test/test_phase1-3/outputs/session_01/20261203_003840_182184
+2026-12-03 00:38:40,197 | INFO | Video metadata: {'source_video': 'session_01.mp4', 'width': 1920, 'height': 1080, 'fps': 29.97850565723869, 'total_frames': 3537, 'duration_seconds': 117.98453333333333, 'codec': 'h264'}
+2026-12-03 00:38:40,976 | INFO | Detector device: mps
+2026-12-03 00:43:39,345 | INFO | Detection complete: 3537 frames in 298.295s
+2026-12-03 00:43:39,666 | INFO | Tracking complete: 0.147s; alignment and round-trip passed
+2026-12-03 00:43:40,003 | INFO | Encoding detection_vs_tracking.mp4: H.264 CRF 20, cap 5.49 Mbps (attempt 1)
+2026-12-03 00:43:40,003 | INFO | Encoding tracked_video.mp4: H.264 CRF 20, cap 5.49 Mbps (attempt 1)
+2026-12-03 00:43:42,115 | INFO | Rendered 150/3537 frames
+2026-12-03 00:43:44,128 | INFO | Rendered 300/3537 frames
+2026-12-03 00:43:46,213 | INFO | Rendered 450/3537 frames
+2026-12-03 00:43:48,286 | INFO | Rendered 600/3537 frames
+2026-12-03 00:43:50,348 | INFO | Rendered 750/3537 frames
+2026-12-03 00:43:52,527 | INFO | Rendered 900/3537 frames
+2026-12-03 00:43:54,776 | INFO | Rendered 1050/3537 frames
+2026-12-03 00:43:56,916 | INFO | Rendered 1200/3537 frames
+2026-12-03 00:43:59,020 | INFO | Rendered 1350/3537 frames
+2026-12-03 00:44:01,118 | INFO | Rendered 1500/3537 frames
+2026-12-03 00:44:03,174 | INFO | Rendered 1650/3537 frames
+2026-12-03 00:44:05,205 | INFO | Rendered 1800/3537 frames
+2026-12-03 00:44:07,207 | INFO | Rendered 1950/3537 frames
+2026-12-03 00:44:09,265 | INFO | Rendered 2100/3537 frames
+2026-12-03 00:44:11,249 | INFO | Rendered 2250/3537 frames
+2026-12-03 00:44:13,210 | INFO | Rendered 2400/3537 frames
+2026-12-03 00:44:15,049 | INFO | Rendered 2550/3537 frames
+2026-12-03 00:44:17,095 | INFO | Rendered 2700/3537 frames
+2026-12-03 00:44:19,437 | INFO | Rendered 2850/3537 frames
+2026-12-03 00:44:21,544 | INFO | Rendered 3000/3537 frames
+2026-12-03 00:44:23,612 | INFO | Rendered 3150/3537 frames
+2026-12-03 00:44:26,124 | INFO | Rendered 3300/3537 frames
+2026-12-03 00:44:28,547 | INFO | Rendered 3450/3537 frames
+2026-12-03 00:44:32,427 | INFO | Verified detection_vs_tracking.mp4: 2560x786, 37.65 MB, 3537 frames
+2026-12-03 00:44:34,883 | INFO | Verified tracked_video.mp4: 1920x1146, 44.90 MB, 3537 frames
+2026-12-03 00:44:34,884 | INFO | Raw ball candidate coverage: 72.89%
+2026-12-03 00:44:34,884 | INFO | Accepted ball coverage: 70.99%
+2026-12-03 00:44:34,884 | INFO | Person: 88.44% | Hoop: 100.00%
+2026-12-03 00:44:34,884 | INFO | Ball statuses: {'initialized': 24, 'tracked': 2487, 'rejected': 67, 'missing': 959}
+2026-12-03 00:44:34,884 | INFO | Longest gap: 113 frames
+2026-12-03 00:44:34,884 | INFO | Completed. Results: /Users/mengtautsai/Documents/GitHub/basketball_shot_tracker/stage1/test/test_phase1-3/outputs/session_01/20261203_003840_182184
