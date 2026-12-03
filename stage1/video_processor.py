@@ -1,3 +1,10 @@
+"""Phase 1: decode source video and preserve frame timing.
+
+The first video stream is read sequentially. Frame IDs refer to the full
+source segment, while timestamps are measured in seconds relative to its
+first decoded frame. Images are yielded as BGR arrays for downstream inference.
+"""
+
 
 from pathlib import Path
 
@@ -6,16 +13,38 @@ import av
 
 class VideoProcessor:
 
+    """Read metadata and stream frames from a local video file.
+
+    Each call opens its own PyAV container. No decoded frames are retained by
+    this class, so callers can process long videos incrementally.
+    """
     def __init__(self, video_path):
+        """Resolve a local video path and check that the file exists.
+
+        Args:
+            video_path (str or Path): Path to the source video.
+
+        Raises:
+            FileNotFoundError: If the resolved path is not a file.
+        """
         self.video_path = Path(video_path).resolve()
 
         if not self.video_path.is_file():
             raise FileNotFoundError(self.video_path)
 
     def get_metadata(self):
-        """Return video stream metadata."""
+        """Return metadata reported by the first video stream.
+
+        Returns:
+            dict: Source filename, width and height in pixels, average FPS,
+                reported frame count, stream duration in seconds, and codec.
+                FPS, frame count, or duration may be None when unavailable.
+
+        The frame count is container metadata, not a verified decode count.
+        """
 
         with av.open(str(self.video_path)) as container:
+            # Use the first video stream; audio and other streams are not processed.
             stream = container.streams.video[0]
 
             return {
@@ -36,7 +65,24 @@ class VideoProcessor:
             }
 
     def frames(self, start_time=0.0, end_time=None):
-        """Yield frames within the selected time interval."""
+        """Yield decoded frames in the half-open interval [start_time, end_time).
+
+        Args:
+            start_time (float): Inclusive start in source-relative seconds.
+            end_time (float or None): Exclusive end in seconds; None reads
+                until the end of the stream.
+
+        Yields:
+            dict: Zero-based source frame_id, timestamp in seconds, and image
+                as a BGR24 NumPy array with shape (height, width, 3).
+
+        Raises:
+            ValueError: If the interval is invalid or a decoded frame has no
+                timestamp.
+
+        Decoding starts at the beginning, even for a later start_time, to keep
+        frame IDs and the timestamp origin consistent across intervals.
+        """
 
         if start_time < 0:
             raise ValueError("start_time must be non-negative")
@@ -55,17 +101,21 @@ class VideoProcessor:
                         f"Missing timestamp at frame {frame_id}"
                     )
 
+                # Use presentation timestamps rather than frame_id / FPS to preserve
+                # variable-frame-rate timing and nonzero stream start offsets.
                 if first_timestamp is None:
                     first_timestamp = frame.time
 
                 timestamp = frame.time - first_timestamp
 
+                # Filter after enumeration so a time window never renumbers frames.
                 if timestamp < start_time:
                     continue
 
                 if end_time is not None and timestamp >= end_time:
                     break
 
+                # Convert only the frames that will actually be consumed.
                 yield {
                     "frame_id": frame_id,
                     "timestamp": timestamp,

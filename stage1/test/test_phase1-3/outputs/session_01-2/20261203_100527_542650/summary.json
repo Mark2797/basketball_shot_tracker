@@ -865,10 +865,10 @@
     "ball_association": "source_first_kalman",
     "ball_coordinate_normalization": "image_diagonal"
   },
-  "detection_seconds": 142.7744966250002,
-  "tracking_seconds": 0.09916641700056061,
-  "detection_fps": 11.822839792134323,
-  "tracking_fps": 17021.891594514876,
+  "detection_seconds": 141.72274733299855,
+  "tracking_seconds": 0.09739979199912341,
+  "detection_fps": 11.910579153774055,
+  "tracking_fps": 17330.63249267711,
   "cache_validation": "passed",
   "diagnostic_videos": {
     "detection_vs_tracking.mp4": {
@@ -898,6 +898,6 @@
       "size_limit_bytes": 90000000
     }
   },
-  "video_render_and_verify_seconds": 26.91764887499994,
-  "total_seconds": 170.81776424999953
+  "video_render_and_verify_seconds": 22.700951458999043,
+  "total_seconds": 165.80911104199913
 }

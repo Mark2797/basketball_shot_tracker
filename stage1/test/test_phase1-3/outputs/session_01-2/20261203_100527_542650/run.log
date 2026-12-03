@@ -1,0 +1,26 @@
+2026-12-03 10:05:27,542 | INFO | Output: /Users/mengtautsai/Documents/GitHub/basketball_shot_tracker/stage1/test/test_phase1-3/outputs/session_01-2/20261203_100527_542650
+2026-12-03 10:05:27,572 | INFO | Video metadata: {'source_video': 'session_01-2.mp4', 'width': 1920, 'height': 1080, 'fps': 29.98779525157711, 'total_frames': 1688, 'duration_seconds': 56.289566666666666, 'codec': 'h264'}
+2026-12-03 10:05:28,473 | INFO | Detector device: mps
+2026-12-03 10:07:50,226 | INFO | Detection complete: 1688 frames in 141.723s
+2026-12-03 10:07:50,397 | INFO | Tracking complete: 0.097s; alignment and round-trip passed
+2026-12-03 10:07:50,650 | INFO | Encoding detection_vs_tracking.mp4: H.264 CRF 20, cap 11.51 Mbps (attempt 1)
+2026-12-03 10:07:50,650 | INFO | Encoding tracked_video.mp4: H.264 CRF 20, cap 11.51 Mbps (attempt 1)
+2026-12-03 10:07:52,247 | INFO | Rendered 150/1688 frames
+2026-12-03 10:07:53,895 | INFO | Rendered 300/1688 frames
+2026-12-03 10:07:55,668 | INFO | Rendered 450/1688 frames
+2026-12-03 10:07:57,427 | INFO | Rendered 600/1688 frames
+2026-12-03 10:07:59,124 | INFO | Rendered 750/1688 frames
+2026-12-03 10:08:01,014 | INFO | Rendered 900/1688 frames
+2026-12-03 10:08:02,823 | INFO | Rendered 1050/1688 frames
+2026-12-03 10:08:04,572 | INFO | Rendered 1200/1688 frames
+2026-12-03 10:08:06,402 | INFO | Rendered 1350/1688 frames
+2026-12-03 10:08:08,230 | INFO | Rendered 1500/1688 frames
+2026-12-03 10:08:09,927 | INFO | Rendered 1650/1688 frames
+2026-12-03 10:08:11,985 | INFO | Verified detection_vs_tracking.mp4: 2560x786, 17.20 MB, 1688 frames
+2026-12-03 10:08:13,351 | INFO | Verified tracked_video.mp4: 1920x1146, 24.43 MB, 1688 frames
+2026-12-03 10:08:13,351 | INFO | Raw ball candidate coverage: 69.67%
+2026-12-03 10:08:13,352 | INFO | Accepted ball coverage: 69.25%
+2026-12-03 10:08:13,352 | INFO | Person: 85.96% | Hoop: 100.00%
+2026-12-03 10:08:13,352 | INFO | Ball statuses: {'initialized': 12, 'tracked': 1157, 'rejected': 7, 'missing': 512}
+2026-12-03 10:08:13,352 | INFO | Longest gap: 139 frames
+2026-12-03 10:08:13,352 | INFO | Completed. Results: /Users/mengtautsai/Documents/GitHub/basketball_shot_tracker/stage1/test/test_phase1-3/outputs/session_01-2/20261203_100527_542650

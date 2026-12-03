@@ -1,7 +1,14 @@
-"""Stage 1 single-person, single-ball tracking from cached detections.
+"""Phase 3: select and track objects from cached Stage 1 detections.
 
-All bounding boxes use original image xyxy coordinates. Ball predictions are
-diagnostic only; absent or rejected detections keep bbox=None.
+Assumes one shooter, one physical basketball, and a nominally fixed camera.
+Person selection is frame-local; hoop localization uses a trailing median;
+ball association uses scale-aware duplicate merging and a constant-velocity
+Kalman filter with timestamp-dependent prediction and source-first ranking.
+
+All exported bounding boxes use original-image xyxy pixels. The Kalman
+state uses image-diagonal-normalized coordinates internally. Predicted
+centers are diagnostic only: missing or rejected ball observations keep
+bbox=None. This module does not identify shots or classify their outcomes.
 """
 from collections import deque
 from copy import deepcopy
@@ -10,13 +17,19 @@ from pathlib import Path
 
 import numpy as np
 
+# Candidate lists are ordered by inference pass, not cross-model confidence.
 BALL_KEYS = ("primary_balls", "fallback_balls", "roi_balls")
+# Hoop timing defaults are expressed in seconds (about five frames at
+# 30 FPS); association distance remains in original-image pixels.
 HOOP_SMOOTH_SECONDS = 5 / 30
 HOOP_MAX_MISSING_SECONDS = 5 / 30
 HOOP_MAX_DISTANCE = 60.0
+# Dimensionless thresholds for within-frame duplicate consolidation.
 BALL_DUPLICATE_IOU = 0.50
 BALL_DUPLICATE_NORMALIZED_DISTANCE = 0.40
 BALL_DUPLICATE_SIZE_SIMILARITY = 0.60
+# Ball timing and normalized Kalman noise parameters. The timeout is
+# about ten frames at 30 FPS; gate_d2 is a squared innovation distance.
 BALL_MAX_MISSING_SECONDS = 10 / 30
 BALL_MEASUREMENT_STD = 0.003
 BALL_ACCEL_NOISE = 1.0
@@ -25,6 +38,7 @@ BALL_GATE_D2 = 11.83
 
 
 def bbox_center(bbox):
+    """Return the xyxy box center as a two-element NumPy array in pixels."""
     x1, y1, x2, y2 = bbox
 
     return np.array([
@@ -34,6 +48,7 @@ def bbox_center(bbox):
 
 
 def bbox_area(bbox):
+    """Return box area in square pixels, clamping negative dimensions to zero."""
     x1, y1, x2, y2 = bbox
 
     width = max(0.0, x2 - x1)
@@ -43,6 +58,7 @@ def bbox_area(bbox):
 
 
 def bbox_iou(bbox_a, bbox_b):
+    """Return intersection-over-union in [0, 1], or zero for a zero-area union."""
     ax1, ay1, ax2, ay2 = bbox_a
     bx1, by1, bx2, by2 = bbox_b
 
@@ -70,6 +86,7 @@ def bbox_iou(bbox_a, bbox_b):
 
 
 def bbox_center_distance(bbox_a, bbox_b):
+    """Return the Euclidean distance between box centers in pixels."""
     return float(
         np.linalg.norm(
             bbox_center(bbox_a)
@@ -79,10 +96,16 @@ def bbox_center_distance(bbox_a, bbox_b):
 
 
 def bbox_scale(bbox):
+    """Return sqrt(box area), a characteristic box length in pixels."""
     return float(np.sqrt(bbox_area(bbox)))
 
 
 def bbox_normalized_center_distance(bbox_a, bbox_b):
+    """Return center distance divided by the mean of the two box scales.
+
+    This dimensionless measure adapts to apparent ball size, rather than
+    using a fixed pixel threshold. Degenerate boxes return infinity.
+    """
     scale_a = bbox_scale(bbox_a)
     scale_b = bbox_scale(bbox_b)
 
@@ -95,6 +118,11 @@ def bbox_normalized_center_distance(bbox_a, bbox_b):
 
 
 def bbox_size_similarity(bbox_a, bbox_b):
+    """Return the smaller box scale divided by the larger box scale.
+
+    A value near one indicates similar apparent size. Degenerate boxes
+    return zero.
+    """
     scale_a = bbox_scale(bbox_a)
     scale_b = bbox_scale(bbox_b)
 
@@ -105,6 +133,11 @@ def bbox_size_similarity(bbox_a, bbox_b):
 
 
 def select_person(persons):
+    """Select the highest-confidence person, or None when no candidate exists.
+
+    The single-shooter assumption permits frame-local selection without
+    identity tracking or interpolation.
+    """
     if not persons:
         return None
 
@@ -120,9 +153,29 @@ def localize_hoops(
     max_missing_seconds=HOOP_MAX_MISSING_SECONDS,
     max_distance=HOOP_MAX_DISTANCE
 ):
+    """Associate and smooth one target hoop over ordered frames.
+
+    Args:
+        frames: Raw frame records with timestamps and hoop candidates.
+        smooth_seconds (float): Trailing median window in seconds.
+        max_missing_seconds (float): Maximum age of the last observation
+            before resetting the association state.
+        max_distance (float): Maximum center distance in pixels from the
+            last smoothed box to a new candidate.
+
+    Returns:
+        list[dict]: One record per frame with bbox, raw_bbox, confidence,
+            and status (smoothed, fallback, or missing). Confidence is the
+            selected raw detector score, not a score of the smoothed box.
+            Fallback boxes reuse the last estimate with no raw confidence.
+
+    Reacquisition after expiration selects the highest-confidence candidate;
+    there is no persistent identity guarantee when multiple hoops are visible.
+    """
     if smooth_seconds <= 0 or max_missing_seconds < 0:
         raise ValueError("Invalid hoop time thresholds")
 
+    # Store timestamped raw observations, not recursively smoothed boxes.
     history = deque()
     last_bbox = None
     last_timestamp = None
@@ -157,6 +210,8 @@ def localize_hoops(
         selected = None
 
         if candidates:
+            # Initialize by confidence; afterwards prefer the spatially closest
+            # hoop to avoid switching targets because of confidence fluctuations.
             if last_bbox is None:
                 selected = max(
                     candidates,
@@ -178,6 +233,7 @@ def localize_hoops(
         if selected is not None:
             history.append((timestamp, selected["bbox"]))
 
+            # Coordinate-wise median reduces jitter from transient box changes.
             last_bbox = np.median(
                 [bbox for _, bbox in history],
                 axis=0
@@ -192,6 +248,7 @@ def localize_hoops(
                 "status": "smoothed"
             })
 
+        # Reuse the last smoothed box only while its observation is recent.
         elif last_bbox is not None:
             results.append({
                 "bbox": last_bbox.copy(),
@@ -212,6 +269,10 @@ def localize_hoops(
 
 
 def combine_ball_candidates(frame):
+    """Collect shallow copies of all three ball candidate lists for one frame.
+
+    Preserve source labels and candidate ordering for deterministic merging.
+    """
     return [
         detection.copy()
         for key in BALL_KEYS
@@ -226,6 +287,12 @@ def is_duplicate(
     normalized_distance_threshold=BALL_DUPLICATE_NORMALIZED_DISTANCE,
     size_similarity_threshold=BALL_DUPLICATE_SIZE_SIMILARITY
 ):
+    """Test whether two ball boxes plausibly describe the same detection.
+
+    Accept if IoU reaches its threshold, or if both normalized center
+    distance and size similarity meet their respective thresholds. These
+    scale-aware criteria accommodate differences in detector box tightness.
+    """
     if bbox_iou(bbox_a, bbox_b) >= iou_threshold:
         return True
 
@@ -243,11 +310,30 @@ def merge_ball_candidates(
     normalized_distance_threshold=BALL_DUPLICATE_NORMALIZED_DISTANCE,
     size_similarity_threshold=BALL_DUPLICATE_SIZE_SIMILARITY
 ):
+    """Merge spatially redundant ball candidates within one frame.
+
+    Args:
+        candidates: Raw detections with bbox and source fields.
+        iou_threshold: Minimum IoU for the overlap criterion.
+        normalized_distance_threshold: Maximum scale-relative center distance.
+        size_similarity_threshold: Minimum ratio of smaller to larger scale.
+
+    Returns:
+        list[dict]: Greedy clusters summarized by coordinate-wise median
+            bbox, sorted unique sources, source_count, detection_count,
+            and original members.
+
+    Each candidate must match every member of a cluster (complete-link
+    criterion). The first compatible cluster is used, so grouping depends
+    on input order; this is not global hierarchical clustering.
+    """
     clusters = []
 
     for candidate in candidates:
         matched_cluster = None
 
+        # Require all pairwise matches to avoid transitive chains merging
+        # spatially distinct candidates through a bridging detection.
         for cluster in clusters:
             if all(
                 is_duplicate(
@@ -269,12 +355,16 @@ def merge_ball_candidates(
 
     merged = []
 
+    # Use a coordinate-wise median rather than weighting by incomparable
+    # confidence scores from the different detectors.
     for cluster in clusters:
         bbox = np.median(
             [member["bbox"] for member in cluster],
             axis=0
         ).tolist()
 
+        # Count distinct inference passes, not raw boxes or independent models.
+        # Full-frame and ROI YOLO11m share the same pretrained weights.
         sources = sorted({
             member["source"]
             for member in cluster
@@ -292,6 +382,12 @@ def merge_ball_candidates(
 
 
 def initialize_ball(candidates, person):
+    """Choose a candidate for a new or expired track (nonempty input required).
+
+    Prefer the highest source_count; break ties by proximity to the
+    selected person when available. Without a person, tied candidates
+    retain their input order. No hard proximity gate is applied.
+    """
     return min(
         candidates,
         key=lambda c: (
@@ -304,6 +400,14 @@ def initialize_ball(candidates, person):
 
 def ball_record(frame, selected, status, predicted_center=None,
                 association_error=None, mahalanobis_sq=None):
+    """Build a JSON-compatible per-frame ball observation and diagnostics.
+
+    A selected merged candidate supplies bbox and source support. Otherwise
+    bbox is None and sources are empty. predicted_center is the prior
+    prediction in pixels; association_error is the accepted innovation
+    magnitude in pixels and mahalanobis_sq is the squared gating distance.
+    Unavailable diagnostics remain None.
+    """
     return {
         "frame_id": frame["frame_id"],
         "timestamp": frame["timestamp"],
@@ -318,6 +422,11 @@ def ball_record(frame, selected, status, predicted_center=None,
 
 
 def validate_tracking_inputs(frames, candidates, persons):
+    """Check equal input lengths and finite, non-decreasing frame timestamps.
+
+    The caller is responsible for aligning candidate and person lists with
+    frames. Raises ValueError for a length or timestamp violation.
+    """
     if not (len(frames) == len(candidates) == len(persons)):
         raise ValueError("Tracking inputs must have equal lengths")
     times = np.array([f["timestamp"] for f in frames], dtype=float)
@@ -326,6 +435,13 @@ def validate_tracking_inputs(frames, candidates, persons):
 
 
 def kalman_motion_matrices(dt, accel_noise):
+    """Return the 4x4 transition and process covariance matrices for dt seconds.
+
+    State order is [x, y, vx, vy] in normalized image coordinates and
+    normalized coordinates per second. F uses constant velocity; Q models
+    continuous white acceleration with spectral density accel_noise**2.
+    Using actual dt makes covariance growth sensitive to elapsed time.
+    """
     I2 = np.eye(2)
 
     F = np.block([
@@ -354,6 +470,32 @@ def track_ball_kalman(
     gate_d2=BALL_GATE_D2,
     max_missing_seconds=BALL_MAX_MISSING_SECONDS
 ):
+    """Associate one basketball using a timestamp-aware Kalman filter.
+
+    Args:
+        frames: Ordered raw frame records with frame_id and timestamp.
+        candidates: Aligned per-frame lists of merged ball candidates.
+        persons: Aligned selected person detections or None.
+        image_scale (float): Source image diagonal in pixels.
+        measurement_std (float): Normalized center measurement noise std.
+        accel_noise (float): White acceleration noise amplitude; its square
+            sets the continuous-time process noise spectral density.
+        initial_velocity_std (float): Initial normalized velocity std.
+        gate_d2 (float): Maximum squared Mahalanobis innovation distance.
+        max_missing_seconds (float): Time since the last accepted observation
+            beyond which the track is reset.
+
+    Returns:
+        list[dict]: One ball_record per input frame, with status initialized,
+            tracked, rejected (candidates exist but none pass the gate), or
+            missing (no candidates). Bboxes are merged observed boxes, not
+            Kalman-smoothed or extrapolated boxes.
+
+    The filter predicts every active frame, gates candidates by innovation
+    uncertainty, and ranks gated candidates by source_count then distance.
+    A missing observation does not update the measurement state. The
+    constant-velocity model can be inaccurate at bounces or abrupt changes.
+    """
     validate_tracking_inputs(frames, candidates, persons)
 
     if min(
@@ -370,10 +512,14 @@ def track_ball_kalman(
     ) < 0:
         raise ValueError("Invalid Kalman configuration")
 
+    # Only the normalized center is observed; velocity is latent.
+    # R describes isotropic center measurement uncertainty.
     H = np.eye(2, 4)
     R = measurement_std**2 * np.eye(2)
     I = np.eye(4)
 
+    # x: normalized [x, y, vx, vy]; P: 4x4 state covariance.
+    # Separate state time from observation time for prediction-only gaps.
     x = P = None
     state_time = last_observed_time = None
 
@@ -410,6 +556,8 @@ def track_ball_kalman(
                     / image_scale
                 )
 
+                # Initialize velocity to zero with its own uncertainty; later
+                # observations determine the motion.
                 x = np.r_[z, [0.0, 0.0]]
 
                 P = np.diag(
@@ -443,6 +591,8 @@ def track_ball_kalman(
                 predicted * image_scale
             ).tolist()
 
+            # Innovation covariance combines predicted position uncertainty and
+            # measurement noise, allowing a time-dependent association gate.
             S = H @ P @ H.T + R
 
             plausible = []
@@ -454,6 +604,7 @@ def track_ball_kalman(
                     - predicted
                 )
 
+                # Solve the linear system instead of explicitly inverting S.
                 d2 = float(
                     innovation
                     @ np.linalg.solve(S, innovation)
@@ -502,6 +653,8 @@ def track_ball_kalman(
                 status = "tracked"
 
             else:
+                # No correction: retain the predicted state until a valid observation
+                # arrives or the observation timeout expires.
                 status = (
                     "rejected" if options else "missing"
                 )
@@ -523,7 +676,12 @@ def track_ball_kalman(
 
 
 class ObjectTracker:
-    """Track one shooter, hoop and basketball from an ObjectDetector cache."""
+    """Process an ObjectDetector cache without rerunning inference.
+
+    Select one person per frame, localize the target hoop, merge duplicate
+    ball candidates, and perform temporal ball association. Each invocation
+    starts with fresh tracking state.
+    """
 
     def __init__(
         self,
@@ -539,6 +697,24 @@ class ObjectTracker:
         ball_gate_d2=BALL_GATE_D2,
         ball_max_missing_seconds=BALL_MAX_MISSING_SECONDS,
     ):
+        """Store configurable tracking thresholds and model parameters.
+
+        Args:
+            hoop_smooth_seconds: Trailing hoop median window in seconds.
+            hoop_max_missing_seconds: Hoop observation timeout in seconds.
+            hoop_max_distance: Hoop association distance in pixels.
+            ball_duplicate_iou: Minimum duplicate IoU.
+            ball_duplicate_normalized_distance: Maximum scale-relative distance.
+            ball_duplicate_size_similarity: Minimum ratio of box scales.
+            ball_measurement_std: Normalized position measurement noise std.
+            ball_accel_noise: Continuous white acceleration noise amplitude.
+            ball_initial_velocity_std: Initial normalized velocity noise std.
+            ball_gate_d2: Maximum squared Mahalanobis distance.
+            ball_max_missing_seconds: Ball observation timeout in seconds.
+
+        Values are stored for reproducibility; tracking routines perform their
+        own applicable input checks when processing the cache.
+        """
         self.configuration = {
             "hoop_smooth_seconds": hoop_smooth_seconds,
             "hoop_max_missing_seconds": hoop_max_missing_seconds,
@@ -556,7 +732,24 @@ class ObjectTracker:
         }
 
     def process_detections(self, payload):
-        """Return tracked records in the same order and timestamps as the cache."""
+        """Convert a raw detection cache into frame-aligned tracked records.
+
+        Args:
+            payload (dict): ObjectDetector cache containing metadata (including
+                width and height), configuration, interval, and ordered frames.
+
+        Returns:
+            dict: Source metadata and interval, original detection configuration,
+                tracking configuration, and frame records containing frame_id,
+                timestamp, selected person, hoop record, and ball record.
+
+        Raises:
+            ValueError: If frames are empty, image dimensions are invalid, or
+                tracking input/configuration checks fail.
+
+        Outputs retain the source frame order and timestamps for later shot
+        identification and clip extraction.
+        """
         cfg = self.configuration
         metadata = payload["metadata"]
         frames = payload["frames"]
@@ -566,6 +759,8 @@ class ObjectTracker:
         if not np.isfinite([width, height]).all() or min(width, height) <= 0:
             raise ValueError("Invalid source image dimensions")
 
+        # Normalize by the image diagonal to keep the Kalman noise model
+        # comparable across image resolutions at the same aspect ratio.
         image_scale = float(np.hypot(width, height))
         persons = [select_person(frame["persons"]) for frame in frames]
         hoops = localize_hoops(
@@ -593,6 +788,8 @@ class ObjectTracker:
             max_missing_seconds=cfg["ball_max_missing_seconds"],
         )
 
+        # Preserve both configurations and source-frame identities for
+        # reproducibility and subsequent event extraction.
         return {
             "metadata": deepcopy(metadata),
             "start_time": payload["start_time"],
@@ -613,7 +810,11 @@ class ObjectTracker:
 
     @staticmethod
     def save_cache(payload, output_path):
-        """Save tracking output without serializing decoded images."""
+        """Save the tracked payload as UTF-8 JSON and return the output Path.
+
+        Parent directories are created as needed; non-finite floats are rejected.
+        No decoded images are included in the tracking output.
+        """
         output_path = Path(output_path)
         output_path.parent.mkdir(parents=True, exist_ok=True)
         with output_path.open("w", encoding="utf-8") as f:
@@ -622,5 +823,9 @@ class ObjectTracker:
 
     @staticmethod
     def load_cache(path):
+        """Load a tracked JSON payload without rerunning tracking.
+
+        This method deserializes the file without additional schema validation.
+        """
         with Path(path).open(encoding="utf-8") as f:
             return json.load(f)
