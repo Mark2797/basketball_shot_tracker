@@ -1,4 +1,5 @@
-/data/raw
+/data/raw/*.mp4
 *.pyc
 .DS_Store
 stage1/test/test_phase4_models/models/MViTv2_B_32x3_k400_f304025456.pyth
+~$*
