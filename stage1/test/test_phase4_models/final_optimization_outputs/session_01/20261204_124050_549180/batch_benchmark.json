@@ -1,0 +1,205 @@
+{
+  "provenance": {
+    "timeline": "/Users/mengtautsai/Documents/GitHub/basketball_shot_tracker/stage1/outputs/action_recognition/session_01/action_timeline.json",
+    "timeline_sha256": "8d1f9717c60ee08698d92cc3f593350f275eda30d1d27f901fe4c0ec5698938f",
+    "tracking": "/Users/mengtautsai/Documents/GitHub/basketball_shot_tracker/stage1/test/test_phase1-3/outputs/session_01/20261203_003840_182184/tracked_detections.json",
+    "tracking_sha256": "a8f917d4478503923d78b0cee30e5c6883c252b7c7d8ecacc6ecfa650f09865c",
+    "annotations": "/Users/mengtautsai/Documents/GitHub/basketball_shot_tracker/data/annotations/session_01.mp4_log.xlsx",
+    "annotations_sha256": "3ce8347cdce2cc47a263fb637d57241b3d35c0763b896eb51e747aeaa87775f3",
+    "device": "mps",
+    "versions": {
+      "torch": "2.15.0",
+      "torchvision": "0.29.2",
+      "transformers": "4.57.6",
+      "ultralytics": "8.4.226"
+    },
+    "extended_run": "/Users/mengtautsai/Documents/GitHub/basketball_shot_tracker/stage1/test/test_phase4_models/extended_input_outputs/session_01/20261203_233308_052643",
+    "mode": "full-rect-160x288",
+    "threshold": 0.67,
+    "scope": "development-only"
+  },
+  "device": "mps",
+  "torch": "2.15.0",
+  "torchvision": "0.29.2",
+  "sample_indices": [
+    0,
+    155,
+    309,
+    464
+  ],
+  "preprocess_decode_seconds": 15.567562832999101,
+  "results": [
+    {
+      "batch_size": 1,
+      "status": "ok",
+      "windows": 4,
+      "median_seconds": 2.30586512600712,
+      "windows_per_second": 1.7347068373103314,
+      "max_abs_shooting_difference": 0.0,
+      "mean_abs_shooting_difference": 0.0,
+      "threshold_flips": 0,
+      "passed": true,
+      "cache_parity": true,
+      "cache_max_difference": 0.0,
+      "repeat_parity": true,
+      "eligible": true
+    },
+    {
+      "batch_size": 2,
+      "status": "ok",
+      "windows": 4,
+      "median_seconds": 2.3719539170124335,
+      "windows_per_second": 1.6863734035095221,
+      "max_abs_shooting_difference": 5.960464477539062e-07,
+      "mean_abs_shooting_difference": 2.086162567138672e-07,
+      "threshold_flips": 0,
+      "passed": true,
+      "cache_parity": true,
+      "cache_max_difference": 5.960464477539062e-07,
+      "repeat_parity": true,
+      "eligible": true
+    },
+    {
+      "batch_size": 4,
+      "status": "ok",
+      "windows": 4,
+      "median_seconds": 2.2015767920020153,
+      "windows_per_second": 1.8168796176137827,
+      "max_abs_shooting_difference": 5.960464477539062e-07,
+      "mean_abs_shooting_difference": 2.086162567138672e-07,
+      "threshold_flips": 0,
+      "passed": true,
+      "cache_parity": true,
+      "cache_max_difference": 5.960464477539062e-07,
+      "repeat_parity": true,
+      "eligible": true
+    }
+  ],
+  "details": {
+    "1": {
+      "summary": {
+        "batch_size": 1,
+        "status": "ok",
+        "windows": 4,
+        "median_seconds": 2.30586512600712,
+        "windows_per_second": 1.7347068373103314,
+        "max_abs_shooting_difference": 0.0,
+        "mean_abs_shooting_difference": 0.0,
+        "threshold_flips": 0,
+        "passed": true,
+        "cache_parity": true,
+        "cache_max_difference": 0.0,
+        "repeat_parity": true,
+        "eligible": true
+      },
+      "repetitions": [
+        {
+          "transfer_seconds": 0.003161458997055888,
+          "forward_seconds": 2.3027036670100642,
+          "total_seconds": 2.30586512600712
+        }
+      ],
+      "scores": [
+        0.7743348479270935,
+        0.5363302230834961,
+        0.69704270362854,
+        0.18591108918190002
+      ],
+      "cache_agreement": {
+        "max_abs_shooting_difference": 0.0,
+        "mean_abs_shooting_difference": 0.0,
+        "threshold_flips": 0,
+        "passed": true
+      }
+    },
+    "2": {
+      "summary": {
+        "batch_size": 2,
+        "status": "ok",
+        "windows": 4,
+        "median_seconds": 2.3719539170124335,
+        "windows_per_second": 1.6863734035095221,
+        "max_abs_shooting_difference": 5.960464477539062e-07,
+        "mean_abs_shooting_difference": 2.086162567138672e-07,
+        "threshold_flips": 0,
+        "passed": true,
+        "cache_parity": true,
+        "cache_max_difference": 5.960464477539062e-07,
+        "repeat_parity": true,
+        "eligible": true
+      },
+      "repetitions": [
+        {
+          "transfer_seconds": 0.0026225830006296746,
+          "forward_seconds": 2.369331334011804,
+          "total_seconds": 2.3719539170124335
+        }
+      ],
+      "scores": [
+        0.7743348479270935,
+        0.5363301634788513,
+        0.6970432996749878,
+        0.18591126799583435
+      ],
+      "cache_agreement": {
+        "max_abs_shooting_difference": 5.960464477539062e-07,
+        "mean_abs_shooting_difference": 2.086162567138672e-07,
+        "threshold_flips": 0,
+        "passed": true
+      }
+    },
+    "4": {
+      "summary": {
+        "batch_size": 4,
+        "status": "ok",
+        "windows": 4,
+        "median_seconds": 2.2015767920020153,
+        "windows_per_second": 1.8168796176137827,
+        "max_abs_shooting_difference": 5.960464477539062e-07,
+        "mean_abs_shooting_difference": 2.086162567138672e-07,
+        "threshold_flips": 0,
+        "passed": true,
+        "cache_parity": true,
+        "cache_max_difference": 5.960464477539062e-07,
+        "repeat_parity": true,
+        "eligible": true
+      },
+      "repetitions": [
+        {
+          "transfer_seconds": 0.0024444579976261593,
+          "forward_seconds": 2.199132334004389,
+          "total_seconds": 2.2015767920020153
+        }
+      ],
+      "scores": [
+        0.7743348479270935,
+        0.5363301634788513,
+        0.6970432996749878,
+        0.18591126799583435
+      ],
+      "cache_agreement": {
+        "max_abs_shooting_difference": 5.960464477539062e-07,
+        "mean_abs_shooting_difference": 2.086162567138672e-07,
+        "threshold_flips": 0,
+        "passed": true
+      }
+    }
+  },
+  "selected": {
+    "batch_size": 4,
+    "status": "ok",
+    "windows": 4,
+    "median_seconds": 2.2015767920020153,
+    "windows_per_second": 1.8168796176137827,
+    "max_abs_shooting_difference": 5.960464477539062e-07,
+    "mean_abs_shooting_difference": 2.086162567138672e-07,
+    "threshold_flips": 0,
+    "passed": true,
+    "cache_parity": true,
+    "cache_max_difference": 5.960464477539062e-07,
+    "repeat_parity": true,
+    "eligible": true,
+    "speedup_vs_batch1": 1.0473698371021933
+  },
+  "scope": "FP32 warmed synchronized transfer and forward; identical preprocessed tensors"
+}

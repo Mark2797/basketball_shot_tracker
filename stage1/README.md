@@ -5,95 +5,81 @@ Object Detection, Object Tracking, Shot Identification, and Shot Frame Estimatio
 
 ## 1. Goal and Scope
 
-Adapt OmniScorer's Stage 1 to fixed-camera basketball practice videos containing one shooter and one basketball. The objective is to identify each shot attempt, extract its video clip, and estimate a representative pre-takeoff frame for court localization in Stage 2.
+Adapt OmniScorer's Stage 1 to continuous, fixed-camera basketball practice videos containing one shooter, one active basketball, and one target hoop. Stage 1 identifies shot attempts and prepares original video clips and representative pre-takeoff frames for Stage 2. Input segments are manually selected, with no internal cuts or additional active players or balls. Minor camera vibration and other visible hoops may be present. The shooter and ball may temporarily leave the field of view; uninterrupted tracking is not required.
 
-Each input is a manually selected, continuous video segment without internal cuts or additional players or basketballs. The shooter and ball may temporarily leave the field of view. Minor camera vibration and other visible hoops may be present, but one target hoop is assumed.
+**Stage 2 handles:** Make/Miss classification, court calibration, homography, and 2D shot localization. Stage 1 is recall-oriented: retain plausible attempts, including airballs, rather than require hoop contact or a confirmed outcome.
 
-| Input | Intended output |
-|---|---|
-| Continuous single-shooter, single-ball MP4 | Individual shot clips and representative shot frames |
-| Nominally fixed camera and one target hoop | Selected shooter, basketball, and hoop bounding boxes |
-| Original video frames and timestamps | Shot metadata and source-frame mappings |
-
-**Stage 2 handles:** Make/Miss classification, court calibration, homography, and 2D shot localization. Stage 1 identifies attempts independently of their outcomes, including airballs.
-
-Object tracking supports shot identification rather than serving as an end in itself. Continuous, accurate tracking throughout retrieval, dribbling, and other non-shooting intervals is not required, provided that sufficient reliable observations are available around shot events.
+Phases 1–4 cover video processing, object detection, tracking, and shot candidate detection. Phase 5 (clip extraction, pre-takeoff estimation, and final export) is planned. Development results and validation limitations are described in the corresponding pipeline sections.
 
 ## 2. Overall Pipeline
 
 ```mermaid
 flowchart TD
-    A[Continuous single-shooter video] --> B[Phase 1: Decode frames and preserve timestamps]
-    subgraph P2[Phase 2: Object Detection]
-        B --> C1[YOLO11m: Person and ball]
-        B --> C2[Basketball YOLOv8: Ball and hoop]
-        C1 --> R[Expanded person ROI]
-        B --> R
-        R --> C3[YOLO11m: ROI ball]
-        C3 --> T[Restore full-frame coordinates]
-        C1 --> Q[Raw detection cache]
-        C2 --> Q
-        T --> Q
-    end
-    subgraph P3[Phase 3: Object Tracking]
-        Q --> P[Highest-confidence shooter selection]
-        Q --> H[Time-based hoop localization]
-        Q --> M[Scale-aware ball candidate merging]
-        M --> K[Time-based source-first Kalman association]
-        P --> K
-        P --> U[Tracked detection cache]
-        H --> U
-        K --> U
-    end
-    U --> F[Phase 4: Shot attempt detection]
-    F --> G[Phase 5: Shot clip extraction]
-    F --> J[Phase 5: Pre-takeoff frame estimation]
-    G --> O[Export clips, frames and metadata]
-    J --> O
-    O --> S[Stage 2: Make/Miss and court mapping]
-    S --> Z[2D shot chart]
+    A[Continuous single-shooter video] --> B[Phase 1: Timestamp-preserving decoding]
+    B --> C[Phase 2: Full-frame and ROI object detection]
+    C --> D[Raw detection cache]
+    D --> E[Phase 3: Shooter selection, hoop smoothing, ball association]
+    E --> F[Tracked detection cache]
+    F --> G[Phase 4: Ball-to-hoop geometry events]
+    B --> H[Phase 4: Full-frame MViTv2-S action recognition]
+    F -->|Frame timing| H
+    H --> I[Action fragments and temporal grouping]
+    G --> I
+    G --> J[Geometry-anchored candidate fusion]
+    I --> J
+    J --> K[Soft geometry verification]
+    F --> K
+    K --> L[Shot candidates and source-frame metadata]
+    L --> M[Phase 5: Clip extraction and pre-takeoff estimation - planned]
+    B --> M
+    F --> M
+    M --> X[Stage 1 manifest, clips, frames, metadata - proposed]
+    X --> N[Stage 2: Make/Miss and court mapping]
+    N --> O[2D shot chart]
 ```
 
-Phases 1–3 produce reusable frame-level detection and tracking caches. Sections 4.4–4.5 describe the proposed downstream design for shot identification and extraction; those rules and output conventions are not yet finalized.
+| Phase | Module | Responsibility | Status |
+|---|---|---|---|
+| 1 | `video_processor.py` | Decode original frames and preserve timing | Implemented |
+| 2 | `object_detector.py` | Detect shooter, ball, and hoop candidates | Implemented |
+| 3 | `object_tracker.py` | Resolve duplicate detections and associate observations | Implemented |
+| 4 | `action_recognizer.py` | Score video windows using a pretrained action model | Implemented |
+| 4 | `shot_detector.py` | Generate, group, fuse, and annotate shot candidates | Implemented |
+| 5 | Not yet implemented | Extract original clips, estimate representative frames, export handoff | Planned |
 
 ## 3. Pretrained Models
 
-| Model | Weights | Target classes |
+| Model | Weights | Purpose |
 |---|---|---|
-| [YOLO11m](https://docs.ultralytics.com/models/yolo11/) | `yolo11m.pt` | `person` (COCO 0), `sports ball` (COCO 32) |
-| [Basketball-specific YOLOv8](https://github.com/avishah3/AI-Basketball-Shot-Detection-Tracker) | [`best.pt`](https://github.com/avishah3/AI-Basketball-Shot-Detection-Tracker/blob/master/best.pt), renamed `basketball_yolov8.pt` | `Basketball` (0), `Basketball Hoop` (1) |
+| [YOLO11m](https://docs.ultralytics.com/models/yolo11/) | `yolo11m.pt` | COCO `person` (0) and `sports ball` (32) |
+| [Basketball-specific YOLOv8](https://github.com/avishah3/AI-Basketball-Shot-Detection-Tracker) | `best.pt`, renamed `basketball_yolov8.pt` | Basketball (0) and hoop (1) |
+| [MViTv2-S](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.video.mvit_v2_s.html) | Torchvision `MViT_V2_S_Weights.KINETICS400_V1` | Window-level `shooting basketball` score |
 
-The basketball-specific model provides primary ball and hoop detections, while YOLO11m provides person detections and complementary ball candidates. The same YOLO11m weights are reused for full-frame and ROI inference. This combines basketball-specific recognition with general object detection without training an additional model.
+All three models use pretrained weights without fine-tuning. YOLO11m weights are shared across full-frame and ROI passes. The action model operates independently of object bounding boxes. Pose estimation, full trajectory reconstruction, and multi-object identity tracking are not required.
 
-Both models use pretrained weights without fine-tuning. Court segmentation, pose estimation, full trajectory reconstruction, and multi-object identity tracking are not required by the current Stage 1 design.
-
-The detector sets `ULTRALYTICS_SAFE_LOAD=1` and `TORCH_FORCE_WEIGHTS_ONLY_LOAD=1` before importing Ultralytics. Restricted loading does not establish the trustworthiness or redistribution permission of third-party weights.
+The detector sets `ULTRALYTICS_SAFE_LOAD=1` and `TORCH_FORCE_WEIGHTS_ONLY_LOAD=1` before importing Ultralytics. Restricted loading does not establish third-party checkpoint trustworthiness or redistribution permission.
 
 ## 4. Pipeline Details
 
-### 4.1 Video Preprocessing and Object Detection
+### 4.1 Phase 1 — Video Processing
 
-#### Timestamp-preserving video decoding
+`VideoProcessor` uses PyAV to decode frames into BGR arrays, retaining zero-based source frame IDs and timestamps relative to the first source frame. Processing intervals are start-inclusive and end-exclusive. Actual elapsed time, rather than frame index divided by nominal FPS, drives tracking and action sampling.
 
-`VideoProcessor` uses PyAV to decode every frame in the selected time interval and converts it into a BGR array for model inference. It retains zero-based frame IDs relative to the source segment and normalizes decoded timestamps relative to the first source frame. The processing interval is start-inclusive and end-exclusive.
+No frame skipping or resampling is applied to the detection and tracking pipeline. Phase 4 separately samples frames for action recognition. The original image resolution and source coordinates remain available for downstream extraction. The current Phase 4 modules require a complete, ordered tracking timeline starting at time zero and a video long enough to provide distinct sampled frames.
 
-Actual timestamps, rather than frame indices divided by nominal FPS, preserve the original inter-frame timing and support time-based tracking on footage with different or variable frame rates. No frame skipping or temporal resampling is used.
+### 4.2 Phase 2 — Object Detection
 
-#### Multi-pass detection
+`ObjectDetector` runs two full-frame passes and a conditional person-centered ROI pass on each frame.
 
-`ObjectDetector` runs two full-frame passes and one conditional ROI pass per frame:
+| Pass | Inference size (`imgsz`) | Retained classes and minimum confidence |
+|---|---:|---|
+| Full-frame YOLO11m | 640 | Person: 0.50; ball: 0.15 |
+| Full-frame basketball YOLOv8 | 1920 | Ball: 0.15; hoop: 0.50 |
+| ROI YOLO11m | 640 | Ball: 0.15 |
 
-| Detection pass | Input | `imgsz` | Retained classes and minimum confidence |
-|---|---|---:|---|
-| YOLO11m | Full frame | 640 | Person: 0.50; sports ball: 0.15 |
-| Basketball YOLOv8 | Full frame | 1920 | Basketball: 0.15; hoop: 0.50 |
-| YOLO11m | Expanded person ROI | 640 | Sports ball: 0.15 |
+The basketball model supplies primary ball and hoop detections; YOLO11m supplies person and complementary ball detections. Higher basketball-model resolution preserves small object details. Lower ball confidence retains candidates for temporal association rather than rejecting difficult observations too early. Both full-frame passes run at inference confidence 0.15 before class-specific filtering.
 
-The higher inference resolution of the basketball-specific model helps preserve small ball and hoop features. A relatively low ball confidence threshold retains difficult candidates for temporal association, while higher person and hoop thresholds reduce unreliable reference detections. Each full-frame model runs once with inference confidence 0.15, followed by class-specific filtering.
-
-#### Person-centered ROI detection
-
-Select the highest-confidence person detection under the single-shooter assumption. Given its bounding box `(x1, y1, x2, y2)`, let `h = y2 - y1` and `cx = (x1 + x2) / 2`. For image width `W` and height `H`, construct the ROI as follows:
+For the highest-confidence person box `(x1, y1, x2, y2)`, define `h = y2 - y1` and `cx = (x1 + x2) / 2`. The ROI is:
 
 ```text
 left   = max(0, int(cx - h))
@@ -102,235 +88,288 @@ top    = max(0, int(y1 - 0.65 * h))
 bottom = min(H, int(y2 + 0.10 * h))
 ```
 
-Scaling the ROI by person height adapts its size to the shooter's apparent scale. The expansion covers space beside and above the shooter for possession, dribbling, and early release. Cropping the original image gives the ball a larger effective input scale when resized for YOLO11m inference.
+The height-scaled crop covers space beside and above the shooter, increasing the effective scale of the ball. Run the ROI pass whenever a valid crop is available, regardless of full-frame results. Add the crop origin to each detected box to restore full-frame coordinates. If no person is detected, skip only the ROI pass.
 
-Run ROI inference whenever a valid person box and nonempty crop are available, regardless of the full-frame detection results. Restore each ROI detection to the original image coordinate system by adding the crop origin:
+**Selection evidence:** Adding ROI inference increased frames with at least one ball candidate from 2,143 to 2,578 on `session_01` (60.6% to 72.9%) and from 1,003 to 1,176 on `session_01-2` (59.4% to 69.7%). These are candidate availability rates, not verified detection accuracy.
 
-```text
-(x1_roi + left, y1_roi + top, x2_roi + left, y2_roi + top)
-```
+The raw cache preserves every filtered candidate with its class, confidence, bounding box, and source. Separate lists retain person, primary ball, fallback ball, hoop, and ROI ball detections.
 
-The ROI supplements rather than replaces full-frame inference, which is necessary when the ball moves away from the shooter. If the person is missing, only ROI inference is skipped. The original frames are never spatially cropped for downstream extraction.
+### 4.3 Phase 3 — Object Tracking
 
-#### Raw detection cache
+#### Shooter and hoop localization
 
-Retain every filtered candidate before cross-source merging or temporal association. Each detection contains its `class`, `bbox`, `confidence`, and `source`. Separate lists preserve person, primary ball, fallback ball, hoop, and ROI ball detections, including empty lists for unavailable observations.
+Select the highest-confidence person independently per frame under the single-shooter assumption. Missing person observations remain `null`.
 
-Caching separates computationally expensive model inference from lightweight tracking and shot identification, allowing downstream rules to be evaluated without rerunning YOLO.
+Redetect the hoop in each frame. Initialize or reacquire using the highest-confidence candidate; otherwise associate the nearest candidate within 60 pixels of the previous smoothed center. Apply a coordinate-wise rolling median over accepted boxes in the trailing `5/30`-second window. If no candidate is accepted, reuse the last smoothed box for at most `5/30` seconds, then reset. The hoop may be `smoothed`, `fallback`, or `missing`.
 
-### 4.2 Shooter and Dynamic Hoop Localization
+This tolerates minor detector jitter without assuming a fixed hoop box. It does not compensate for camera motion or guarantee correct target-hoop selection when several hoops are visible.
 
-**Shooter selection:** Select the highest-confidence retained person detection independently in each frame. The single-shooter assumption removes the need for person identity tracking. If no person is detected, return `null`; do not interpolate a shooter box.
+#### Scale-aware ball candidate merging
 
-**Hoop localization:** The hoop is redetected in every frame instead of relying on one fixed bounding box. Its approximately stationary position provides a useful spatial reference despite detector jitter and minor camera movement.
+For boxes A and B, let `sA` and `sB` be the square roots of their areas, and `cA` and `cB` their centers. Define normalized distance `dn = ||cA - cB|| / ((sA + sB)/2)` and size similarity `rs = min(sA,sB)/max(sA,sB)`.
 
-1. Initialize or reacquire with the highest-confidence hoop candidate.
-2. While a valid track exists, select the candidate nearest to the previous smoothed hoop center, provided its center is within 60 pixels.
-3. Apply a coordinate-wise rolling median over accepted boxes in the trailing time window `(t - 5/30, t]` seconds. Median smoothing reduces sensitivity to isolated box fluctuations, including changes in the detected net region.
-4. If no candidate is accepted, reuse the last smoothed box for at most `5/30` seconds since the last accepted detection. After this timeout, clear the old state and allow fresh initialization.
+Merge duplicate candidates when IoU ≥ 0.50, or when `dn ≤ 0.40` and `rs ≥ 0.60`. Use greedy complete-link grouping: a new box must match every member of a cluster. Represent each cluster by its coordinate-wise median box and preserve the contributing detection sources and distinct `source_count`. This avoids chaining unrelated boxes or treating confidence scores from different models as calibrated weights.
 
-Using elapsed time rather than frame counts keeps the smoothing window and fallback duration approximately consistent across frame rates. The output includes the selected box, its corresponding raw box, the raw detector confidence, and a status of `smoothed`, `fallback`, or `missing`. Fallback confidence and raw boxes are `null`; missing hoop boxes are also `null`.
+#### Time-based source-first Kalman association
 
-The 60-pixel association gate remains a fixed threshold because the camera is assumed to be nominally stationary. Initialization is automatic and may select the wrong hoop if several are visible. Dynamic hoop localization is not camera-motion compensation and does not update the court homography.
-
-### 4.3 Single-Ball Association and Tracking
-
-`ObjectTracker` combines the three ball candidate lists, merges duplicate observations, and selects at most one observed ball box per frame. Although only one physical ball is present, different detection passes may produce duplicate boxes, partial detections, and false positives.
-
-#### Scale-aware duplicate removal
-
-Fixed pixel-distance thresholds are sensitive to the apparent ball size. Instead, for boxes $A$ and $B$, define their linear scales $s_A$ and $s_B$, normalized center distance $d_n$, and size similarity $r_s$:
+Normalize ball centers by the image diagonal. Track the state `[px, py, vx, vy]` using a constant-velocity Kalman filter with actual elapsed time `dt` and continuous white-acceleration process noise:
 
 $$
- s_A=\sqrt{\operatorname{area}(A)},\qquad s_B=\sqrt{\operatorname{area}(B)}
+F=\begin{bmatrix}I_2&dt I_2\\0&I_2\end{bmatrix},\qquad
+Q=\sigma_a^2\begin{bmatrix}dt^3 I_2/3&dt^2 I_2/2\\dt^2 I_2/2&dt I_2\end{bmatrix}.
 $$
 
-$$
- d_n=\frac{\lVert c_A-c_B\rVert_2}{(s_A+s_B)/2},\qquad
- r_s=\frac{\min(s_A,s_B)}{\max(s_A,s_B)}
-$$
+Gate candidates using squared Mahalanobis distance $d_M^2=e^T S^{-1}e$, where $e=z-H\hat{x}$, $S=H\hat{P}H^T+R$, $H=[I_2\;0]$, and $R=\sigma_z^2I_2$. This accounts for prediction and measurement uncertainty instead of using a fixed displacement limit. Among gated candidates, prioritize the highest distinct source count, then the lowest Mahalanobis distance. On initialization or reacquisition, prioritize source count, breaking ties by proximity to the shooter when available. Initialize velocity to zero and use the Joseph covariance update.
 
-Treat two boxes as duplicates when:
+| Parameter | Value |
+|---|---:|
+| Hoop association gate | 60 px |
+| Hoop smoothing / fallback duration | 5/30 s each |
+| Ball duplicate IoU | 0.50 |
+| Normalized duplicate center distance | 0.40 |
+| Minimum duplicate size similarity | 0.60 |
+| Measurement standard deviation | 0.003 |
+| Acceleration-noise parameter | 1.0 |
+| Initial velocity standard deviation | 0.8 |
+| Squared Mahalanobis gate | 11.83 |
+| Ball missing-observation timeout | 10/30 s |
 
-$$
- \operatorname{IoU}(A,B)\geq 0.50
- \quad\text{or}\quad (d_n\leq0.40\ \land\ r_s\geq0.60).
-$$
+The exported ball box is the selected merged observation, not a Kalman-generated box. Missing or rejected observations have `bbox: null`; predictions are diagnostic only. Reset after the timeout and allow reacquisition. Shared YOLO11m weights mean source agreement is not statistically independent evidence.
 
-IoU identifies overlapping detections; normalized distance also permits nearby boxes with imperfect overlap, while the size-similarity check limits inappropriate merges through the distance branch. These measures are invariant to uniform image scaling, although different viewpoints and partial occlusions can still change box geometry.
+**Selection evidence:** On the same 3,537-frame `session_01` detection cache, source-only association retained 2,578 frames, fixed 60/100-pixel gates retained 2,545/2,561, the selected Kalman method retained 2,511, and ByteTrack retained 1,652. Kalman association was selected for its time-dependent motion and uncertainty gating rather than maximum coverage alone. The second video retained 1,169/1,688 ball observations with the same Kalman configuration. These comparisons measure observation retention, not identity or localization accuracy; no frame-level tracking ground truth was used.
 
-Use greedy complete-link grouping: a candidate joins the first existing cluster only if it satisfies the duplicate condition with every member. This avoids merging distinct boxes through a chain of intermediate detections. Represent each cluster using the coordinate-wise median bounding box, preserving its contributing sources and the number of distinct detection passes (`source_count`). Median merging avoids weighting boxes by confidence scores from different models, which are not directly comparable.
+### 4.4 Phase 4 — Hybrid Shot Attempt Detection
 
-#### Time-based Kalman Filter
+The geometry branch supplies temporal anchors; the action branch independently detects shooting motions and can recover attempts missed by geometry. Neither branch is required to confirm the other. Candidate fusion is therefore recall-oriented rather than an AND filter.
 
-A fixed displacement gate can reject a rapidly moving ball, particularly during release or flight. Use a constant-velocity Kalman Filter to predict the next ball center and quantify prediction uncertainty rather than assuming a fixed maximum displacement per frame.
+#### Geometry branch
 
-Normalize the observed center by the image diagonal $D=\sqrt{W^2+H^2}$ to reduce sensitivity to image resolution. The state contains normalized position and velocity:
-
-$$
- \mathbf{x}=[p_x,p_y,v_x,v_y]^T.
-$$
-
-For the actual elapsed time $\Delta t$ between successive frames, predict the state and covariance:
-
-$$
- F=\begin{bmatrix}I_2&\Delta t I_2\\0&I_2\end{bmatrix},\qquad
- Q=\sigma_a^2\begin{bmatrix}
- \frac{\Delta t^3}{3}I_2&\frac{\Delta t^2}{2}I_2\\
- \frac{\Delta t^2}{2}I_2&\Delta t I_2
- \end{bmatrix}.
-$$
+For accepted ball observations and available tracked hoop boxes, compute the image-diagonal-normalized center distance:
 
 $$
- \hat{\mathbf{x}}=F\mathbf{x},\qquad \hat P=FPF^T+Q.
+d_t=\frac{\lVert b_t-h_t\rVert_2}{\sqrt{W^2+H^2}}.
 $$
 
-The continuous white-acceleration noise model allows departures from constant velocity and increases uncertainty during observation gaps. With observation matrix $H=[I_2\;0]$ and measurement covariance $R=\sigma_z^2 I_2$, evaluate each normalized candidate center $\mathbf{z}$ using squared Mahalanobis distance:
+Collect observations with `d_t ≤ 0.030`. Group successive near-hoop observations when their timestamps differ by at most 0.75 s; gaps may include missing or non-near observations. Select the minimum-distance frame as the event anchor. Each initial geometry clip spans 3 s before to 2 s after the anchor, clamped to video bounds. The anchor is the closest observed ball-to-hoop time, not a release or takeoff estimate. Near-hoop evidence alone cannot distinguish makes from misses or all non-shot motions.
 
-$$
- \mathbf{e}=\mathbf{z}-H\hat{\mathbf{x}},\qquad
- S=H\hat P H^T+R,\qquad
- d_M^2=\mathbf{e}^T S^{-1}\mathbf{e}.
-$$
+#### Action recognition branch
 
-Accept candidates for ranking only when $d_M^2\leq11.83$. Unlike a fixed pixel gate, this accounts for both predicted motion and its uncertainty. The current noise settings are measurement standard deviation $\sigma_z=0.003$, acceleration-noise parameter $\sigma_a=1.0$, and initial velocity standard deviation $0.8$ in normalized coordinates. These are heuristic settings, not calibrated probabilities of correct detection.
+`ActionRecognizer` runs MViTv2-S on 2-second sliding windows with a 0.25-second stride. Sample 16 distinct source frames at the first timestamps at or after the midpoint of each equal temporal bin. Append an end-aligned final window if needed, using the final decoded timestamp. Sequential decoding reuses frames across overlapping windows.
 
-#### Source-first candidate association
+Convert sampled frames to RGB and resize the full frame to fit a **160 × 288 (H × W)** tensor using aspect-preserving, antialiased bilinear resizing and minimal RGB128 padding. For 1920 × 1080 footage, the resized image occupies 160 × 284 pixels with two padding columns per side. Apply the official weight normalization. No person-centered crop or center crop is used. The modified forward path obtains the actual temporal/spatial patch grid from the original convolutional embedding and uses the model's relative positional interpolation, retaining all pretrained parameters and Transformer blocks.
 
-Among candidates passing the Mahalanobis gate, select the highest `source_count`, breaking ties with the lowest squared Mahalanobis distance. This prioritizes agreement across detection passes without allowing candidates outside the motion gate to override it. Full-frame and ROI YOLO11m detections share model weights, so their agreement is not independent statistical evidence.
+Use the softmax score for the Kinetics-400 `shooting basketball` class. A score ≥ 0.67 marks a positive window; this score is not a calibrated shot probability. Default inference is FP32, batch size 1, and exhaustive over all windows. The batch size is configurable.
 
-Source-first ranking reduces the risk of reinforcing an incorrect prediction when a plausible true ball has stronger detection support. On initialization or reacquisition, select the candidate with the highest source count and break ties by proximity to the shooter center when available. No hard person-proximity constraint is imposed during flight. Initialize velocity to zero with relatively high uncertainty, allowing motion to be estimated from subsequent observations.
+#### Temporal grouping and candidate fusion
 
-Update the Kalman state using the selected measurement and the Joseph covariance update for numerical stability. The exported ball box is the selected merged observation, not a box reconstructed from the filtered state.
+1. Merge consecutive positive windows into action fragments. Below-threshold or unavailable scores separate fragments. Preserve full window support and the highest-scoring window center.
+2. Merge adjacent fragments only when the gap between their positive window centers is ≤ 0.75 s, all intermediate scores are available, combined support is ≤ 6 s, and combined support expanded by ±0.5 s contains at most one geometry anchor. The 6-second limit applies to fragment merging, not final clip length.
+3. Initialize one candidate per geometry event. Expand each grouped action event's support by ±0.5 s, clamped to video bounds. Associate it with a geometry event only if exactly one anchor lies within its support ±0.5 s.
+4. For an unambiguous match, take the union of clip boundaries, retain the geometry anchor as the representative event time, and label the candidate `both`. Otherwise retain the action candidate independently as `action_only` (including ambiguous matches). Unmatched geometry events remain `geometry_only`. Preserve all original event IDs and sort candidates chronologically.
 
-```mermaid
-flowchart TD
-    A[Combine all three ball candidate lists] --> B[Scale-aware duplicate merging]
-    B --> C{Active track within timeout?}
-    C -->|No| D{Candidates available?}
-    D -->|Yes| E[Initialize: source count, then shooter proximity]
-    D -->|No| N[Missing observation]
-    C -->|Yes| F[Predict using actual elapsed time]
-    F --> G[Mahalanobis gating]
-    G --> H{Plausible candidate?}
-    H -->|Yes| I[Rank by source count, then Mahalanobis distance]
-    I --> J[Measurement update]
-    H -->|No| K[Missing or rejected observation]
-    K --> L[Retain predicted state until timeout]
-    E --> M[Export observed ball bbox]
-    J --> M
-    L --> N2[Export null bbox and diagnostic prediction]
-    N --> O[Continue to next frame]
-    M --> O
-    N2 --> O
-```
+#### Geometry-aware verification
 
-#### Missing observations and reacquisition
+Attach diagnostic evidence without hard rejection. Measure ball-center distance to the person rectangle, normalized by person height (zero inside the box). Record near-person observations (≤ 0.10), separation (≥ 0.15), sustained separation (≥ 0.20 s), observation coverage (≥ 90%), and longest missing interval (≤ 0.15 s for sufficient evidence). Summarize ball-to-hoop distance, approach/departure magnitude, and shared near-hoop observations. Statuses are `geometry_anchored`, `possible_duplicate`, `separation_supported`, `insufficient_evidence`, and `weak_separation`; every candidate remains eligible for downstream processing.
 
-Predict on every frame while the track is active, including frames without accepted measurements. If no candidates exist, return `missing`; if candidates exist but none passes the gate, return `rejected`. Both statuses retain a `null` observed bounding box. Reset the track when more than `10/30` seconds have elapsed since the last accepted observation, before associating the next frame.
+| Parameter | Default |
+|---|---:|
+| Model input (H × W), frames | 160 × 288, 16 |
+| Window duration / stride | 2.0 / 0.25 s |
+| Shooting score threshold | 0.67 |
+| Batch size | 1 |
+| Normalized ball-to-hoop threshold | 0.030 |
+| Geometry / action grouping gaps | 0.75 / 0.75 s |
+| Maximum merged action support | 6.0 s |
+| Association margin / action padding | 0.50 / 0.50 s |
+| Geometry pre-/post-padding | 3.0 / 2.0 s |
+| Selective inference / guard | Disabled / 0.75 s |
+| Normalized near-person / separation thresholds | 0.10 / 0.15 |
+| Minimum sustained separation | 0.20 s |
+| Sufficient observation coverage / max missing run | 0.90 / 0.15 s |
+| Hard rejection | Disabled |
 
-Store `predicted_center` separately as a diagnostic, together with the selected observation's association error and squared Mahalanobis distance when available. Predictions are not observations and are not used to fabricate missing boxes. Abrupt acceleration, bounces, and false-positive measurements can still cause incorrect associations or temporary rejection of genuine balls. The downstream shot detector must tolerate short gaps rather than require uninterrupted tracking.
+#### Design selection and validation
 
-### 4.4 Shot Attempt Detection (Planned)
+The following representative comparisons use `session_01` (117.98 s, 14 annotated attempts). Strict recall matches event times to annotation intervals without tolerance; the robustness column reports the worst recall with ±0.5 s tolerance over 20 trials removing 75% of valid geometry observations. Full coverage requires one candidate to contain the entire annotation interval. Thresholds are development operating points (0.67 held fixed for the MViTv2-S input comparison); hybrid FP and worst robustness recall use ±0.5 s tolerance. All rows use geometry-anchored fusion except the action-only recall column.
 
-Use a rule-based finite state machine (FSM) with time-based motion windows and observed person, ball, and hoop geometry:
+| Action configuration | Threshold | Action-only strict recall | Hybrid FP | Worst robustness recall |
+|---|---:|---:|---:|---:|
+| VideoMAE Base, ROI | 0.52 | 78.6% | 5 | 100% |
+| VideoMAE + R(2+1)D, OR | 0.73 | 85.7% | 5 | 100% |
+| MViTv2-B, ROI | 0.41 | 92.9% | 8 | 85.7% |
+| NCKU v2, window-pooled YOLO | 0.13 | 50.0% | 1 | 85.7% |
+| MViTv2-S, ROI | 0.67 | 100% | 1 | 100% |
+| MViTv2-S, rectangular 126 × 224 | 0.67 | 71.4% | 3 | 85.7% |
+| **MViTv2-S, rectangular 160 × 288** | **0.67** | **100%** | **0** | **100%** |
+| MViTv2-S, rectangular 224 × 398 | 0.67 | 100% | 1 | 100% |
 
-- **Possession:** establish evidence that the ball is near the shooter.
-- **Shooting candidate:** detect sustained motion consistent with a shot preparation and upward release.
-- **Release:** confirm separation from the shooter over a short interval, using subsequent ball motion as supporting evidence.
-- **Flight and reset:** record the attempt and prevent duplicate counts from flight or rebounds before accepting another attempt.
+Other evaluated alternatives include X-CLIP, Swin3D-T, VideoMAE Large, basketball-specific YOLO action detectors, center crop, letterbox, stretch, multi-crop, and lower spatial/temporal resolutions. Native frame-level YOLO grouping recovered all annotated events within tolerance but generated more extra candidates. The selected rectangular input removes dependency on person detections while retaining the full view and using fewer pixels than 224 × 224. Its model inference time was about 285 s versus 298 s for ROI and 624 s for 224 × 398, under the recorded development benchmark. MViTv2-B was evaluated with a converted checkpoint and 32 frames; numerical equivalence to the original SlowFast implementation was not independently established.
 
-```mermaid
-stateDiagram-v2
-    [*] --> Searching
-    Searching --> Possession: Ball near shooter
-    Possession --> Candidate: Sustained shooting motion
-    Candidate --> Possession: Unsupported release or dribble
-    Candidate --> Searching: Candidate expires
-    Candidate --> ShotConfirmed: Release evidence confirmed
-    ShotConfirmed --> InFlight: Record attempt and release time
-    InFlight --> Searching: Flight ends or timeout
-    InFlight --> Possession: Possession regained after flight
-```
+Geometry-only also found all 14 normal attempts, but its worst recall under 75% observation removal was 64.3%. The selected action-only configuration found all 14 with no FP, covering 13/14 full annotation intervals; fusion increased full coverage to 14/14. The fresh module integration run produced 465 windows, 25 action fragments, 14 grouped action events and 14 final candidates (all `both`): **14 TP, 0 FP, 0 FN, 100% strict precision/recall and full coverage**, totaling 84.73 s of candidate footage. Cache replay and fresh MPS inference agreed on all candidate structures and threshold decisions (maximum shooting-score difference $6.56\times10^{-7}$). The fresh batch-size-1 run took 304.22 s for the action timeline. These are candidate intervals, not extracted clips.
 
-Use shooter-relative geometry and scale-normalized motion where appropriate. Decreasing image y-coordinate and motion toward the hoop can support shot detection, but perspective changes the apparent direction and magnitude of motion. Avoid making either a rigid universal requirement across camera viewpoints. Hoop contact is not required because missed shots and airballs must count. Missing observations are unknown evidence, not proof of release or possession loss.
+Batch size 4 improved measured throughput by only about 4% over batch size 1; batch size 1 is the portable default to reduce memory requirements. Optional selective inference skips windows contained in one geometry clip with a 0.75 s boundary guard. It skipped 79/465 windows without new measured regressions over 76 simulated geometry scenarios, but changed some candidate boundaries. It remains disabled by default to protect nearby or unsupported shots.
 
-The objective is reliable event identification rather than reconstructing the entire trajectory. Thresholds and confirmation logic will be evaluated using shot-level precision and recall and release timing, not only frame-level detection coverage.
+These are development-set comparisons and simulated observation failures, not independent generalization results or real airball validation. Cross-viewpoint shot-level validation on `session_01-2` remains pending.
 
-### 4.5 Shot Clip Extraction and Shot Frame Estimation (Planned)
+### 4.5 Phase 5 — Shot Clip Extraction and Shot Frame Estimation (Planned)
 
-**Shot clip:** Extract original full-frame footage around the estimated release timestamp, initially using 1 second before and 3 seconds after release. Clamp to source-video bounds and adjust as necessary to retain the complete shot through its outcome without including another attempt. Stage 2 determines Make/Miss.
+Extract original full-frame footage using Phase 4 candidate boundaries, preserving source frame IDs and timestamps. Review clip separation and retain the complete attempt through its outcome; Stage 2 handles Make/Miss. Candidate peaks are event anchors, not release times.
 
-**Representative shot frame:** Following OmniScorer, estimate the shooter's last grounded position before takeoff. Start with a frame approximately 0.2 seconds before release and examine the shooter bounding box's bottom edge for evidence of takeoff. This is an approximation rather than a pose-based takeoff detector; the offset and selection rules require validation.
-
-```text
-                    Shot frame     Release                Outcome
-                         |            |                      |
-Time  -------------------+------------+----------------------+------>
-       |<------ 1 second before ----->|<---- 3 seconds after ------>|
-       |<------------------------- Shot clip ---------------------->|
-```
-
-Use the selected shooter box's bottom center, `((x1 + x2) / 2, y2)`, as an approximate ground-contact point for Stage 2's court homography. Mark the location as unreliable if the feet are occluded, the box is clipped, or a suitable pre-takeoff observation cannot be found. The camera viewpoint and person box geometry can affect this estimate.
+Following OmniScorer, estimate the shooter's last grounded position before takeoff using observed person/ball geometry around the shot. A possible approach is to inspect the person box bottom edge shortly before release; the estimation rule still requires validation. Use the representative person box bottom center `((x1+x2)/2, y2)` as an approximate court-contact point, with reliability information for missing, clipped, or occluded observations. Export a session reference frame for court calibration and preserve clip-local/source frame mappings. Release and frame selection parameters are not yet finalized. The proposed Stage 2 handoff is specified in Section 5.3.
 
 ## 5. Output Interface
 
-All bounding boxes use original-image pixel coordinates in `xyxy` format. Both caches preserve source metadata, the processed time interval, frame order, zero-based source frame IDs, and source-relative timestamps.
+### 5.1 Shared Conventions
 
-| Artifact | Content |
+- All `frame_id` values identify zero-based decoded **source-video** frames. All `timestamp` and time-boundary values are in seconds relative to the first source frame, not wall-clock time or nominal FPS.
+- Bounding boxes are `[x1, y1, x2, y2]` in original-image pixel coordinates (origin at top left, x rightward, y downward). ROI and action-model input coordinates are not exported as source coordinates.
+- Video `metadata` contains `source_video`, `width`, `height`, `fps`, `total_frames`, `duration_seconds`, and `codec`. FPS, frame count, or duration may be `null` when unavailable from the container; the reported frame count is not itself a verified decode count.
+- Use JSON `null` for missing values, never a zero box or a fabricated observation. IDs for windows, geometry events, action events, and final candidates start at 1 and are local to their respective lists within a run.
+
+### 5.2 Phase 1–4 Outputs
+
+The following interfaces reflect the current modules and actual test outputs. File names are the conventions used by the integration tests; the modules also return the corresponding Python dictionaries.
+
+| Phase / API | Output | Top-level fields |
+|---|---|---|
+| 1 — `VideoProcessor.get_metadata()` | Video metadata dictionary | Shared metadata fields above |
+| 1 — `VideoProcessor.frames()` | Iterator of frame dictionaries (in memory, not JSON) | `frame_id`, `timestamp`, `image` (H × W × 3 BGR uint8 array) |
+| 2 — `ObjectDetector.process_video()` | `raw_detections.json` | `metadata`, `start_time`, `end_time`, `configuration`, `frames` |
+| 3 — `ObjectTracker.process_detections()` | `tracked_detections.json` | `metadata`, `start_time`, `end_time`, `detection_configuration`, `configuration`, `frames` |
+| 4 — `ActionRecognizer.process_video()` | `action_timeline.json` | `metadata`, `configuration`, `summary`, `windows` |
+| 4 — `ShotDetector.process_detections()` | `shot_candidates.json` | `metadata`, `configuration`, `action_configuration`, `summary`, `geometry_events`, `action_events`, `grouped_action_events`, `candidates` |
+
+Phase 1 yields original-resolution images as needed; the JSON caches contain metadata and observations, not pixel arrays. Phase 2–3 processing intervals are start-inclusive and end-exclusive; a null `end_time` means processing to the end of the source video.
+
+**Phase 2 — raw frame record**
+
+Each `frames[]` record contains `frame_id`, `timestamp`, and five detection lists: `persons`, `primary_balls`, `fallback_balls`, `hoops`, and `roi_balls`. Each list contains zero or more objects of the following shape; an empty list means no retained detection.
+
+```json
+{"class": "roi_ball", "confidence": 0.70, "bbox": [175.0, 513.3, 202.8, 543.7], "source": "YOLO11m ROI"}
+```
+
+**Phase 3 — tracked frame record**
+
+Each `frames[]` record contains `frame_id`, `timestamp`, and the following selected observations:
+
+| Field | Structure / meaning |
 |---|---|
-| Raw detection cache (`raw_detections.json` in pipeline tests) | All filtered candidates and detection configuration |
-| Tracked detection cache (`tracked_detections.json`) | Selected person, hoop, and ball records, with detection and tracking configurations |
-| Annotated videos (diagnostic) | Raw and tracked bounding boxes, status, and prediction visualization |
+| `person` | Phase 2 detection object or `null` |
+| `hoop` | `bbox`, `raw_bbox`, `confidence`, `status` (`smoothed`, `fallback`, `missing`) |
+| `ball` | `frame_id`, `timestamp`, `bbox`, `status` (`initialized`, `tracked`, `missing`, `rejected`), `sources`, `source_count`, `predicted_center`, `association_error`, `mahalanobis_sq` |
 
-**Raw detection record** (illustrative):
+`hoop` and `ball` remain objects even when their `bbox` is null. Hoop fallback can supply a box but has null `raw_bbox` and `confidence`. Ball `bbox` is an accepted observation only; `predicted_center` is diagnostic and must not replace it. Ball source count is not a fused confidence. The hoop and ball boxes in Phase 3 are the preferred observations for downstream geometry.
+
+**Phase 4 — action timeline**
+
+Each `windows[]` record contains `window_id`, `start_time`, `end_time`, `center_time`, `frame_ids` (16 sampled source IDs), `timestamps` (corresponding 16 source times), `status`, and `MViTv2-S`. The model prediction contains `shooting_score`, `shooting_rank`, `top_predictions` (up to five `{class_id, label, score}` objects), and `inference_time` in seconds. `status` is `available` for scored windows or `skipped` for explicitly skipped ones; skipped windows have `MViTv2-S: null`. Window scores are not per-frame predictions. `summary` contains `total_windows`, `inferred_windows`, `skipped_windows`, and `runtime_seconds`; `configuration` records the model, dimensions, sampling, batch size, device, and selective inference settings.
+
+**Phase 4 — shot candidate cache**
+
+| List | Record fields |
+|---|---|
+| `geometry_events` | `event_id`, `source`, `first_near_hoop_time`, `last_near_hoop_time`, `closest_frame_id`, `closest_timestamp`, `minimum_distance`, `peak_time`, `num_observations` |
+| `action_events` | `event_id`, `first_positive_time`, `last_positive_time`, `peak_time`, `peak_score`, `support_start_time`, `support_end_time`, `num_windows` |
+| `grouped_action_events` | Same action event fields, plus `original_action_ids` referencing the original fragments |
+| `candidates` | `event_id`, `source`, `peak_time`, `clip_start_time`, `clip_end_time`, `clip_duration`, `geometry_event_id`, `closest_timestamp`, `closest_frame_id`, `minimum_distance`, `action_event_ids`, `original_action_event_ids`, `action_peak_times`, `action_peak_score`, `association_options`, `verification` |
+
+`source` is `both`, `geometry_only`, or `action_only`. Geometry references and distances are null when unavailable; action lists are empty and action score is null for geometry-only candidates. `action_event_ids` refer to grouped action events; `original_action_event_ids` refer to fragments. The `verification` object contains `status`, `person_geometry`, `hoop_geometry`, `shared_geometry_events`, `sustained_separation`, `sufficient_observations`, and `keep` (currently always true). The verification subobjects contain observation counts, coverage, distance/separation statistics and longest runs or closest-frame metadata; `shared_geometry_events` entries contain `geometry_event_id`, `closest_timestamp`, and `shared_observations`. `peak_time` denotes an event anchor, **not** release time. Candidate intervals may overlap. Stage 1 retains plausible attempts; Stage 2 may reject false positives or mark uncertain outcomes.
+
+For example, the first candidate from the fresh `session_01` run has the following fields (excerpt, numeric values rounded for readability):
 
 ```json
 {
-  "frame_id": 120,
-  "timestamp": 4.0,
-  "persons": [{"class": "person", "bbox": [720, 450, 820, 850], "confidence": 0.96, "source": "YOLO11m"}],
-  "primary_balls": [{"class": "primary_ball", "bbox": [800, 350, 830, 380], "confidence": 0.85, "source": "Basketball YOLOv8"}],
-  "fallback_balls": [],
-  "hoops": [{"class": "hoop", "bbox": [897, 356, 960, 419], "confidence": 0.92, "source": "Basketball YOLOv8"}],
-  "roi_balls": [{"class": "roi_ball", "bbox": [801, 351, 831, 381], "confidence": 0.81, "source": "YOLO11m ROI"}]
+  "event_id": 1,
+  "source": "both",
+  "peak_time": 1.7017,
+  "clip_start_time": 0.0,
+  "clip_end_time": 4.75,
+  "clip_duration": 4.75,
+  "geometry_event_id": 1,
+  "closest_frame_id": 51,
+  "action_event_ids": [1],
+  "original_action_event_ids": [1, 2, 3]
 }
 ```
 
-**Tracked detection record** (illustrative):
+`summary.json` and annotated videos are diagnostic integration-test artifacts, not required Stage 2 inputs. Evaluation annotations and outcome labels are not part of the production Stage 1 interface.
+
+### 5.3 Final Stage 1 → Stage 2 Handoff (Proposed)
+
+The proposed contract below is intended for parallel Stage 2 development. Treat it as the target interface for a Stage 2 loader, with schema version 1.0 reserved for the planned format. It specifies the planned interface, not files already produced by the current pipeline. Phase 5 will extract clips and estimate shot frames; the exact estimation algorithm is still open. Keep the existing Phase 1–4 caches as intermediate artifacts.
+
+```text
+<session_output>/
+├── stage1_manifest.json        # Stage 2 entry point
+├── reference_frame.png        # Original-resolution court calibration image
+└── shots/
+    └── shot_001/
+        ├── clip.mp4            # Original full-frame shot candidate footage
+        ├── shot_frame.png      # Representative pre-takeoff frame, if available
+        └── frames.json         # Clip-to-source mapping and tracked observations
+```
+
+**Session manifest — illustrative JSON (not a measured output):**
 
 ```json
 {
-  "frame_id": 120,
-  "timestamp": 4.0,
-  "person": {"class": "person", "bbox": [720, 450, 820, 850], "confidence": 0.96, "source": "YOLO11m"},
-  "hoop": {
-    "bbox": [898, 356, 960, 419],
-    "raw_bbox": [897, 356, 960, 419],
-    "confidence": 0.92,
-    "status": "smoothed"
-  },
-  "ball": {
-    "frame_id": 120,
-    "timestamp": 4.0,
-    "bbox": [800.5, 350.5, 830.5, 380.5],
-    "status": "tracked",
-    "sources": ["Basketball YOLOv8", "YOLO11m ROI"],
-    "source_count": 2,
-    "predicted_center": [813.0, 365.5],
-    "association_error": 2.5,
-    "mahalanobis_sq": 0.1
-  }
+  "schema_version": "1.0",
+  "session_id": "session_demo",
+  "metadata": {"source_video": "session_demo.mp4", "width": 1920, "height": 1080, "fps": 30.0, "total_frames": 900, "duration_seconds": 30.0, "codec": "h264"},
+  "reference_frame": {"path": "reference_frame.png", "source_frame_id": 0, "timestamp": 0.0},
+  "shots": [
+    {
+      "shot_id": 1,
+      "candidate_id": 1,
+      "source": "both",
+      "peak_time": 12.0,
+      "verification_status": "geometry_anchored",
+      "clip_path": "shots/shot_001/clip.mp4",
+      "clip_start_time": 9.0,
+      "clip_end_time": 14.0,
+      "clip_frame_count": 150,
+      "frames_path": "shots/shot_001/frames.json",
+      "release": {"source_frame_id": 312, "timestamp": 10.4},
+      "shot_frame": {
+        "path": "shots/shot_001/shot_frame.png",
+        "source_frame_id": 306,
+        "timestamp": 10.2,
+        "person_bbox": [720.0, 450.0, 820.0, 850.0],
+        "ground_contact_point": [770.0, 850.0],
+        "reliability": "reliable"
+      }
+    }
+  ]
 }
 ```
 
-The tracked ball record does not contain a fused detector confidence. Hoop confidence refers to the accepted raw detection, not the smoothed estimate. Ball statuses distinguish `initialized`, `tracked`, `missing`, and `rejected`.
+**Per-clip frame sidecar (`frames.json`) — schema:**
 
-**Planned shot-level outputs:** A clean session reference frame for court calibration, original shot clips, representative shot frames, and per-shot JSON metadata containing shot IDs, clip boundaries, release and representative frame IDs/timestamps, shooter position and reliability, and frame-level person/ball/hoop records. Preserve mappings between clip-local and source frame IDs. Do not export Make/Miss labels from Stage 1.
+Top-level fields: `shot_id` (matching the manifest), `frames` (one record per decoded clip frame, in clip order). Each record contains `clip_frame_id`, `clip_timestamp`, `source_frame_id`, `source_timestamp`, `person`, `hoop`, and `ball`. The last three fields reuse the Phase 3 tracked observation structures without changing source coordinates; any `ball.frame_id` and `ball.timestamp` remain source-relative. For example, the representative frame in the illustrative manifest corresponds to `clip_frame_id: 36`, `clip_timestamp: 1.2`, `source_frame_id: 306`, and `source_timestamp: 10.2`.
+
+**Contract for Stage 2 consumers:**
+
+| Field / convention | Expected behavior |
+|---|---|
+| `schema_version` | String identifying the proposed manifest schema. Update if incompatible changes are required. |
+| `session_id`, `shot_id`, `candidate_id` | String session identifier, session-local positive integer shot ID, and original Phase 4 `event_id`, respectively; one record per exported candidate initially. These are identifiers, not verified shot counts. |
+| Paths | Relative to the directory containing `stage1_manifest.json`, including paths inside `shot_frame`. No machine-specific absolute paths. |
+| `reference_frame` | Original-resolution image and source frame identity for session-level court calibration. May be null if unavailable. |
+| `clip_start_time`, `clip_end_time` | Source-time bounds, start-inclusive/end-exclusive, clamped to source video. Final exported bounds may be adjusted during Phase 5. |
+| Frame mapping | `clip_frame_id` starts at 0; `clip_timestamp` is relative to the first decoded clip frame. Source IDs/timestamps remain unchanged. `clip_frame_count` must equal the number of sidecar records and decoded clip frames. Export at original resolution, without overlays, spatial crop, or intentional frame resampling; use the sidecar rather than nominal FPS to align frames. |
+| `release` | Estimated source frame ID/time or `null`; never substitute `peak_time` for a missing estimate. |
+| `shot_frame` | Representative pre-takeoff frame record or `null` if unavailable. Its source frame must belong to the exported clip. `person_bbox` and `ground_contact_point` may be null. If `shot_frame` is null, no image path is required and `shot_frame.png` may be absent. Reliability is `reliable` or `uncertain` when a frame is available; `reliable` indicates a heuristic estimate, not verified ground truth. |
+| `ground_contact_point` | Approximate original-image `[x, y]` point (person-box bottom center) for Stage 2 homography. Treat uncertain or missing points accordingly; no court-coordinate conversion in Stage 1. |
+| Candidate validity | Preserve all exported candidates, including possible duplicates and action-only candidates. Stage 2 may classify `make`, `miss`, `not_a_shot`, or `uncertain`; no outcome label is supplied by Stage 1. |
+
+Stage 2 can use the manifest and clip sidecars for outcome analysis and the reference/shot frames and ground-contact point for court localization. The final output of Stage 2 is the shot chart; it need not consume raw detector caches for normal processing. The proposed handoff and extraction conventions must be validated against actual Phase 5 exports before being treated as a finalized API.
 
 ## References
 
-- Cheng et al., [OmniScorer: Real-Time Shot Spot Analysis for Court View Basketball Videos](https://doi.org/10.1145/3595916.3626349), ACM Multimedia Asia 2023, Figure 1 and Section 2.
+- Cheng et al., [OmniScorer: Real-Time Shot Spot Analysis for Court View Basketball Videos](https://doi.org/10.1145/3595916.3626349), ACM Multimedia Asia 2023.
+- Li et al., [MViTv2: Improved Multiscale Vision Transformers for Classification and Detection](https://arxiv.org/abs/2112.01526), CVPR 2022.
 - CSCI 5561 — Basketball Shot Tracker Project Proposal.
 - [Ultralytics YOLO11 documentation](https://docs.ultralytics.com/models/yolo11/).
 - [AI-Basketball-Shot-Detection-Tracker](https://github.com/avishah3/AI-Basketball-Shot-Detection-Tracker), source of the basketball-specific checkpoint.
+- Stage 1 experiment outputs: `stage1/test/test_phase1-3/`, `stage1/test/test_phase4_models/`, and `stage1/test/test_phase4/`.

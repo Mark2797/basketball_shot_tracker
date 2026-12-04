@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/Users/mengtautsai/Documents/GitHub/basketball_shot_tracker/stage1/test/test_phase4_models/test_mvit_v2_base.py", line 192, in main
+    model,params,loaded=load_model(args.checkpoint,args.device)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mengtautsai/Documents/GitHub/basketball_shot_tracker/stage1/test/test_phase4_models/test_mvit_v2_base.py", line 91, in load_model
+    if not path.is_file():raise FileNotFoundError(f'Download the official checkpoint first: {SOURCE}\nExpected path: {path}')
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: Download the official checkpoint first: https://dl.fbaipublicfiles.com/pyslowfast/model_zoo/mvitv2/pysf_video_models/MViTv2_B_32x3_k400_f304025456.pyth
+Expected path: /Users/mengtautsai/Documents/GitHub/basketball_shot_tracker/stage1/test/test_phase4_models/models/MViTv2_B_32x3_k400_f304025456.pyth

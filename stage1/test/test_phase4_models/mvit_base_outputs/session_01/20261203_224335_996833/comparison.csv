@@ -1,0 +1,4 @@
+model,threshold,action_candidates,action_strict_recall,action_tolerant_recall,action_full_coverage,hybrid_candidates,hybrid_tp,hybrid_fp,hybrid_fn,hybrid_strict_recall,hybrid_tolerant_recall,hybrid_precision,hybrid_f1,hybrid_f2,hybrid_full_coverage,hybrid_mean_best_tiou,hybrid_clip_seconds,random_loss_worst_recall,random_loss_worst_full,targeted_loss_worst_recall,targeted_loss_worst_full,targeted_loss_max_missing
+Geometry-only,,0,0.0,0.0,0,14,14,0,0,1.0,1.0,1.0,1.0,1.0,14,0.5721741747999953,68.7017,0.6428571428571429,9,0.9285714285714286,13,1
+mvit-v2-s,0.67,16,1.0,1.0,12,15,14,1,0,1.0,1.0,0.9333333333333333,0.9655172413793104,0.9859154929577465,14,0.5342056393956036,77.44496666666669,1.0,13,1.0,13,0
+mvit-v2-b,0.41,23,0.9285714285714286,1.0,13,22,14,8,0,1.0,1.0,0.6363636363636364,0.7777777777777778,0.8974358974358975,14,0.4056702732583616,148.11796666666666,0.8571428571428571,14,0.9285714285714286,13,0

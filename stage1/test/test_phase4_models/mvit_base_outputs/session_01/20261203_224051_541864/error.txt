@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/mengtautsai/Documents/GitHub/basketball_shot_tracker/stage1/test/test_phase4_models/test_mvit_v2_base.py", line 192, in main
+    model,params,loaded=load_model(args.checkpoint,args.device)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mengtautsai/Documents/GitHub/basketball_shot_tracker/stage1/test/test_phase4_models/test_mvit_v2_base.py", line 97, in load_model
+    loaded=port_state_dict(model,payload['model_state'])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mengtautsai/Documents/GitHub/basketball_shot_tracker/stage1/test/test_phase4_models/test_mvit_v2_base.py", line 74, in port_state_dict
+    raise ValueError(f'Unexpected source key: {key} -> {dest}')
+ValueError: Unexpected source key: blocks.2.proj.weight -> blocks.2.proj.weight

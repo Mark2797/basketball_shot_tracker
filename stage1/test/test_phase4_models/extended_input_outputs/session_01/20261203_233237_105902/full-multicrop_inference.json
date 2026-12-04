@@ -1,0 +1,829 @@
+{
+  "model": "mvit-v2-s",
+  "mode": "full-multicrop",
+  "device": "mps",
+  "smoke_test": true,
+  "input_shape": [
+    3,
+    16,
+    224,
+    224
+  ],
+  "num_inferred_windows": 3,
+  "model_calls": 9,
+  "preprocess_seconds": 0.21265575001598336,
+  "model_forward_seconds": 6.042950874012604,
+  "inference_seconds": 6.255606624028587,
+  "runtime_seconds": 6.604404792000423,
+  "scores": [
+    0.8410640358924866,
+    0.8125980496406555,
+    0.8199259042739868,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "predictions": [
+    {
+      "window_id": 1,
+      "roi_bbox": null,
+      "prediction": {
+        "view": "left/top",
+        "shooting_score": 0.8410640358924866,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "label": "shooting basketball",
+            "score": 0.8410640358924866
+          },
+          {
+            "label": "playing basketball",
+            "score": 0.04075121507048607
+          },
+          {
+            "label": "dribbling basketball",
+            "score": 0.03807783126831055
+          },
+          {
+            "label": "throwing ball",
+            "score": 0.0035323752090334892
+          },
+          {
+            "label": "dunking basketball",
+            "score": 0.0018332592444494367
+          }
+        ]
+      },
+      "views": [
+        {
+          "view": "left/top",
+          "shooting_score": 0.8410640358924866,
+          "shooting_rank": 1,
+          "top_predictions": [
+            {
+              "label": "shooting basketball",
+              "score": 0.8410640358924866
+            },
+            {
+              "label": "playing basketball",
+              "score": 0.04075121507048607
+            },
+            {
+              "label": "dribbling basketball",
+              "score": 0.03807783126831055
+            },
+            {
+              "label": "throwing ball",
+              "score": 0.0035323752090334892
+            },
+            {
+              "label": "dunking basketball",
+              "score": 0.0018332592444494367
+            }
+          ]
+        },
+        {
+          "view": "center",
+          "shooting_score": 0.6901320815086365,
+          "shooting_rank": 1,
+          "top_predictions": [
+            {
+              "label": "shooting basketball",
+              "score": 0.6901320815086365
+            },
+            {
+              "label": "dribbling basketball",
+              "score": 0.14165344834327698
+            },
+            {
+              "label": "playing basketball",
+              "score": 0.035031240433454514
+            },
+            {
+              "label": "dunking basketball",
+              "score": 0.003995575942099094
+            },
+            {
+              "label": "throwing ball",
+              "score": 0.003562559839338064
+            }
+          ]
+        },
+        {
+          "view": "right/bottom",
+          "shooting_score": 0.6872870922088623,
+          "shooting_rank": 1,
+          "top_predictions": [
+            {
+              "label": "shooting basketball",
+              "score": 0.6872870922088623
+            },
+            {
+              "label": "dribbling basketball",
+              "score": 0.18718549609184265
+            },
+            {
+              "label": "playing basketball",
+              "score": 0.022992108017206192
+            },
+            {
+              "label": "dunking basketball",
+              "score": 0.004415570292621851
+            },
+            {
+              "label": "passing American football (not in game)",
+              "score": 0.0027813026681542397
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "window_id": 2,
+      "roi_bbox": null,
+      "prediction": {
+        "view": "left/top",
+        "shooting_score": 0.8125980496406555,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "label": "shooting basketball",
+            "score": 0.8125980496406555
+          },
+          {
+            "label": "playing basketball",
+            "score": 0.05426451563835144
+          },
+          {
+            "label": "dribbling basketball",
+            "score": 0.04423797130584717
+          },
+          {
+            "label": "throwing ball",
+            "score": 0.0033602211624383926
+          },
+          {
+            "label": "dunking basketball",
+            "score": 0.00217897305265069
+          }
+        ]
+      },
+      "views": [
+        {
+          "view": "left/top",
+          "shooting_score": 0.8125980496406555,
+          "shooting_rank": 1,
+          "top_predictions": [
+            {
+              "label": "shooting basketball",
+              "score": 0.8125980496406555
+            },
+            {
+              "label": "playing basketball",
+              "score": 0.05426451563835144
+            },
+            {
+              "label": "dribbling basketball",
+              "score": 0.04423797130584717
+            },
+            {
+              "label": "throwing ball",
+              "score": 0.0033602211624383926
+            },
+            {
+              "label": "dunking basketball",
+              "score": 0.00217897305265069
+            }
+          ]
+        },
+        {
+          "view": "center",
+          "shooting_score": 0.678096354007721,
+          "shooting_rank": 1,
+          "top_predictions": [
+            {
+              "label": "shooting basketball",
+              "score": 0.678096354007721
+            },
+            {
+              "label": "dribbling basketball",
+              "score": 0.14815817773342133
+            },
+            {
+              "label": "playing basketball",
+              "score": 0.034712255001068115
+            },
+            {
+              "label": "dunking basketball",
+              "score": 0.003934004809707403
+            },
+            {
+              "label": "throwing ball",
+              "score": 0.0034106371458619833
+            }
+          ]
+        },
+        {
+          "view": "right/bottom",
+          "shooting_score": 0.6827138662338257,
+          "shooting_rank": 1,
+          "top_predictions": [
+            {
+              "label": "shooting basketball",
+              "score": 0.6827138662338257
+            },
+            {
+              "label": "dribbling basketball",
+              "score": 0.20057782530784607
+            },
+            {
+              "label": "playing basketball",
+              "score": 0.02392355166375637
+            },
+            {
+              "label": "dunking basketball",
+              "score": 0.003731478238478303
+            },
+            {
+              "label": "passing American football (not in game)",
+              "score": 0.0031181087251752615
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "window_id": 3,
+      "roi_bbox": null,
+      "prediction": {
+        "view": "left/top",
+        "shooting_score": 0.8199259042739868,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "label": "shooting basketball",
+            "score": 0.8199259042739868
+          },
+          {
+            "label": "dribbling basketball",
+            "score": 0.04922455549240112
+          },
+          {
+            "label": "playing basketball",
+            "score": 0.04542500153183937
+          },
+          {
+            "label": "dunking basketball",
+            "score": 0.002896541263908148
+          },
+          {
+            "label": "throwing ball",
+            "score": 0.002346874214708805
+          }
+        ]
+      },
+      "views": [
+        {
+          "view": "left/top",
+          "shooting_score": 0.8199259042739868,
+          "shooting_rank": 1,
+          "top_predictions": [
+            {
+              "label": "shooting basketball",
+              "score": 0.8199259042739868
+            },
+            {
+              "label": "dribbling basketball",
+              "score": 0.04922455549240112
+            },
+            {
+              "label": "playing basketball",
+              "score": 0.04542500153183937
+            },
+            {
+              "label": "dunking basketball",
+              "score": 0.002896541263908148
+            },
+            {
+              "label": "throwing ball",
+              "score": 0.002346874214708805
+            }
+          ]
+        },
+        {
+          "view": "center",
+          "shooting_score": 0.6592155694961548,
+          "shooting_rank": 1,
+          "top_predictions": [
+            {
+              "label": "shooting basketball",
+              "score": 0.6592155694961548
+            },
+            {
+              "label": "dribbling basketball",
+              "score": 0.16008469462394714
+            },
+            {
+              "label": "playing basketball",
+              "score": 0.03197626397013664
+            },
+            {
+              "label": "dunking basketball",
+              "score": 0.003693381091579795
+            },
+            {
+              "label": "throwing ball",
+              "score": 0.003474160097539425
+            }
+          ]
+        },
+        {
+          "view": "right/bottom",
+          "shooting_score": 0.6775273680686951,
+          "shooting_rank": 1,
+          "top_predictions": [
+            {
+              "label": "shooting basketball",
+              "score": 0.6775273680686951
+            },
+            {
+              "label": "dribbling basketball",
+              "score": 0.19988030195236206
+            },
+            {
+              "label": "playing basketball",
+              "score": 0.02274860441684723
+            },
+            {
+              "label": "passing American football (not in game)",
+              "score": 0.0036473653744906187
+            },
+            {
+              "label": "dunking basketball",
+              "score": 0.003400595858693123
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

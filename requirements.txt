@@ -18,6 +18,7 @@ contourpy==1.4.0
 cycler==0.12.1
 debugpy==1.8.22
 defusedxml==0.7.1
+et-xmlfile==2.0.0
 executing==2.3.0
 fastjsonschema==2.22.3
 filelock==4.3.2
@@ -25,8 +26,10 @@ fonttools==4.69.1
 fqdn==1.6.0
 fsspec==2026.9.0
 h11==0.16.0
+hf-xet==1.8.0
 httpcore==1.0.9
 httpx==0.29.0
+huggingface-hub==0.36.2
 idna==3.20
 ipykernel==7.4.0
 ipython==9.19.1
@@ -70,6 +73,7 @@ notebook-shim==0.2.4
 numpy==2.5.5
 nvidia-ml-py==13.615.71
 opencv-python==5.1.0.95
+openpyxl==3.1.5
 packaging==26.4
 pandocfilters==1.5.1
 parso==0.8.7
@@ -92,11 +96,13 @@ python-json-logger==4.2.0
 pyyaml==6.0.4
 pyzmq==27.3.0
 referencing==0.37.0
+regex==2026.12.2
 requests==2.34.2
 rfc3339-validator==0.1.4
 rfc3986-validator==0.1.1
 rfc3987-syntax==1.1.0
 rpds-py==2026.9.1
+safetensors==0.8.0
 send2trash==2.2.0
 setuptools==84.2.1
 six==1.17.0
@@ -105,10 +111,13 @@ stack-data==0.6.3
 sympy==1.14.0
 terminado==0.18.1
 tinycss2==1.5.1
+tokenizers==0.22.2
 torch==2.15.0
 torchvision==0.29.2
 tornado==6.6.2
+tqdm==4.70.1
 traitlets==5.16.1
+transformers==4.57.6
 typing-extensions==4.16.0
 tzdata==2026.6
 ultralytics==8.4.226

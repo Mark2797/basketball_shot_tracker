@@ -1,0 +1,103 @@
+{
+  "model": "mvit-v2-s",
+  "mode": "full-center",
+  "device": "mps",
+  "smoke_test": true,
+  "num_inferred_windows": 3,
+  "preprocess_seconds": 0.05535033399792155,
+  "model_forward_seconds": 2.1484686250005325,
+  "inference_seconds": 2.203818958998454,
+  "runtime_seconds": 2.5642612080009712,
+  "predictions": [
+    {
+      "window_id": 1,
+      "roi_bbox": null,
+      "prediction": {
+        "shooting_score": 0.6502068042755127,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "label": "shooting basketball",
+            "score": 0.6502068042755127
+          },
+          {
+            "label": "dribbling basketball",
+            "score": 0.20023922622203827
+          },
+          {
+            "label": "playing basketball",
+            "score": 0.038960929960012436
+          },
+          {
+            "label": "dunking basketball",
+            "score": 0.005549169145524502
+          },
+          {
+            "label": "passing American football (not in game)",
+            "score": 0.005380306392908096
+          }
+        ]
+      }
+    },
+    {
+      "window_id": 2,
+      "roi_bbox": null,
+      "prediction": {
+        "shooting_score": 0.6108777523040771,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "label": "shooting basketball",
+            "score": 0.6108777523040771
+          },
+          {
+            "label": "dribbling basketball",
+            "score": 0.22757917642593384
+          },
+          {
+            "label": "playing basketball",
+            "score": 0.038320593535900116
+          },
+          {
+            "label": "dunking basketball",
+            "score": 0.006174151785671711
+          },
+          {
+            "label": "passing American football (not in game)",
+            "score": 0.004360237158834934
+          }
+        ]
+      }
+    },
+    {
+      "window_id": 3,
+      "roi_bbox": null,
+      "prediction": {
+        "shooting_score": 0.6187071800231934,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "label": "shooting basketball",
+            "score": 0.6187071800231934
+          },
+          {
+            "label": "dribbling basketball",
+            "score": 0.2100580334663391
+          },
+          {
+            "label": "playing basketball",
+            "score": 0.04103245586156845
+          },
+          {
+            "label": "dunking basketball",
+            "score": 0.006018131040036678
+          },
+          {
+            "label": "throwing ball",
+            "score": 0.0034056506119668484
+          }
+        ]
+      }
+    }
+  ]
+}

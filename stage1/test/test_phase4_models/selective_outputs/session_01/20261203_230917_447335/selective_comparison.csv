@@ -1,0 +1,6 @@
+guard_seconds,normal_skipped,normal_inferred,normal_saving_fraction,normal_candidates,normal_fp,normal_full_coverage,normal_strict_recall,normal_tolerant_recall,new_strict_misses_trials,new_tolerant_misses_trials,lost_full_coverage_trials,new_missing_clips_trials,reduced_coverage_trials,max_fp_increase,mean_fp_change,passes_conservative_check
+0.0,163,281,0.36711711711711714,19,5,14,1.0,1.0,0,0,0,0,0,6,3.526315789473684,False
+0.25,135,309,0.30405405405405406,22,8,14,1.0,1.0,0,0,0,0,0,8,6.421052631578948,False
+0.5,107,337,0.240990990990991,23,9,14,1.0,1.0,0,0,0,0,0,10,7.5131578947368425,False
+0.75,79,365,0.17792792792792791,15,1,14,1.0,1.0,0,0,0,0,0,0,-0.039473684210526314,True
+1.0,52,392,0.11711711711711711,15,1,14,1.0,1.0,0,0,0,0,0,0,-0.039473684210526314,True

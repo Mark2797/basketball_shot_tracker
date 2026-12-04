@@ -1,0 +1,1082 @@
+{
+  "metadata": {
+    "source_video": "session_01.mp4",
+    "width": 1920,
+    "height": 1080,
+    "fps": 29.97850565723869,
+    "total_frames": 3537,
+    "duration_seconds": 117.98453333333333,
+    "codec": "h264"
+  },
+  "configuration": {
+    "model_id": "microsoft/xclip-base-patch32-16-frames",
+    "device": "mps",
+    "num_frames": 16,
+    "window_seconds": 2.0,
+    "input_mode": "fixed_temporal_roi",
+    "action_prompts": {
+      "shooting": "a basketball player shooting and releasing the ball toward the hoop",
+      "preparing": "a basketball player holding the ball in a shooting stance",
+      "dribbling": "a basketball player dribbling the ball",
+      "rebounding": "a basketball player catching a rebounding basketball",
+      "retrieving": "a basketball player chasing and picking up the basketball",
+      "holding": "a basketball player standing and holding the basketball",
+      "walking": "a basketball player walking or standing on the court"
+    },
+    "weights_format": "safetensors",
+    "score_type": "prompt_relative_softmax",
+    "evaluation_scope": "initial_feasibility"
+  },
+  "summary": {
+    "total_windows": 11,
+    "valid_predictions": 11,
+    "mean_inference_seconds": 0.20471891281869664
+  },
+  "results": [
+    {
+      "window_id": 1,
+      "start_time": 0.0,
+      "end_time": 2.0,
+      "center_time": 1.0,
+      "roi_bbox": [
+        0,
+        279,
+        559,
+        838
+      ],
+      "person_coverage": 1.0,
+      "VideoMAE": {
+        "shooting_class_id": 296,
+        "shooting_score": 0.7113730907440186,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "class_id": 296,
+            "label": "shooting basketball",
+            "score": 0.7113730907440186
+          },
+          {
+            "class_id": 220,
+            "label": "playing basketball",
+            "score": 0.05045384168624878
+          },
+          {
+            "class_id": 357,
+            "label": "throwing ball",
+            "score": 0.031000787392258644
+          },
+          {
+            "class_id": 99,
+            "label": "dribbling basketball",
+            "score": 0.027506383135914803
+          },
+          {
+            "class_id": 251,
+            "label": "playing volleyball",
+            "score": 0.02318533882498741
+          }
+        ],
+        "inference_time": 0.1315849580023496
+      },
+      "R(2+1)D-18": {
+        "shooting_class_id": 296,
+        "shooting_score": 0.5988693237304688,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "class_id": 296,
+            "label": "shooting basketball",
+            "score": 0.5988693237304688
+          },
+          {
+            "class_id": 220,
+            "label": "playing basketball",
+            "score": 0.254938006401062
+          },
+          {
+            "class_id": 99,
+            "label": "dribbling basketball",
+            "score": 0.04827294126152992
+          },
+          {
+            "class_id": 298,
+            "label": "shot put",
+            "score": 0.02500927820801735
+          },
+          {
+            "class_id": 357,
+            "label": "throwing ball",
+            "score": 0.02069845050573349
+          }
+        ],
+        "inference_time": 0.04918804200133309
+      },
+      "X-CLIP": {
+        "shooting_score": 0.052252769470214844,
+        "shooting_rank": 6,
+        "top_action": "holding",
+        "top_score": 0.4108775854110718,
+        "action_scores": {
+          "shooting": 0.052252769470214844,
+          "preparing": 0.2581240236759186,
+          "dribbling": 0.006892891135066748,
+          "rebounding": 0.08543027937412262,
+          "retrieving": 0.05932477116584778,
+          "holding": 0.4108775854110718,
+          "walking": 0.12709762156009674
+        },
+        "inference_time": 1.4073895000001357
+      }
+    },
+    {
+      "window_id": 22,
+      "start_time": 5.25,
+      "end_time": 7.25,
+      "center_time": 6.25,
+      "roi_bbox": [
+        0,
+        283,
+        555,
+        838
+      ],
+      "person_coverage": 1.0,
+      "VideoMAE": {
+        "shooting_class_id": 296,
+        "shooting_score": 0.7215298414230347,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "class_id": 296,
+            "label": "shooting basketball",
+            "score": 0.7215298414230347
+          },
+          {
+            "class_id": 220,
+            "label": "playing basketball",
+            "score": 0.04851970449090004
+          },
+          {
+            "class_id": 99,
+            "label": "dribbling basketball",
+            "score": 0.03001285158097744
+          },
+          {
+            "class_id": 357,
+            "label": "throwing ball",
+            "score": 0.017952581867575645
+          },
+          {
+            "class_id": 209,
+            "label": "passing American football (not in game)",
+            "score": 0.008067683316767216
+          }
+        ],
+        "inference_time": 0.1239402909995988
+      },
+      "R(2+1)D-18": {
+        "shooting_class_id": 296,
+        "shooting_score": 0.3627644181251526,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "class_id": 296,
+            "label": "shooting basketball",
+            "score": 0.3627644181251526
+          },
+          {
+            "class_id": 220,
+            "label": "playing basketball",
+            "score": 0.3408997058868408
+          },
+          {
+            "class_id": 99,
+            "label": "dribbling basketball",
+            "score": 0.12567543983459473
+          },
+          {
+            "class_id": 343,
+            "label": "swinging legs",
+            "score": 0.05915204435586929
+          },
+          {
+            "class_id": 298,
+            "label": "shot put",
+            "score": 0.029650790616869926
+          }
+        ],
+        "inference_time": 0.04949850000048173
+      },
+      "X-CLIP": {
+        "shooting_score": 0.05535539984703064,
+        "shooting_rank": 6,
+        "top_action": "holding",
+        "top_score": 0.3944944739341736,
+        "action_scores": {
+          "shooting": 0.05535539984703064,
+          "preparing": 0.22915878891944885,
+          "dribbling": 0.01054722536355257,
+          "rebounding": 0.09709154814481735,
+          "retrieving": 0.09737808257341385,
+          "holding": 0.3944944739341736,
+          "walking": 0.11597441881895065
+        },
+        "inference_time": 0.08904066600007354
+      }
+    },
+    {
+      "window_id": 44,
+      "start_time": 10.75,
+      "end_time": 12.75,
+      "center_time": 11.75,
+      "roi_bbox": [
+        56,
+        264,
+        671,
+        879
+      ],
+      "person_coverage": 1.0,
+      "VideoMAE": {
+        "shooting_class_id": 296,
+        "shooting_score": 0.7466828227043152,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "class_id": 296,
+            "label": "shooting basketball",
+            "score": 0.7466828227043152
+          },
+          {
+            "class_id": 220,
+            "label": "playing basketball",
+            "score": 0.0655709058046341
+          },
+          {
+            "class_id": 99,
+            "label": "dribbling basketball",
+            "score": 0.03267034515738487
+          },
+          {
+            "class_id": 357,
+            "label": "throwing ball",
+            "score": 0.00821725558489561
+          },
+          {
+            "class_id": 107,
+            "label": "dunking basketball",
+            "score": 0.0036738349590450525
+          }
+        ],
+        "inference_time": 0.13001749999966705
+      },
+      "R(2+1)D-18": {
+        "shooting_class_id": 296,
+        "shooting_score": 0.5669071674346924,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "class_id": 296,
+            "label": "shooting basketball",
+            "score": 0.5669071674346924
+          },
+          {
+            "class_id": 99,
+            "label": "dribbling basketball",
+            "score": 0.25410857796669006
+          },
+          {
+            "class_id": 357,
+            "label": "throwing ball",
+            "score": 0.11952783167362213
+          },
+          {
+            "class_id": 220,
+            "label": "playing basketball",
+            "score": 0.05061643198132515
+          },
+          {
+            "class_id": 209,
+            "label": "passing American football (not in game)",
+            "score": 0.0033535261172801256
+          }
+        ],
+        "inference_time": 0.052568540999345714
+      },
+      "X-CLIP": {
+        "shooting_score": 0.05207232013344765,
+        "shooting_rank": 6,
+        "top_action": "holding",
+        "top_score": 0.47766590118408203,
+        "action_scores": {
+          "shooting": 0.05207232013344765,
+          "preparing": 0.13679252564907074,
+          "dribbling": 0.025919262319803238,
+          "rebounding": 0.10370008647441864,
+          "retrieving": 0.13961240649223328,
+          "holding": 0.47766590118408203,
+          "walking": 0.06423747539520264
+        },
+        "inference_time": 0.08182879200103343
+      }
+    },
+    {
+      "window_id": 47,
+      "start_time": 11.5,
+      "end_time": 13.5,
+      "center_time": 12.5,
+      "roi_bbox": [
+        73,
+        263,
+        690,
+        880
+      ],
+      "person_coverage": 1.0,
+      "VideoMAE": {
+        "shooting_class_id": 296,
+        "shooting_score": 0.6944198608398438,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "class_id": 296,
+            "label": "shooting basketball",
+            "score": 0.6944198608398438
+          },
+          {
+            "class_id": 220,
+            "label": "playing basketball",
+            "score": 0.0922318622469902
+          },
+          {
+            "class_id": 357,
+            "label": "throwing ball",
+            "score": 0.018229717388749123
+          },
+          {
+            "class_id": 99,
+            "label": "dribbling basketball",
+            "score": 0.017073439434170723
+          },
+          {
+            "class_id": 251,
+            "label": "playing volleyball",
+            "score": 0.00853165052831173
+          }
+        ],
+        "inference_time": 0.12400450000131968
+      },
+      "R(2+1)D-18": {
+        "shooting_class_id": 296,
+        "shooting_score": 0.44352710247039795,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "class_id": 296,
+            "label": "shooting basketball",
+            "score": 0.44352710247039795
+          },
+          {
+            "class_id": 357,
+            "label": "throwing ball",
+            "score": 0.16149289906024933
+          },
+          {
+            "class_id": 99,
+            "label": "dribbling basketball",
+            "score": 0.14353740215301514
+          },
+          {
+            "class_id": 220,
+            "label": "playing basketball",
+            "score": 0.13768121600151062
+          },
+          {
+            "class_id": 251,
+            "label": "playing volleyball",
+            "score": 0.04489776864647865
+          }
+        ],
+        "inference_time": 0.049939458000153536
+      },
+      "X-CLIP": {
+        "shooting_score": 0.10202101618051529,
+        "shooting_rank": 4,
+        "top_action": "holding",
+        "top_score": 0.3844897449016571,
+        "action_scores": {
+          "shooting": 0.10202101618051529,
+          "preparing": 0.20315012335777283,
+          "dribbling": 0.009821614250540733,
+          "rebounding": 0.09352711588144302,
+          "retrieving": 0.12552222609519958,
+          "holding": 0.3844897449016571,
+          "walking": 0.08146819472312927
+        },
+        "inference_time": 0.08151383299991721
+      }
+    },
+    {
+      "window_id": 120,
+      "start_time": 29.75,
+      "end_time": 31.75,
+      "center_time": 30.75,
+      "roi_bbox": [
+        25,
+        288,
+        1430,
+        1004
+      ],
+      "person_coverage": 1.0,
+      "VideoMAE": {
+        "shooting_class_id": 296,
+        "shooting_score": 0.4177553653717041,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "class_id": 296,
+            "label": "shooting basketball",
+            "score": 0.4177553653717041
+          },
+          {
+            "class_id": 99,
+            "label": "dribbling basketball",
+            "score": 0.1501244604587555
+          },
+          {
+            "class_id": 220,
+            "label": "playing basketball",
+            "score": 0.09320328384637833
+          },
+          {
+            "class_id": 107,
+            "label": "dunking basketball",
+            "score": 0.027605537325143814
+          },
+          {
+            "class_id": 251,
+            "label": "playing volleyball",
+            "score": 0.0036534350365400314
+          }
+        ],
+        "inference_time": 0.1242383749995497
+      },
+      "R(2+1)D-18": {
+        "shooting_class_id": 296,
+        "shooting_score": 0.9732720255851746,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "class_id": 296,
+            "label": "shooting basketball",
+            "score": 0.9732720255851746
+          },
+          {
+            "class_id": 99,
+            "label": "dribbling basketball",
+            "score": 0.018518859520554543
+          },
+          {
+            "class_id": 107,
+            "label": "dunking basketball",
+            "score": 0.006895814556628466
+          },
+          {
+            "class_id": 220,
+            "label": "playing basketball",
+            "score": 0.000977393938228488
+          },
+          {
+            "class_id": 357,
+            "label": "throwing ball",
+            "score": 0.0001040211645886302
+          }
+        ],
+        "inference_time": 0.049773750000895234
+      },
+      "X-CLIP": {
+        "shooting_score": 0.07047242671251297,
+        "shooting_rank": 5,
+        "top_action": "retrieving",
+        "top_score": 0.3348682224750519,
+        "action_scores": {
+          "shooting": 0.07047242671251297,
+          "preparing": 0.11247166246175766,
+          "dribbling": 0.03155529499053955,
+          "rebounding": 0.23798125982284546,
+          "retrieving": 0.3348682224750519,
+          "holding": 0.14752627909183502,
+          "walking": 0.06512489914894104
+        },
+        "inference_time": 0.09051504200033378
+      }
+    },
+    {
+      "window_id": 200,
+      "start_time": 49.75,
+      "end_time": 51.75,
+      "center_time": 50.75,
+      "roi_bbox": [
+        560,
+        197,
+        1411,
+        1048
+      ],
+      "person_coverage": 1.0,
+      "VideoMAE": {
+        "shooting_class_id": 296,
+        "shooting_score": 0.4509027302265167,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "class_id": 296,
+            "label": "shooting basketball",
+            "score": 0.4509027302265167
+          },
+          {
+            "class_id": 99,
+            "label": "dribbling basketball",
+            "score": 0.17755748331546783
+          },
+          {
+            "class_id": 220,
+            "label": "playing basketball",
+            "score": 0.08601436764001846
+          },
+          {
+            "class_id": 107,
+            "label": "dunking basketball",
+            "score": 0.023151645436882973
+          },
+          {
+            "class_id": 251,
+            "label": "playing volleyball",
+            "score": 0.006798403337597847
+          }
+        ],
+        "inference_time": 0.12499845799902687
+      },
+      "R(2+1)D-18": {
+        "shooting_class_id": 296,
+        "shooting_score": 0.7878122329711914,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "class_id": 296,
+            "label": "shooting basketball",
+            "score": 0.7878122329711914
+          },
+          {
+            "class_id": 99,
+            "label": "dribbling basketball",
+            "score": 0.1266537606716156
+          },
+          {
+            "class_id": 107,
+            "label": "dunking basketball",
+            "score": 0.03480624407529831
+          },
+          {
+            "class_id": 220,
+            "label": "playing basketball",
+            "score": 0.016267575323581696
+          },
+          {
+            "class_id": 357,
+            "label": "throwing ball",
+            "score": 0.0077490778639912605
+          }
+        ],
+        "inference_time": 0.049448290999862365
+      },
+      "X-CLIP": {
+        "shooting_score": 0.053289227187633514,
+        "shooting_rank": 5,
+        "top_action": "retrieving",
+        "top_score": 0.49390366673469543,
+        "action_scores": {
+          "shooting": 0.053289227187633514,
+          "preparing": 0.08102237433195114,
+          "dribbling": 0.028442122042179108,
+          "rebounding": 0.2383524626493454,
+          "retrieving": 0.49390366673469543,
+          "holding": 0.05868258327245712,
+          "walking": 0.04630748927593231
+        },
+        "inference_time": 0.08149775000129011
+      }
+    },
+    {
+      "window_id": 216,
+      "start_time": 53.75,
+      "end_time": 55.75,
+      "center_time": 54.75,
+      "roi_bbox": [
+        1183,
+        292,
+        1824,
+        933
+      ],
+      "person_coverage": 1.0,
+      "VideoMAE": {
+        "shooting_class_id": 296,
+        "shooting_score": 0.6961897611618042,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "class_id": 296,
+            "label": "shooting basketball",
+            "score": 0.6961897611618042
+          },
+          {
+            "class_id": 220,
+            "label": "playing basketball",
+            "score": 0.05684775114059448
+          },
+          {
+            "class_id": 251,
+            "label": "playing volleyball",
+            "score": 0.03680217266082764
+          },
+          {
+            "class_id": 357,
+            "label": "throwing ball",
+            "score": 0.030933771282434464
+          },
+          {
+            "class_id": 50,
+            "label": "catching or throwing softball",
+            "score": 0.012517446652054787
+          }
+        ],
+        "inference_time": 0.12447450000036042
+      },
+      "R(2+1)D-18": {
+        "shooting_class_id": 296,
+        "shooting_score": 0.7297619581222534,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "class_id": 296,
+            "label": "shooting basketball",
+            "score": 0.7297619581222534
+          },
+          {
+            "class_id": 298,
+            "label": "shot put",
+            "score": 0.11397036164999008
+          },
+          {
+            "class_id": 209,
+            "label": "passing American football (not in game)",
+            "score": 0.06569235771894455
+          },
+          {
+            "class_id": 99,
+            "label": "dribbling basketball",
+            "score": 0.038702014833688736
+          },
+          {
+            "class_id": 220,
+            "label": "playing basketball",
+            "score": 0.01870843395590782
+          }
+        ],
+        "inference_time": 0.049533792000147514
+      },
+      "X-CLIP": {
+        "shooting_score": 0.2044200301170349,
+        "shooting_rank": 3,
+        "top_action": "preparing",
+        "top_score": 0.2653745412826538,
+        "action_scores": {
+          "shooting": 0.2044200301170349,
+          "preparing": 0.2653745412826538,
+          "dribbling": 0.019571177661418915,
+          "rebounding": 0.07655742764472961,
+          "retrieving": 0.11609575152397156,
+          "holding": 0.26075151562690735,
+          "walking": 0.057229600846767426
+        },
+        "inference_time": 0.07859537500189617
+      }
+    },
+    {
+      "window_id": 271,
+      "start_time": 67.5,
+      "end_time": 69.5,
+      "center_time": 68.5,
+      "roi_bbox": [
+        35,
+        247,
+        828,
+        1040
+      ],
+      "person_coverage": 1.0,
+      "VideoMAE": {
+        "shooting_class_id": 296,
+        "shooting_score": 0.7151065468788147,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "class_id": 296,
+            "label": "shooting basketball",
+            "score": 0.7151065468788147
+          },
+          {
+            "class_id": 220,
+            "label": "playing basketball",
+            "score": 0.08171939104795456
+          },
+          {
+            "class_id": 99,
+            "label": "dribbling basketball",
+            "score": 0.028490079566836357
+          },
+          {
+            "class_id": 251,
+            "label": "playing volleyball",
+            "score": 0.02531648427248001
+          },
+          {
+            "class_id": 107,
+            "label": "dunking basketball",
+            "score": 0.011961536481976509
+          }
+        ],
+        "inference_time": 0.12461095900289365
+      },
+      "R(2+1)D-18": {
+        "shooting_class_id": 296,
+        "shooting_score": 0.02087082900106907,
+        "shooting_rank": 6,
+        "top_predictions": [
+          {
+            "class_id": 357,
+            "label": "throwing ball",
+            "score": 0.38405144214630127
+          },
+          {
+            "class_id": 94,
+            "label": "dodgeball",
+            "score": 0.29093030095100403
+          },
+          {
+            "class_id": 220,
+            "label": "playing basketball",
+            "score": 0.12690885365009308
+          },
+          {
+            "class_id": 298,
+            "label": "shot put",
+            "score": 0.05427904054522514
+          },
+          {
+            "class_id": 245,
+            "label": "playing squash or racquetball",
+            "score": 0.04911509528756142
+          }
+        ],
+        "inference_time": 0.04938633300116635
+      },
+      "X-CLIP": {
+        "shooting_score": 0.05148908495903015,
+        "shooting_rank": 7,
+        "top_action": "retrieving",
+        "top_score": 0.2567828893661499,
+        "action_scores": {
+          "shooting": 0.05148908495903015,
+          "preparing": 0.15061578154563904,
+          "dribbling": 0.08942773938179016,
+          "rebounding": 0.14700306951999664,
+          "retrieving": 0.2567828893661499,
+          "holding": 0.2154695689678192,
+          "walking": 0.08921188861131668
+        },
+        "inference_time": 0.0838315840010182
+      }
+    },
+    {
+      "window_id": 325,
+      "start_time": 81.0,
+      "end_time": 83.0,
+      "center_time": 82.0,
+      "roi_bbox": [
+        737,
+        296,
+        1383,
+        942
+      ],
+      "person_coverage": 1.0,
+      "VideoMAE": {
+        "shooting_class_id": 296,
+        "shooting_score": 0.395169198513031,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "class_id": 296,
+            "label": "shooting basketball",
+            "score": 0.395169198513031
+          },
+          {
+            "class_id": 99,
+            "label": "dribbling basketball",
+            "score": 0.16320718824863434
+          },
+          {
+            "class_id": 220,
+            "label": "playing basketball",
+            "score": 0.08036944270133972
+          },
+          {
+            "class_id": 107,
+            "label": "dunking basketball",
+            "score": 0.06296531856060028
+          },
+          {
+            "class_id": 251,
+            "label": "playing volleyball",
+            "score": 0.004609064664691687
+          }
+        ],
+        "inference_time": 0.12808420799774467
+      },
+      "R(2+1)D-18": {
+        "shooting_class_id": 296,
+        "shooting_score": 0.7277107834815979,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "class_id": 296,
+            "label": "shooting basketball",
+            "score": 0.7277107834815979
+          },
+          {
+            "class_id": 107,
+            "label": "dunking basketball",
+            "score": 0.10663823038339615
+          },
+          {
+            "class_id": 99,
+            "label": "dribbling basketball",
+            "score": 0.10376936942338943
+          },
+          {
+            "class_id": 220,
+            "label": "playing basketball",
+            "score": 0.05813306197524071
+          },
+          {
+            "class_id": 94,
+            "label": "dodgeball",
+            "score": 0.0007407070370391011
+          }
+        ],
+        "inference_time": 0.0496577919984702
+      },
+      "X-CLIP": {
+        "shooting_score": 0.08395254611968994,
+        "shooting_rank": 6,
+        "top_action": "retrieving",
+        "top_score": 0.3556458055973053,
+        "action_scores": {
+          "shooting": 0.08395254611968994,
+          "preparing": 0.12447986751794815,
+          "dribbling": 0.05591154471039772,
+          "rebounding": 0.18073824048042297,
+          "retrieving": 0.3556458055973053,
+          "holding": 0.08458211272954941,
+          "walking": 0.11468978971242905
+        },
+        "inference_time": 0.08279024999865214
+      }
+    },
+    {
+      "window_id": 360,
+      "start_time": 89.75,
+      "end_time": 91.75,
+      "center_time": 90.75,
+      "roi_bbox": [
+        431,
+        365,
+        1626,
+        906
+      ],
+      "person_coverage": 1.0,
+      "VideoMAE": {
+        "shooting_class_id": 296,
+        "shooting_score": 0.4672526717185974,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "class_id": 296,
+            "label": "shooting basketball",
+            "score": 0.4672526717185974
+          },
+          {
+            "class_id": 220,
+            "label": "playing basketball",
+            "score": 0.09696082770824432
+          },
+          {
+            "class_id": 99,
+            "label": "dribbling basketball",
+            "score": 0.05673661455512047
+          },
+          {
+            "class_id": 107,
+            "label": "dunking basketball",
+            "score": 0.033189352601766586
+          },
+          {
+            "class_id": 94,
+            "label": "dodgeball",
+            "score": 0.0143276397138834
+          }
+        ],
+        "inference_time": 0.1272359159993357
+      },
+      "R(2+1)D-18": {
+        "shooting_class_id": 296,
+        "shooting_score": 0.8933134078979492,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "class_id": 296,
+            "label": "shooting basketball",
+            "score": 0.8933134078979492
+          },
+          {
+            "class_id": 251,
+            "label": "playing volleyball",
+            "score": 0.04377662017941475
+          },
+          {
+            "class_id": 245,
+            "label": "playing squash or racquetball",
+            "score": 0.025451138615608215
+          },
+          {
+            "class_id": 107,
+            "label": "dunking basketball",
+            "score": 0.01180170476436615
+          },
+          {
+            "class_id": 357,
+            "label": "throwing ball",
+            "score": 0.007140028290450573
+          }
+        ],
+        "inference_time": 0.05094154200196499
+      },
+      "X-CLIP": {
+        "shooting_score": 0.13150645792484283,
+        "shooting_rank": 4,
+        "top_action": "rebounding",
+        "top_score": 0.2378605157136917,
+        "action_scores": {
+          "shooting": 0.13150645792484283,
+          "preparing": 0.21946407854557037,
+          "dribbling": 0.022003989666700363,
+          "rebounding": 0.2378605157136917,
+          "retrieving": 0.09813674539327621,
+          "holding": 0.17214404046535492,
+          "walking": 0.11888416111469269
+        },
+        "inference_time": 0.08725591600159532
+      }
+    },
+    {
+      "window_id": 432,
+      "start_time": 107.75,
+      "end_time": 109.75,
+      "center_time": 108.75,
+      "roi_bbox": [
+        0,
+        39,
+        1041,
+        1080
+      ],
+      "person_coverage": 1.0,
+      "VideoMAE": {
+        "shooting_class_id": 296,
+        "shooting_score": 0.7076643705368042,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "class_id": 296,
+            "label": "shooting basketball",
+            "score": 0.7076643705368042
+          },
+          {
+            "class_id": 99,
+            "label": "dribbling basketball",
+            "score": 0.07854389399290085
+          },
+          {
+            "class_id": 220,
+            "label": "playing basketball",
+            "score": 0.06483311951160431
+          },
+          {
+            "class_id": 107,
+            "label": "dunking basketball",
+            "score": 0.006182505749166012
+          },
+          {
+            "class_id": 209,
+            "label": "passing American football (not in game)",
+            "score": 0.0028336227405816317
+          }
+        ],
+        "inference_time": 0.12435891600034665
+      },
+      "R(2+1)D-18": {
+        "shooting_class_id": 296,
+        "shooting_score": 0.10709216445684433,
+        "shooting_rank": 2,
+        "top_predictions": [
+          {
+            "class_id": 99,
+            "label": "dribbling basketball",
+            "score": 0.7441577911376953
+          },
+          {
+            "class_id": 296,
+            "label": "shooting basketball",
+            "score": 0.10709216445684433
+          },
+          {
+            "class_id": 357,
+            "label": "throwing ball",
+            "score": 0.047752369195222855
+          },
+          {
+            "class_id": 220,
+            "label": "playing basketball",
+            "score": 0.03652993589639664
+          },
+          {
+            "class_id": 245,
+            "label": "playing squash or racquetball",
+            "score": 0.019638657569885254
+          }
+        ],
+        "inference_time": 0.04898154200054705
+      },
+      "X-CLIP": {
+        "shooting_score": 0.0179051011800766,
+        "shooting_rank": 7,
+        "top_action": "retrieving",
+        "top_score": 0.34218305349349976,
+        "action_scores": {
+          "shooting": 0.0179051011800766,
+          "preparing": 0.0943966880440712,
+          "dribbling": 0.018551010638475418,
+          "rebounding": 0.2188330441713333,
+          "retrieving": 0.34218305349349976,
+          "holding": 0.23195300996303558,
+          "walking": 0.07617811858654022
+        },
+        "inference_time": 0.08764933299971744
+      }
+    }
+  ]
+}

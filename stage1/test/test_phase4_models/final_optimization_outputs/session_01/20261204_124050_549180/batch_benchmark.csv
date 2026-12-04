@@ -1,0 +1,4 @@
+batch_size,status,windows,median_seconds,windows_per_second,max_abs_shooting_difference,mean_abs_shooting_difference,threshold_flips,passed,cache_parity,cache_max_difference,repeat_parity,eligible
+1,ok,4,2.30586512600712,1.7347068373103314,0.0,0.0,0,True,True,0.0,True,True
+2,ok,4,2.3719539170124335,1.6863734035095221,5.960464477539062e-07,2.086162567138672e-07,0,True,True,5.960464477539062e-07,True,True
+4,ok,4,2.2015767920020153,1.8168796176137827,5.960464477539062e-07,2.086162567138672e-07,0,True,True,5.960464477539062e-07,True,True
