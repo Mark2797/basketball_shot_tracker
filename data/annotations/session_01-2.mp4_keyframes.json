@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0",
+  "metadata": {
+    "source_video": "session_01-2.mp4",
+    "width": 1920,
+    "height": 1080,
+    "fps": 29.98779525157711,
+    "total_frames": 1688,
+    "duration_seconds": 56.289566666666666,
+    "codec": "h264"
+  },
+  "provenance": {
+    "extraction_summary_sha256": "e67d94403e373419302f361f9d66f22d57c551b587b1109b2559bea4d9bd5448",
+    "sidecar_sha256": {
+      "1": "e0bb8e4c18ed27206a8f254e93b942c80295f77eac505203a3e7bf90c889c66d",
+      "2": "c0c62701e90138629b74e3c967ca11c0c17c96ca6e44e22c1a5c9631faa05764",
+      "3": "63463a60291822c036c4af46b7980929776b8e34b6c5f39971c442198a5d917b",
+      "4": "c16d6da90be308cc45837af7cc9904926e75e8a5840e527c775cf8b26dc015be",
+      "5": "903a436b268a7891123d209a1892293e58200a10a27abb2ce9079eed167ce0a3",
+      "6": "f65ef0a45bc9fecd3d6d8c3d5b89465f985b6e3ed8e068938f32bb8489b57a01",
+      "7": "e81e69d7b90a72ee201f0f20367f89797db7954a776f1b58dc16540e54dee4ad"
+    }
+  },
+  "annotations": [
+    {
+      "shot_id": 1,
+      "candidate_id": 1,
+      "status": "selected",
+      "keyframe": {
+        "clip_frame_id": 54,
+        "clip_timestamp": 1.8018,
+        "source_frame_id": 54,
+        "source_timestamp": 1.8018
+      },
+      "ground_contact_point": [
+        134.4,
+        423.974
+      ],
+      "release": {
+        "clip_frame_id": 63,
+        "clip_timestamp": 2.1021,
+        "source_frame_id": 63,
+        "source_timestamp": 2.1021
+      }
+    },
+    {
+      "shot_id": 2,
+      "candidate_id": 2,
+      "status": "selected",
+      "keyframe": {
+        "clip_frame_id": 52,
+        "clip_timestamp": 1.735067,
+        "source_frame_id": 245,
+        "source_timestamp": 8.174833333333334
+      },
+      "ground_contact_point": [
+        335.127,
+        458.869
+      ],
+      "release": {
+        "clip_frame_id": 57,
+        "clip_timestamp": 1.9019,
+        "source_frame_id": 250,
+        "source_timestamp": 8.341666666666667
+      }
+    },
+    {
+      "shot_id": 3,
+      "candidate_id": 3,
+      "status": "selected",
+      "keyframe": {
+        "clip_frame_id": 52,
+        "clip_timestamp": 1.735067,
+        "source_frame_id": 386,
+        "source_timestamp": 12.879533333333333
+      },
+      "ground_contact_point": [
+        911.127,
+        553.086
+      ],
+      "release": {
+        "clip_frame_id": 61,
+        "clip_timestamp": 2.035367,
+        "source_frame_id": 395,
+        "source_timestamp": 13.179833333333333
+      }
+    },
+    {
+      "shot_id": 4,
+      "candidate_id": 4,
+      "status": "selected",
+      "keyframe": {
+        "clip_frame_id": 52,
+        "clip_timestamp": 1.735067,
+        "source_frame_id": 682,
+        "source_timestamp": 22.756066666666666
+      },
+      "ground_contact_point": [
+        66.327,
+        551.341
+      ],
+      "release": {
+        "clip_frame_id": 58,
+        "clip_timestamp": 1.935267,
+        "source_frame_id": 688,
+        "source_timestamp": 22.956266666666668
+      }
+    },
+    {
+      "shot_id": 5,
+      "candidate_id": 5,
+      "status": "selected",
+      "keyframe": {
+        "clip_frame_id": 53,
+        "clip_timestamp": 1.768433,
+        "source_frame_id": 1084,
+        "source_timestamp": 36.169466666666665
+      },
+      "ground_contact_point": [
+        940.8,
+        486.785
+      ],
+      "release": {
+        "clip_frame_id": 59,
+        "clip_timestamp": 1.968633,
+        "source_frame_id": 1090,
+        "source_timestamp": 36.36966666666667
+      }
+    },
+    {
+      "shot_id": 6,
+      "candidate_id": 6,
+      "status": "selected",
+      "keyframe": {
+        "clip_frame_id": 41,
+        "clip_timestamp": 1.368033,
+        "source_frame_id": 1300,
+        "source_timestamp": 43.376666666666665
+      },
+      "ground_contact_point": [
+        410.182,
+        469.338
+      ],
+      "release": {
+        "clip_frame_id": 47,
+        "clip_timestamp": 1.568233,
+        "source_frame_id": 1306,
+        "source_timestamp": 43.57686666666667
+      }
+    },
+    {
+      "shot_id": 7,
+      "candidate_id": 7,
+      "status": "selected",
+      "keyframe": {
+        "clip_frame_id": 65,
+        "clip_timestamp": 2.168833,
+        "source_frame_id": 1527,
+        "source_timestamp": 50.9509
+      },
+      "ground_contact_point": [
+        1342.255,
+        558.32
+      ],
+      "release": {
+        "clip_frame_id": 72,
+        "clip_timestamp": 2.4024,
+        "source_frame_id": 1534,
+        "source_timestamp": 51.184466666666665
+      }
+    }
+  ]
+}

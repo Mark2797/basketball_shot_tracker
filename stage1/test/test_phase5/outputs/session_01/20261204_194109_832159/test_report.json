@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "cache_dir": "/Users/mengtautsai/Documents/GitHub/basketball_shot_tracker/stage1/test/test_input_adaptation/outputs/session_01/20261204_185018_995305/original",
+  "extraction_seconds": 34.586060333000205,
+  "total_test_seconds": 36.558854333001364,
+  "decoded_source_frames": 3537,
+  "candidates": 14,
+  "exported_clips": 14,
+  "exported_frames": 2537,
+  "max_timestamp_error_seconds": 3.333333462585131e-07
+}
