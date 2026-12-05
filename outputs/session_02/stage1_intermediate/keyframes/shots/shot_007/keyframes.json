@@ -1,0 +1,148 @@
+{
+  "shot_id": 7,
+  "candidate_id": 7,
+  "release": {
+    "clip_frame_id": 73,
+    "clip_timestamp": 2.435767,
+    "source_frame_id": 1077,
+    "source_timestamp": 35.9359
+  },
+  "nominal_keyframe": {
+    "clip_frame_id": 73,
+    "clip_timestamp": 2.435767,
+    "source_frame_id": 1077,
+    "source_timestamp": 35.9359
+  },
+  "keyframe": {
+    "clip_frame_id": 73,
+    "clip_timestamp": 2.435767,
+    "source_frame_id": 1077,
+    "source_timestamp": 35.9359
+  },
+  "ground_contact_point": [
+    1116.8365592956543,
+    778.9698486328125
+  ],
+  "release_method": "wrist_change_point",
+  "keyframe_method": "earlier_visible_person_proxy",
+  "point_method": "ankle_x_bbox_y",
+  "release_reliability": "supported",
+  "keyframe_reliability": "uncertain",
+  "localization_status": "uncertain",
+  "raw_release_fit": true,
+  "raw_takeoff_fit": false,
+  "person_observation_gap_s": 0.0,
+  "diagnostics": {
+    "bbox_release": {
+      "index": 73,
+      "sse": 0.0031749376915006134,
+      "sse_linear": 0.0035468066275697,
+      "delta_bic": -3.3976123073767877,
+      "bic_prefers_hinge": false,
+      "pre_slope": 2.156036963989072,
+      "post_slope": 2.4144992169724935,
+      "observations": 9,
+      "support": [
+        68,
+        77
+      ],
+      "max_observed_gap_s": 0.06673333333333176,
+      "breakpoint_bracket_s": [
+        35.90253333333333,
+        35.96926666666667
+      ],
+      "coefficients": [
+        0.32744865772935783,
+        2.156036963989072,
+        0.2584622529834215
+      ]
+    },
+    "wrist_release": {
+      "index": 73,
+      "sse": 0.0008410167784770453,
+      "sse_linear": 0.0016070784739896308,
+      "delta_bic": 1.4336051260371017,
+      "bic_prefers_hinge": true,
+      "pre_slope": 2.1559666278083562,
+      "post_slope": 2.5269325778689025,
+      "observations": 9,
+      "support": [
+        68,
+        77
+      ],
+      "max_observed_gap_s": 0.06673333333333176,
+      "breakpoint_bracket_s": [
+        35.90253333333333,
+        35.96926666666667
+      ],
+      "coefficients": [
+        0.3986820018632473,
+        2.1559666278083562,
+        0.37096595006054606
+      ]
+    },
+    "takeoff": {
+      "combined": {
+        "index": 58,
+        "sse": 0.003832671801085775,
+        "sse_linear": 0.0038686108595259476,
+        "delta_bic": -6.056321763711008,
+        "bic_prefers_hinge": false,
+        "pre_slope": -0.013963829181686047,
+        "post_slope": 0.03127843563270953,
+        "observations": 23,
+        "support": [
+          54,
+          76
+        ],
+        "max_observed_gap_s": 0.033366666666672984,
+        "breakpoint_bracket_s": [
+          35.402033333333335,
+          35.46876666666667
+        ],
+        "coefficients": [
+          -3.0270721833660406,
+          -0.013963829181686047,
+          0.045242264814395576
+        ]
+      },
+      "bbox": {
+        "index": 60,
+        "sse": 0.002528508488661649,
+        "sse_linear": 0.0028714539650267767,
+        "delta_bic": -3.3456434837492957,
+        "bic_prefers_hinge": false,
+        "pre_slope": -0.0819138132847481,
+        "post_slope": 0.013458045760381288,
+        "observations": 23,
+        "support": [
+          54,
+          76
+        ],
+        "max_observed_gap_s": 0.033366666666672984,
+        "breakpoint_bracket_s": [
+          35.46876666666667,
+          35.5355
+        ],
+        "coefficients": [
+          -3.0318135708101077,
+          -0.0819138132847481,
+          0.09537185904512939
+        ]
+      },
+      "ankle": null
+    },
+    "selected_release_delta_bic": 1.4336051260371017,
+    "selected_takeoff_delta_bic": null
+  },
+  "release_frame_path": "shots/shot_007/release_frame.png",
+  "shot_frame_path": "shots/shot_007/shot_frame.png",
+  "keyframes_path": "shots/shot_007/keyframes.json",
+  "pose_frames": 160,
+  "matched_pose_frames": 160,
+  "timing_seconds": {
+    "pose": 5.839907707995735,
+    "estimation": 0.005945166005403735,
+    "image_export": 0.1464860830019461
+  }
+}

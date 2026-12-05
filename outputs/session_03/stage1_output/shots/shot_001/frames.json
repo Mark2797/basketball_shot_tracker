@@ -1,0 +1,7208 @@
+{
+  "shot_id": 1,
+  "frames": [
+    {
+      "clip_frame_id": 0,
+      "clip_timestamp": 0.0,
+      "source_frame_id": 281,
+      "source_timestamp": 9.376033333333334,
+      "person": {
+        "class": "person",
+        "confidence": 0.8915376663208008,
+        "bbox": [
+          997.6392211914062,
+          497.5425109863281,
+          1127.357177734375,
+          816.9108276367188
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.446533203125,
+          357.40472412109375,
+          951.210205078125,
+          414.3299865722656
+        ],
+        "raw_bbox": [
+          892.4876708984375,
+          357.5796203613281,
+          951.1251220703125,
+          414.2637634277344
+        ],
+        "confidence": 0.9126999378204346,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 281,
+        "timestamp": 9.376033333333334,
+        "bbox": null,
+        "status": "rejected",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          1058.9112374423487,
+          856.9795041761793
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 1,
+      "clip_timestamp": 0.033367,
+      "source_frame_id": 282,
+      "source_timestamp": 9.4094,
+      "person": {
+        "class": "person",
+        "confidence": 0.9040884375572205,
+        "bbox": [
+          991.7777709960938,
+          500.00390625,
+          1125.64208984375,
+          816.019775390625
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.4876708984375,
+          357.508544921875,
+          951.210205078125,
+          414.3299865722656
+        ],
+        "raw_bbox": [
+          892.5706176757812,
+          357.508544921875,
+          951.0050659179688,
+          414.33056640625
+        ],
+        "confidence": 0.9110780358314514,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 282,
+        "timestamp": 9.4094,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          1048.5990892971554,
+          949.2975011773777
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 2,
+      "clip_timestamp": 0.066733,
+      "source_frame_id": 283,
+      "source_timestamp": 9.442766666666667,
+      "person": {
+        "class": "person",
+        "confidence": 0.9045291543006897,
+        "bbox": [
+          992.127685546875,
+          500.84527587890625,
+          1124.9798583984375,
+          812.3250732421875
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.4876708984375,
+          357.531005859375,
+          951.1251220703125,
+          414.3299865722656
+        ],
+        "raw_bbox": [
+          892.4720458984375,
+          357.531005859375,
+          950.9779052734375,
+          414.0809326171875
+        ],
+        "confidence": 0.9099863171577454,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 283,
+        "timestamp": 9.442766666666667,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          1038.2869411519619,
+          1041.615498178581
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 3,
+      "clip_timestamp": 0.1001,
+      "source_frame_id": 284,
+      "source_timestamp": 9.476133333333333,
+      "person": {
+        "class": "person",
+        "confidence": 0.9004886150360107,
+        "bbox": [
+          990.4769897460938,
+          502.2360534667969,
+          1122.49560546875,
+          812.254638671875
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.4876708984375,
+          357.531005859375,
+          951.1251220703125,
+          414.2637634277344
+        ],
+        "raw_bbox": [
+          892.5487060546875,
+          357.4098815917969,
+          951.326171875,
+          414.1479797363281
+        ],
+        "confidence": 0.9117903709411621,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 284,
+        "timestamp": 9.476133333333333,
+        "bbox": null,
+        "status": "rejected",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          1027.9747930067686,
+          1133.9334951797794
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 4,
+      "clip_timestamp": 0.133467,
+      "source_frame_id": 285,
+      "source_timestamp": 9.5095,
+      "person": {
+        "class": "person",
+        "confidence": 0.9030616283416748,
+        "bbox": [
+          990.4934692382812,
+          504.45538330078125,
+          1119.8218994140625,
+          808.0535888671875
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.4876708984375,
+          357.508544921875,
+          951.1251220703125,
+          414.1479797363281
+        ],
+        "raw_bbox": [
+          892.486328125,
+          357.46435546875,
+          951.1441650390625,
+          414.11541748046875
+        ],
+        "confidence": 0.9100075364112854,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 285,
+        "timestamp": 9.5095,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          1017.6626448615752,
+          1226.2514921809777
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 5,
+      "clip_timestamp": 0.166833,
+      "source_frame_id": 286,
+      "source_timestamp": 9.542866666666667,
+      "person": {
+        "class": "person",
+        "confidence": 0.8868967294692993,
+        "bbox": [
+          989.6635131835938,
+          503.50177001953125,
+          1107.3829345703125,
+          802.2753295898438
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.5403442382812,
+          357.46435546875,
+          951.0321655273438,
+          414.11541748046875
+        ],
+        "raw_bbox": [
+          892.5403442382812,
+          357.45391845703125,
+          951.0321655273438,
+          414.05426025390625
+        ],
+        "confidence": 0.9114149808883667,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 286,
+        "timestamp": 9.542866666666667,
+        "bbox": null,
+        "status": "rejected",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          1007.3504967163816,
+          1318.5694891821809
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 6,
+      "clip_timestamp": 0.2002,
+      "source_frame_id": 287,
+      "source_timestamp": 9.576233333333333,
+      "person": {
+        "class": "person",
+        "confidence": 0.8928340673446655,
+        "bbox": [
+          987.2529296875,
+          502.6795349121094,
+          1092.4844970703125,
+          799.1859741210938
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.486328125,
+          357.46435546875,
+          951.0321655273438,
+          414.11541748046875
+        ],
+        "raw_bbox": [
+          892.4246826171875,
+          357.55206298828125,
+          950.9810791015625,
+          414.27862548828125
+        ],
+        "confidence": 0.9098690748214722,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 287,
+        "timestamp": 9.576233333333333,
+        "bbox": null,
+        "status": "rejected",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          997.0383485711883,
+          1410.8874861833792
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 7,
+      "clip_timestamp": 0.233567,
+      "source_frame_id": 288,
+      "source_timestamp": 9.6096,
+      "person": {
+        "class": "person",
+        "confidence": 0.889216959476471,
+        "bbox": [
+          982.6648559570312,
+          502.36761474609375,
+          1087.0792236328125,
+          797.6885375976562
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.486328125,
+          357.45391845703125,
+          951.1441650390625,
+          414.11541748046875
+        ],
+        "raw_bbox": [
+          892.471435546875,
+          357.09429931640625,
+          951.2657470703125,
+          413.77630615234375
+        ],
+        "confidence": 0.9125232100486755,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 288,
+        "timestamp": 9.6096,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          986.7262004259946,
+          1503.2054831845824
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 8,
+      "clip_timestamp": 0.266933,
+      "source_frame_id": 289,
+      "source_timestamp": 9.642966666666666,
+      "person": {
+        "class": "person",
+        "confidence": 0.9000985622406006,
+        "bbox": [
+          978.0450439453125,
+          499.3154296875,
+          1081.3465576171875,
+          794.2299194335938
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.471435546875,
+          357.45391845703125,
+          951.1441650390625,
+          414.05426025390625
+        ],
+        "raw_bbox": [
+          892.43359375,
+          357.18963623046875,
+          951.193603515625,
+          413.81243896484375
+        ],
+        "confidence": 0.9141035079956055,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 289,
+        "timestamp": 9.642966666666666,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          976.4140522808013,
+          1595.5234801857807
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 9,
+      "clip_timestamp": 0.3003,
+      "source_frame_id": 290,
+      "source_timestamp": 9.676333333333334,
+      "person": {
+        "class": "person",
+        "confidence": 0.8959294557571411,
+        "bbox": [
+          975.476806640625,
+          494.4974670410156,
+          1077.17578125,
+          793.6170654296875
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.4627685546875,
+          357.18963623046875,
+          951.193603515625,
+          413.91644287109375
+        ],
+        "raw_bbox": [
+          892.4627685546875,
+          357.1717529296875,
+          951.2437744140625,
+          413.91644287109375
+        ],
+        "confidence": 0.9151654839515686,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 290,
+        "timestamp": 9.676333333333334,
+        "bbox": [
+          1005.5640869140625,
+          498.3614196777344,
+          1040.011474609375,
+          538.8568115234375
+        ],
+        "status": "initialized",
+        "sources": [
+          "Basketball YOLOv8"
+        ],
+        "source_count": 1,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 10,
+      "clip_timestamp": 0.333667,
+      "source_frame_id": 291,
+      "source_timestamp": 9.7097,
+      "person": {
+        "class": "person",
+        "confidence": 0.8922571539878845,
+        "bbox": [
+          971.253662109375,
+          491.1226501464844,
+          1073.077880859375,
+          791.1002807617188
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.4627685546875,
+          357.18963623046875,
+          951.2431030273438,
+          413.8692626953125
+        ],
+        "raw_bbox": [
+          892.5087280273438,
+          357.2030029296875,
+          951.2431030273438,
+          413.8692626953125
+        ],
+        "confidence": 0.9147768616676331,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 291,
+        "timestamp": 9.7097,
+        "bbox": [
+          1003.512451171875,
+          495.2896728515625,
+          1037.66357421875,
+          535.2703857421875
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8"
+        ],
+        "source_count": 1,
+        "predicted_center": [
+          1022.7877807617189,
+          518.6091156005859
+        ],
+        "association_error": 3.990212420853877,
+        "mahalanobis_sq": 0.00441630909093113
+      }
+    },
+    {
+      "clip_frame_id": 11,
+      "clip_timestamp": 0.367033,
+      "source_frame_id": 292,
+      "source_timestamp": 9.743066666666667,
+      "person": {
+        "class": "person",
+        "confidence": 0.8836110830307007,
+        "bbox": [
+          969.4017333984375,
+          489.2540588378906,
+          1069.2864990234375,
+          787.06005859375
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.471435546875,
+          357.17413330078125,
+          951.2437744140625,
+          413.81939697265625
+        ],
+        "raw_bbox": [
+          892.5499877929688,
+          357.17413330078125,
+          951.3705444335938,
+          413.81939697265625
+        ],
+        "confidence": 0.9141024947166443,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 292,
+        "timestamp": 9.743066666666667,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          1018.4498587228718,
+          512.0441885673084
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 12,
+      "clip_timestamp": 0.4004,
+      "source_frame_id": 293,
+      "source_timestamp": 9.776433333333333,
+      "person": {
+        "class": "person",
+        "confidence": 0.8795859813690186,
+        "bbox": [
+          963.01025390625,
+          489.27740478515625,
+          1066.593017578125,
+          783.8651733398438
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.4627685546875,
+          357.17413330078125,
+          951.2437744140625,
+          413.81939697265625
+        ],
+        "raw_bbox": [
+          892.416259765625,
+          357.10955810546875,
+          951.26025390625,
+          413.70599365234375
+        ],
+        "confidence": 0.9153037667274475,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 293,
+        "timestamp": 9.776433333333333,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          1016.2850558542652,
+          508.76801791542437
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 13,
+      "clip_timestamp": 0.433767,
+      "source_frame_id": 294,
+      "source_timestamp": 9.8098,
+      "person": {
+        "class": "person",
+        "confidence": 0.8923570513725281,
+        "bbox": [
+          947.878662109375,
+          492.64306640625,
+          1063.0860595703125,
+          782.3466796875
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.4627685546875,
+          357.1717529296875,
+          951.26025390625,
+          413.81939697265625
+        ],
+        "raw_bbox": [
+          892.3983154296875,
+          357.06536865234375,
+          951.3507080078125,
+          413.7098388671875
+        ],
+        "confidence": 0.9142698645591736,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 294,
+        "timestamp": 9.8098,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          1014.1202529856587,
+          505.4918472635403
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 14,
+      "clip_timestamp": 0.467133,
+      "source_frame_id": 295,
+      "source_timestamp": 9.843166666666667,
+      "person": {
+        "class": "person",
+        "confidence": 0.8933395743370056,
+        "bbox": [
+          936.035888671875,
+          498.1365966796875,
+          1060.53662109375,
+          782.53857421875
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.4412231445312,
+          357.10955810546875,
+          951.26025390625,
+          413.81939697265625
+        ],
+        "raw_bbox": [
+          892.4412231445312,
+          357.0320739746094,
+          951.1702270507812,
+          413.8665466308594
+        ],
+        "confidence": 0.913104236125946,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 295,
+        "timestamp": 9.843166666666667,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          1011.9554501170521,
+          502.2156766116561
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 15,
+      "clip_timestamp": 0.5005,
+      "source_frame_id": 296,
+      "source_timestamp": 9.876533333333333,
+      "person": {
+        "class": "person",
+        "confidence": 0.8884781002998352,
+        "bbox": [
+          933.3934936523438,
+          506.55230712890625,
+          1057.7802734375,
+          781.9627075195312
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.4412231445312,
+          357.06536865234375,
+          951.26025390625,
+          413.81939697265625
+        ],
+        "raw_bbox": [
+          892.4454345703125,
+          356.9683532714844,
+          951.0482177734375,
+          413.8400573730469
+        ],
+        "confidence": 0.9139398336410522,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 296,
+        "timestamp": 9.876533333333333,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          1009.7906472484456,
+          498.9395059597721
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 16,
+      "clip_timestamp": 0.533867,
+      "source_frame_id": 297,
+      "source_timestamp": 9.9099,
+      "person": {
+        "class": "person",
+        "confidence": 0.8856012225151062,
+        "bbox": [
+          932.915771484375,
+          512.4669799804688,
+          1056.2186279296875,
+          782.4100952148438
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.416259765625,
+          357.06536865234375,
+          951.26025390625,
+          413.76678466796875
+        ],
+        "raw_bbox": [
+          892.38330078125,
+          357.076416015625,
+          951.28662109375,
+          413.76678466796875
+        ],
+        "confidence": 0.9143579602241516,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 297,
+        "timestamp": 9.9099,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          1007.625844379839,
+          495.66333530788785
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 17,
+      "clip_timestamp": 0.567233,
+      "source_frame_id": 298,
+      "source_timestamp": 9.943266666666666,
+      "person": {
+        "class": "person",
+        "confidence": 0.8925371766090393,
+        "bbox": [
+          933.7560424804688,
+          516.8505249023438,
+          1053.222412109375,
+          781.9085083007812
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.3983154296875,
+          357.0320739746094,
+          951.28662109375,
+          413.76678466796875
+        ],
+        "raw_bbox": [
+          892.362548828125,
+          357.00775146484375,
+          951.3328857421875,
+          413.74029541015625
+        ],
+        "confidence": 0.9142118692398071,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 298,
+        "timestamp": 9.943266666666666,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          1005.4610415112325,
+          492.3871646560038
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 18,
+      "clip_timestamp": 0.6006,
+      "source_frame_id": 299,
+      "source_timestamp": 9.976633333333334,
+      "person": {
+        "class": "person",
+        "confidence": 0.8929928541183472,
+        "bbox": [
+          932.75537109375,
+          519.165771484375,
+          1048.837646484375,
+          781.4478149414062
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.38330078125,
+          357.0320739746094,
+          951.1950073242188,
+          413.76678466796875
+        ],
+        "raw_bbox": [
+          892.3165893554688,
+          357.0555419921875,
+          951.1950073242188,
+          413.74041748046875
+        ],
+        "confidence": 0.9153056740760803,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 299,
+        "timestamp": 9.976633333333334,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          1003.2962386426258,
+          489.11099400411956
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 19,
+      "clip_timestamp": 0.633967,
+      "source_frame_id": 300,
+      "source_timestamp": 10.01,
+      "person": {
+        "class": "person",
+        "confidence": 0.8944180011749268,
+        "bbox": [
+          932.6429443359375,
+          520.2489624023438,
+          1045.9427490234375,
+          781.1561279296875
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.38330078125,
+          357.01788330078125,
+          951.2822265625,
+          413.76678466796875
+        ],
+        "raw_bbox": [
+          892.5283203125,
+          357.01788330078125,
+          951.2822265625,
+          413.79766845703125
+        ],
+        "confidence": 0.9107275009155273,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 300,
+        "timestamp": 10.01,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          1001.1314357740193,
+          485.8348233522355
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 20,
+      "clip_timestamp": 0.667333,
+      "source_frame_id": 301,
+      "source_timestamp": 10.043366666666667,
+      "person": {
+        "class": "person",
+        "confidence": 0.8872069120407104,
+        "bbox": [
+          932.6480712890625,
+          519.6438598632812,
+          1042.402587890625,
+          780.994873046875
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.38330078125,
+          357.0555419921875,
+          951.28662109375,
+          413.76678466796875
+        ],
+        "raw_bbox": [
+          892.4471435546875,
+          357.0828857421875,
+          951.4464111328125,
+          413.9544677734375
+        ],
+        "confidence": 0.9127492904663086,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 301,
+        "timestamp": 10.043366666666667,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 21,
+      "clip_timestamp": 0.7007,
+      "source_frame_id": 302,
+      "source_timestamp": 10.076733333333333,
+      "person": {
+        "class": "person",
+        "confidence": 0.8746472597122192,
+        "bbox": [
+          932.3644409179688,
+          518.2177734375,
+          1036.918212890625,
+          781.5049438476562
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.362548828125,
+          357.0555419921875,
+          951.3328857421875,
+          413.79766845703125
+        ],
+        "raw_bbox": [
+          892.2716064453125,
+          357.0625915527344,
+          951.4453125,
+          413.8642272949219
+        ],
+        "confidence": 0.9121988415718079,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 302,
+        "timestamp": 10.076733333333333,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 22,
+      "clip_timestamp": 0.734067,
+      "source_frame_id": 303,
+      "source_timestamp": 10.1101,
+      "person": {
+        "class": "person",
+        "confidence": 0.8658527135848999,
+        "bbox": [
+          931.9503173828125,
+          516.2133178710938,
+          1034.6531982421875,
+          781.8623657226562
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.3661499023438,
+          357.0625915527344,
+          951.2921752929688,
+          413.8642272949219
+        ],
+        "raw_bbox": [
+          892.3661499023438,
+          357.39031982421875,
+          951.2921752929688,
+          414.38238525390625
+        ],
+        "confidence": 0.9112756848335266,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 303,
+        "timestamp": 10.1101,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 23,
+      "clip_timestamp": 0.767433,
+      "source_frame_id": 304,
+      "source_timestamp": 10.143466666666667,
+      "person": {
+        "class": "person",
+        "confidence": 0.8743912577629089,
+        "bbox": [
+          932.6592407226562,
+          513.2821655273438,
+          1031.8349609375,
+          781.2877807617188
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.387451171875,
+          357.06341552734375,
+          951.410400390625,
+          413.95367431640625
+        ],
+        "raw_bbox": [
+          892.387451171875,
+          357.06341552734375,
+          951.410400390625,
+          413.95367431640625
+        ],
+        "confidence": 0.9143892526626587,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 304,
+        "timestamp": 10.143466666666667,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 24,
+      "clip_timestamp": 0.8008,
+      "source_frame_id": 305,
+      "source_timestamp": 10.176833333333333,
+      "person": {
+        "class": "person",
+        "confidence": 0.8779779672622681,
+        "bbox": [
+          932.5534057617188,
+          512.004150390625,
+          1029.787841796875,
+          781.298583984375
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.3661499023438,
+          357.06341552734375,
+          951.4388427734375,
+          413.95367431640625
+        ],
+        "raw_bbox": [
+          892.364013671875,
+          356.708251953125,
+          951.4388427734375,
+          413.6273193359375
+        ],
+        "confidence": 0.9153701663017273,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 305,
+        "timestamp": 10.176833333333333,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 25,
+      "clip_timestamp": 0.834167,
+      "source_frame_id": 306,
+      "source_timestamp": 10.2102,
+      "person": {
+        "class": "person",
+        "confidence": 0.8770478963851929,
+        "bbox": [
+          932.40673828125,
+          510.6991882324219,
+          1028.474609375,
+          781.2935180664062
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.3661499023438,
+          357.0625915527344,
+          951.4388427734375,
+          413.8642272949219
+        ],
+        "raw_bbox": [
+          892.3662109375,
+          356.36383056640625,
+          951.5648193359375,
+          413.4100341796875
+        ],
+        "confidence": 0.9168003797531128,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 306,
+        "timestamp": 10.2102,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 26,
+      "clip_timestamp": 0.867533,
+      "source_frame_id": 307,
+      "source_timestamp": 10.243566666666666,
+      "person": {
+        "class": "person",
+        "confidence": 0.8816050887107849,
+        "bbox": [
+          932.0855712890625,
+          509.0411682128906,
+          1027.3507080078125,
+          781.7310791015625
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.3661499023438,
+          356.708251953125,
+          951.4236450195312,
+          413.6273193359375
+        ],
+        "raw_bbox": [
+          892.3322143554688,
+          356.39837646484375,
+          951.4236450195312,
+          413.56463623046875
+        ],
+        "confidence": 0.9165527820587158,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 307,
+        "timestamp": 10.243566666666666,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 27,
+      "clip_timestamp": 0.9009,
+      "source_frame_id": 308,
+      "source_timestamp": 10.276933333333334,
+      "person": {
+        "class": "person",
+        "confidence": 0.8815006613731384,
+        "bbox": [
+          931.1795654296875,
+          506.474853515625,
+          1027.0396728515625,
+          782.0967407226562
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.3662109375,
+          356.67681884765625,
+          951.4388427734375,
+          413.6273193359375
+        ],
+        "raw_bbox": [
+          892.4404296875,
+          356.67681884765625,
+          951.4505615234375,
+          413.633056640625
+        ],
+        "confidence": 0.9143249988555908,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 308,
+        "timestamp": 10.276933333333334,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 28,
+      "clip_timestamp": 0.934267,
+      "source_frame_id": 309,
+      "source_timestamp": 10.3103,
+      "person": {
+        "class": "person",
+        "confidence": 0.8882437944412231,
+        "bbox": [
+          930.183837890625,
+          501.3901062011719,
+          1025.8333740234375,
+          781.9480590820312
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.3662109375,
+          356.5308837890625,
+          951.4388427734375,
+          413.56463623046875
+        ],
+        "raw_bbox": [
+          892.385009765625,
+          356.5308837890625,
+          951.4322509765625,
+          413.49981689453125
+        ],
+        "confidence": 0.9152419567108154,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 309,
+        "timestamp": 10.3103,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 29,
+      "clip_timestamp": 0.967633,
+      "source_frame_id": 310,
+      "source_timestamp": 10.343666666666667,
+      "person": {
+        "class": "person",
+        "confidence": 0.8840527534484863,
+        "bbox": [
+          929.362060546875,
+          495.1061096191406,
+          1026.4556884765625,
+          781.665771484375
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.385009765625,
+          356.5308837890625,
+          951.4322509765625,
+          413.56463623046875
+        ],
+        "raw_bbox": [
+          892.41015625,
+          356.9197998046875,
+          951.3275146484375,
+          413.8011474609375
+        ],
+        "confidence": 0.9142565131187439,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 310,
+        "timestamp": 10.343666666666667,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 30,
+      "clip_timestamp": 1.001,
+      "source_frame_id": 311,
+      "source_timestamp": 10.377033333333333,
+      "person": {
+        "class": "person",
+        "confidence": 0.8901609778404236,
+        "bbox": [
+          928.6181640625,
+          487.2008972167969,
+          1025.9520263671875,
+          781.3388671875
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.385009765625,
+          356.67681884765625,
+          951.4236450195312,
+          413.633056640625
+        ],
+        "raw_bbox": [
+          892.379638671875,
+          356.92510986328125,
+          951.22509765625,
+          413.874267578125
+        ],
+        "confidence": 0.9141190052032471,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 311,
+        "timestamp": 10.377033333333333,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 31,
+      "clip_timestamp": 1.034367,
+      "source_frame_id": 312,
+      "source_timestamp": 10.4104,
+      "person": {
+        "class": "person",
+        "confidence": 0.8884168863296509,
+        "bbox": [
+          928.0739135742188,
+          481.58038330078125,
+          1024.7806396484375,
+          781.4072265625
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.4052124023438,
+          356.9197998046875,
+          951.3275146484375,
+          413.8011474609375
+        ],
+        "raw_bbox": [
+          892.4052124023438,
+          356.97479248046875,
+          951.2376098632812,
+          413.83660888671875
+        ],
+        "confidence": 0.9140073657035828,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 312,
+        "timestamp": 10.4104,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 32,
+      "clip_timestamp": 1.067733,
+      "source_frame_id": 313,
+      "source_timestamp": 10.443766666666667,
+      "person": {
+        "class": "person",
+        "confidence": 0.8842843770980835,
+        "bbox": [
+          928.3958129882812,
+          480.7934875488281,
+          1023.6747436523438,
+          781.812744140625
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.385009765625,
+          356.92510986328125,
+          951.2376098632812,
+          413.8011474609375
+        ],
+        "raw_bbox": [
+          892.344482421875,
+          356.9564208984375,
+          951.1953125,
+          413.7532958984375
+        ],
+        "confidence": 0.9142414927482605,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 313,
+        "timestamp": 10.443766666666667,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 33,
+      "clip_timestamp": 1.1011,
+      "source_frame_id": 314,
+      "source_timestamp": 10.477133333333333,
+      "person": {
+        "class": "person",
+        "confidence": 0.8858644962310791,
+        "bbox": [
+          929.0927124023438,
+          482.3551025390625,
+          1023.5300903320312,
+          781.9920654296875
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.3894653320312,
+          356.92510986328125,
+          951.22509765625,
+          413.8011474609375
+        ],
+        "raw_bbox": [
+          892.3894653320312,
+          356.85150146484375,
+          951.1327514648438,
+          413.6510009765625
+        ],
+        "confidence": 0.913246750831604,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 314,
+        "timestamp": 10.477133333333333,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 34,
+      "clip_timestamp": 1.134467,
+      "source_frame_id": 315,
+      "source_timestamp": 10.5105,
+      "person": {
+        "class": "person",
+        "confidence": 0.8875257968902588,
+        "bbox": [
+          929.4049072265625,
+          485.0446472167969,
+          1024.625244140625,
+          782.1050415039062
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.379638671875,
+          356.9564208984375,
+          951.22509765625,
+          413.7532958984375
+        ],
+        "raw_bbox": [
+          892.3338012695312,
+          356.96807861328125,
+          951.4102172851562,
+          413.63323974609375
+        ],
+        "confidence": 0.912167489528656,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 315,
+        "timestamp": 10.5105,
+        "bbox": [
+          981.4902954101562,
+          486.53343200683594,
+          1018.8422546386719,
+          523.3030853271484
+        ],
+        "status": "initialized",
+        "sources": [
+          "YOLO11m ROI"
+        ],
+        "source_count": 1,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 35,
+      "clip_timestamp": 1.167833,
+      "source_frame_id": 316,
+      "source_timestamp": 10.543866666666666,
+      "person": {
+        "class": "person",
+        "confidence": 0.8958008289337158,
+        "bbox": [
+          929.9619140625,
+          486.75732421875,
+          1025.70556640625,
+          782.0718383789062
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.3894653320312,
+          356.9564208984375,
+          951.2376098632812,
+          413.6510009765625
+        ],
+        "raw_bbox": [
+          892.4051513671875,
+          356.7236328125,
+          951.2684326171875,
+          413.6397705078125
+        ],
+        "confidence": 0.9124203324317932,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 316,
+        "timestamp": 10.543866666666666,
+        "bbox": [
+          988.8524780273438,
+          489.3899841308594,
+          1023.0163879394531,
+          525.6873321533203
+        ],
+        "status": "tracked",
+        "sources": [
+          "YOLO11m ROI"
+        ],
+        "source_count": 1,
+        "predicted_center": [
+          1000.1662750244142,
+          504.9182586669922
+        ],
+        "association_error": 6.335466805917761,
+        "mahalanobis_sq": 0.01113331940297767
+      }
+    },
+    {
+      "clip_frame_id": 36,
+      "clip_timestamp": 1.2012,
+      "source_frame_id": 317,
+      "source_timestamp": 10.577233333333334,
+      "person": {
+        "class": "person",
+        "confidence": 0.8965715765953064,
+        "bbox": [
+          930.5094604492188,
+          487.1838684082031,
+          1027.937255859375,
+          781.8949584960938
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.344482421875,
+          356.85150146484375,
+          951.1953125,
+          413.6397705078125
+        ],
+        "raw_bbox": [
+          892.27734375,
+          356.6287536621094,
+          951.150634765625,
+          413.3591003417969
+        ],
+        "confidence": 0.913231372833252,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 317,
+        "timestamp": 10.577233333333334,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          1011.5410285340902,
+          510.08566190699804
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 37,
+      "clip_timestamp": 1.234567,
+      "source_frame_id": 318,
+      "source_timestamp": 10.6106,
+      "person": {
+        "class": "person",
+        "confidence": 0.8959634900093079,
+        "bbox": [
+          931.1687622070312,
+          486.39019775390625,
+          1029.9991455078125,
+          782.0020751953125
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.3792724609375,
+          356.85150146484375,
+          951.2684326171875,
+          413.63323974609375
+        ],
+        "raw_bbox": [
+          892.3792724609375,
+          357.052490234375,
+          951.2828369140625,
+          413.5667724609375
+        ],
+        "confidence": 0.9125694036483765,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 318,
+        "timestamp": 10.6106,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          1017.2175019254802,
+          512.6644102701624
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 38,
+      "clip_timestamp": 1.267933,
+      "source_frame_id": 319,
+      "source_timestamp": 10.643966666666667,
+      "person": {
+        "class": "person",
+        "confidence": 0.887962818145752,
+        "bbox": [
+          930.9400634765625,
+          483.9656982421875,
+          1031.802978515625,
+          781.4317626953125
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.344482421875,
+          356.7236328125,
+          951.2828369140625,
+          413.5667724609375
+        ],
+        "raw_bbox": [
+          892.344482421875,
+          356.5595703125,
+          951.477783203125,
+          413.314453125
+        ],
+        "confidence": 0.913238525390625,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 319,
+        "timestamp": 10.643966666666667,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          1022.8939753168703,
+          515.2431586333269
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 39,
+      "clip_timestamp": 1.3013,
+      "source_frame_id": 320,
+      "source_timestamp": 10.677333333333333,
+      "person": {
+        "class": "person",
+        "confidence": 0.8879481554031372,
+        "bbox": [
+          931.081787109375,
+          477.60626220703125,
+          1033.2352294921875,
+          780.8192138671875
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.3792724609375,
+          356.6287536621094,
+          951.2684326171875,
+          413.3591003417969
+        ],
+        "raw_bbox": [
+          892.3868408203125,
+          356.59149169921875,
+          951.2569580078125,
+          413.15863037109375
+        ],
+        "confidence": 0.9110985398292542,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 320,
+        "timestamp": 10.677333333333333,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          1028.5704487082603,
+          517.8219069964912
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 40,
+      "clip_timestamp": 1.334667,
+      "source_frame_id": 321,
+      "source_timestamp": 10.7107,
+      "person": {
+        "class": "person",
+        "confidence": 0.8745925426483154,
+        "bbox": [
+          931.32373046875,
+          467.08428955078125,
+          1033.8197021484375,
+          779.7088623046875
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.3792724609375,
+          356.6287536621094,
+          951.2657470703125,
+          413.34228515625
+        ],
+        "raw_bbox": [
+          892.4486083984375,
+          356.66143798828125,
+          951.2657470703125,
+          413.34228515625
+        ],
+        "confidence": 0.91256183385849,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 321,
+        "timestamp": 10.7107,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          1034.2469220996502,
+          520.4006553596556
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 41,
+      "clip_timestamp": 1.368033,
+      "source_frame_id": 322,
+      "source_timestamp": 10.744066666666667,
+      "person": {
+        "class": "person",
+        "confidence": 0.8762935996055603,
+        "bbox": [
+          930.8809814453125,
+          454.392333984375,
+          1032.66064453125,
+          778.4302368164062
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.3868408203125,
+          356.6398010253906,
+          951.2657470703125,
+          413.34228515625
+        ],
+        "raw_bbox": [
+          892.4368896484375,
+          356.6398010253906,
+          951.1021728515625,
+          413.3844299316406
+        ],
+        "confidence": 0.9129176735877991,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 322,
+        "timestamp": 10.744066666666667,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          1039.9233954910403,
+          522.97940372282
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 42,
+      "clip_timestamp": 1.4014,
+      "source_frame_id": 323,
+      "source_timestamp": 10.777433333333333,
+      "person": {
+        "class": "person",
+        "confidence": 0.8767021298408508,
+        "bbox": [
+          930.7844848632812,
+          443.03668212890625,
+          1032.3892822265625,
+          777.21826171875
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.4368896484375,
+          356.6398010253906,
+          951.2569580078125,
+          413.34228515625
+        ],
+        "raw_bbox": [
+          892.50048828125,
+          356.87152099609375,
+          951.140380859375,
+          413.61724853515625
+        ],
+        "confidence": 0.9159730672836304,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 323,
+        "timestamp": 10.777433333333333,
+        "bbox": [
+          995.3433837890625,
+          442.3642578125,
+          1032.2646484375,
+          480.2733154296875
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8"
+        ],
+        "source_count": 1,
+        "predicted_center": [
+          1045.5998688824304,
+          525.5581520859844
+        ],
+        "association_error": 71.677558054451,
+        "mahalanobis_sq": 0.18039722868743116
+      }
+    },
+    {
+      "clip_frame_id": 43,
+      "clip_timestamp": 1.434767,
+      "source_frame_id": 324,
+      "source_timestamp": 10.8108,
+      "person": {
+        "class": "person",
+        "confidence": 0.8584176301956177,
+        "bbox": [
+          927.0340576171875,
+          431.1794128417969,
+          1028.5224609375,
+          773.3961791992188
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.4461669921875,
+          356.66143798828125,
+          951.2474365234375,
+          413.3844299316406
+        ],
+        "raw_bbox": [
+          892.4461669921875,
+          356.7689208984375,
+          951.2474365234375,
+          413.5296630859375
+        ],
+        "confidence": 0.9194981455802917,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 324,
+        "timestamp": 10.8108,
+        "bbox": [
+          994.9683990478516,
+          428.7438507080078,
+          1030.6038818359375,
+          466.38848876953125
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8",
+          "YOLO11m ROI"
+        ],
+        "source_count": 2,
+        "predicted_center": [
+          1013.4051670658623,
+          451.6231399146476
+        ],
+        "association_error": 4.103925068656188,
+        "mahalanobis_sq": 0.03263228753216042
+      }
+    },
+    {
+      "clip_frame_id": 44,
+      "clip_timestamp": 1.468133,
+      "source_frame_id": 325,
+      "source_timestamp": 10.844166666666666,
+      "person": {
+        "class": "person",
+        "confidence": 0.8681555986404419,
+        "bbox": [
+          924.4130859375,
+          410.39337158203125,
+          1027.840576171875,
+          771.9635009765625
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.4486083984375,
+          356.7689208984375,
+          951.140380859375,
+          413.50909423828125
+        ],
+        "raw_bbox": [
+          892.5238037109375,
+          356.78863525390625,
+          950.9798583984375,
+          413.50909423828125
+        ],
+        "confidence": 0.9172650575637817,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 325,
+        "timestamp": 10.844166666666666,
+        "bbox": [
+          995.0831146240234,
+          412.1500549316406,
+          1029.0347595214844,
+          451.1601867675781
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8",
+          "YOLO11m ROI"
+        ],
+        "source_count": 2,
+        "predicted_center": [
+          1011.8506270501294,
+          434.5743900823182
+        ],
+        "association_error": 2.9266919753479117,
+        "mahalanobis_sq": 0.023858813022533114
+      }
+    },
+    {
+      "clip_frame_id": 45,
+      "clip_timestamp": 1.5015,
+      "source_frame_id": 326,
+      "source_timestamp": 10.877533333333334,
+      "person": {
+        "class": "person",
+        "confidence": 0.8734414577484131,
+        "bbox": [
+          917.46240234375,
+          396.775634765625,
+          1023.482666015625,
+          770.5543212890625
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.50048828125,
+          356.7689208984375,
+          951.1021728515625,
+          413.50909423828125
+        ],
+        "raw_bbox": [
+          892.5007934570312,
+          356.7135009765625,
+          951.0258178710938,
+          413.490478515625
+        ],
+        "confidence": 0.9155058264732361,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 326,
+        "timestamp": 10.877533333333334,
+        "bbox": [
+          993.5980224609375,
+          397.33050537109375,
+          1025.9639892578125,
+          428.7933349609375
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8"
+        ],
+        "source_count": 1,
+        "predicted_center": [
+          1011.2007840907675,
+          416.5017957670682
+        ],
+        "association_error": 3.7213592109674867,
+        "mahalanobis_sq": 0.04228962819666023
+      }
+    },
+    {
+      "clip_frame_id": 46,
+      "clip_timestamp": 1.534867,
+      "source_frame_id": 327,
+      "source_timestamp": 10.9109,
+      "person": {
+        "class": "person",
+        "confidence": 0.8654382228851318,
+        "bbox": [
+          915.6639404296875,
+          407.5016784667969,
+          1020.32666015625,
+          767.75927734375
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.5007934570312,
+          356.78863525390625,
+          951.0258178710938,
+          413.5296630859375
+        ],
+        "raw_bbox": [
+          892.5325927734375,
+          356.8460693359375,
+          950.8336181640625,
+          413.5501708984375
+        ],
+        "confidence": 0.9210187196731567,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 327,
+        "timestamp": 10.9109,
+        "bbox": [
+          990.7910766601562,
+          370.7507629394531,
+          1021.6937866210938,
+          401.2460632324219
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8"
+        ],
+        "source_count": 1,
+        "predicted_center": [
+          1008.0841681670713,
+          395.4600653709028
+        ],
+        "association_error": 9.639235311705777,
+        "mahalanobis_sq": 0.28436532878362153
+      }
+    },
+    {
+      "clip_frame_id": 47,
+      "clip_timestamp": 1.568233,
+      "source_frame_id": 328,
+      "source_timestamp": 10.944266666666667,
+      "person": {
+        "class": "person",
+        "confidence": 0.8687764406204224,
+        "bbox": [
+          914.5131225585938,
+          421.9649963378906,
+          1019.9163208007812,
+          767.3186645507812
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.5007934570312,
+          356.78863525390625,
+          950.9798583984375,
+          413.50909423828125
+        ],
+        "raw_bbox": [
+          892.3656005859375,
+          356.7930908203125,
+          950.6978759765625,
+          413.4398193359375
+        ],
+        "confidence": 0.9178115129470825,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 328,
+        "timestamp": 10.944266666666667,
+        "bbox": [
+          985.1888427734375,
+          343.7209167480469,
+          1018.8310546875,
+          379.6482238769531
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8",
+          "YOLO11m",
+          "YOLO11m ROI"
+        ],
+        "source_count": 3,
+        "predicted_center": [
+          1003.2335018316819,
+          362.16989722542945
+        ],
+        "association_error": 1.3162919143951275,
+        "mahalanobis_sq": 0.005304876138762414
+      }
+    },
+    {
+      "clip_frame_id": 48,
+      "clip_timestamp": 1.6016,
+      "source_frame_id": 329,
+      "source_timestamp": 10.977633333333333,
+      "person": {
+        "class": "person",
+        "confidence": 0.8683738708496094,
+        "bbox": [
+          915.1345825195312,
+          421.9406433105469,
+          1019.0608520507812,
+          766.0836791992188
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.5007934570312,
+          356.7930908203125,
+          950.947265625,
+          413.490478515625
+        ],
+        "raw_bbox": [
+          892.349365234375,
+          356.7979431152344,
+          950.947265625,
+          413.4723815917969
+        ],
+        "confidence": 0.9150481820106506,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 329,
+        "timestamp": 10.977633333333333,
+        "bbox": [
+          983.4815063476562,
+          326.1639060974121,
+          1015.1600341796875,
+          357.7112045288086
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8",
+          "YOLO11m ROI"
+        ],
+        "source_count": 2,
+        "predicted_center": [
+          998.0093210113938,
+          336.2956252094023
+        ],
+        "association_error": 5.792346194455846,
+        "mahalanobis_sq": 0.10274757862076594
+      }
+    },
+    {
+      "clip_frame_id": 49,
+      "clip_timestamp": 1.634967,
+      "source_frame_id": 330,
+      "source_timestamp": 11.011,
+      "person": {
+        "class": "person",
+        "confidence": 0.873938262462616,
+        "bbox": [
+          915.5028076171875,
+          421.6405334472656,
+          1020.6602783203125,
+          767.9129028320312
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.3656005859375,
+          356.7930908203125,
+          950.947265625,
+          413.4723815917969
+        ],
+        "raw_bbox": [
+          892.1363525390625,
+          356.52191162109375,
+          951.1114501953125,
+          413.24005126953125
+        ],
+        "confidence": 0.918938398361206,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 330,
+        "timestamp": 11.011,
+        "bbox": [
+          978.2932891845703,
+          306.7045478820801,
+          1010.4281616210938,
+          341.7872848510742
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8",
+          "YOLO11m ROI"
+        ],
+        "source_count": 2,
+        "predicted_center": [
+          995.9555428039248,
+          319.92112929251067
+        ],
+        "association_error": 4.609471312291712,
+        "mahalanobis_sq": 0.06506813873063474
+      }
+    },
+    {
+      "clip_frame_id": 50,
+      "clip_timestamp": 1.668333,
+      "source_frame_id": 331,
+      "source_timestamp": 11.044366666666667,
+      "person": {
+        "class": "person",
+        "confidence": 0.8719143867492676,
+        "bbox": [
+          914.9317626953125,
+          424.34619140625,
+          1020.1002197265625,
+          769.7088012695312
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.349365234375,
+          356.7979431152344,
+          950.947265625,
+          413.4723815917969
+        ],
+        "raw_bbox": [
+          891.983642578125,
+          356.87860107421875,
+          951.0775146484375,
+          413.6400146484375
+        ],
+        "confidence": 0.9180683493614197,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 331,
+        "timestamp": 11.044366666666667,
+        "bbox": [
+          974.6382293701172,
+          294.9533157348633,
+          1008.7583770751953,
+          327.86798095703125
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8",
+          "YOLO11m ROI"
+        ],
+        "source_count": 2,
+        "predicted_center": [
+          990.1992388753984,
+          305.61904757412753
+        ],
+        "association_error": 5.982460481888946,
+        "mahalanobis_sq": 0.10960392135352558
+      }
+    },
+    {
+      "clip_frame_id": 51,
+      "clip_timestamp": 1.7017,
+      "source_frame_id": 332,
+      "source_timestamp": 11.077733333333333,
+      "person": {
+        "class": "person",
+        "confidence": 0.8708999156951904,
+        "bbox": [
+          916.8854370117188,
+          425.4385070800781,
+          1021.0999145507812,
+          770.0028076171875
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.2073974609375,
+          356.7930908203125,
+          951.0775146484375,
+          413.4723815917969
+        ],
+        "raw_bbox": [
+          892.2073974609375,
+          356.6265869140625,
+          951.4464111328125,
+          413.531982421875
+        ],
+        "confidence": 0.9213956594467163,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 332,
+        "timestamp": 11.077733333333333,
+        "bbox": [
+          971.0759429931641,
+          279.56218338012695,
+          1003.4181518554688,
+          311.5266647338867
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8",
+          "YOLO11m ROI"
+        ],
+        "source_count": 2,
+        "predicted_center": [
+          988.2368333347251,
+          296.8908475760299
+        ],
+        "association_error": 1.6710872032967914,
+        "mahalanobis_sq": 0.008551944188382989
+      }
+    },
+    {
+      "clip_frame_id": 52,
+      "clip_timestamp": 1.735067,
+      "source_frame_id": 333,
+      "source_timestamp": 11.1111,
+      "person": {
+        "class": "person",
+        "confidence": 0.8689277768135071,
+        "bbox": [
+          916.156494140625,
+          427.5561218261719,
+          1019.7013549804688,
+          770.672607421875
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.2073974609375,
+          356.74554443359375,
+          951.1114501953125,
+          413.4723815917969
+        ],
+        "raw_bbox": [
+          892.251708984375,
+          356.74554443359375,
+          951.250732421875,
+          413.4566650390625
+        ],
+        "confidence": 0.9250752329826355,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 333,
+        "timestamp": 11.1111,
+        "bbox": [
+          967.4246673583984,
+          266.67061042785645,
+          999.0887756347656,
+          300.1833610534668
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8",
+          "YOLO11m ROI"
+        ],
+        "source_count": 2,
+        "predicted_center": [
+          983.3830393399214,
+          280.9789351141828
+        ],
+        "association_error": 2.4513074200004614,
+        "mahalanobis_sq": 0.018401880345621947
+      }
+    },
+    {
+      "clip_frame_id": 53,
+      "clip_timestamp": 1.768433,
+      "source_frame_id": 334,
+      "source_timestamp": 11.144466666666666,
+      "person": {
+        "class": "person",
+        "confidence": 0.8704987168312073,
+        "bbox": [
+          915.4915161132812,
+          430.9895324707031,
+          1020.0914306640625,
+          770.63525390625
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.168701171875,
+          356.74554443359375,
+          951.250732421875,
+          413.531982421875
+        ],
+        "raw_bbox": [
+          892.168701171875,
+          356.8104248046875,
+          951.258056640625,
+          413.6885986328125
+        ],
+        "confidence": 0.9185275435447693,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 334,
+        "timestamp": 11.144466666666666,
+        "bbox": [
+          963.2775268554688,
+          255.8470916748047,
+          996.3111877441406,
+          289.28070068359375
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8",
+          "YOLO11m",
+          "YOLO11m ROI"
+        ],
+        "source_count": 3,
+        "predicted_center": [
+          979.1833661941529,
+          270.1729200673424
+        ],
+        "association_error": 2.467808116255321,
+        "mahalanobis_sq": 0.018650454493482058
+      }
+    },
+    {
+      "clip_frame_id": 54,
+      "clip_timestamp": 1.8018,
+      "source_frame_id": 335,
+      "source_timestamp": 11.177833333333334,
+      "person": {
+        "class": "person",
+        "confidence": 0.8770742416381836,
+        "bbox": [
+          914.7562866210938,
+          431.9520263671875,
+          1021.1343383789062,
+          770.6892700195312
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.1806640625,
+          356.74554443359375,
+          951.250732421875,
+          413.531982421875
+        ],
+        "raw_bbox": [
+          892.1806640625,
+          356.7451477050781,
+          951.12744140625,
+          413.4290466308594
+        ],
+        "confidence": 0.9220516085624695,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 335,
+        "timestamp": 11.177833333333334,
+        "bbox": [
+          960.0611572265625,
+          246.3014373779297,
+          992.3001708984375,
+          281.1300964355469
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8",
+          "YOLO11m",
+          "YOLO11m ROI"
+        ],
+        "source_count": 3,
+        "predicted_center": [
+          976.0763619451475,
+          261.0940002647944
+        ],
+        "association_error": 2.6238405547010495,
+        "mahalanobis_sq": 0.02108344252359019
+      }
+    },
+    {
+      "clip_frame_id": 55,
+      "clip_timestamp": 1.835167,
+      "source_frame_id": 336,
+      "source_timestamp": 11.2112,
+      "person": {
+        "class": "person",
+        "confidence": 0.8783378005027771,
+        "bbox": [
+          915.142822265625,
+          439.1407470703125,
+          1023.6522216796875,
+          770.3681030273438
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.2073974609375,
+          356.74554443359375,
+          951.250732421875,
+          413.531982421875
+        ],
+        "raw_bbox": [
+          892.2430419921875,
+          356.8689880371094,
+          951.0638427734375,
+          413.6239318847656
+        ],
+        "confidence": 0.9194156527519226,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 336,
+        "timestamp": 11.2112,
+        "bbox": [
+          956.2021331787109,
+          239.47453784942627,
+          988.1387023925781,
+          273.0184135437012
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8",
+          "YOLO11m ROI"
+        ],
+        "source_count": 2,
+        "predicted_center": [
+          972.6079378168309,
+          254.16301940156995
+        ],
+        "association_error": 2.1288996948749297,
+        "mahalanobis_sq": 0.01387960296861201
+      }
+    },
+    {
+      "clip_frame_id": 56,
+      "clip_timestamp": 1.868533,
+      "source_frame_id": 337,
+      "source_timestamp": 11.244566666666667,
+      "person": {
+        "class": "person",
+        "confidence": 0.8899074792861938,
+        "bbox": [
+          913.4659423828125,
+          446.7536315917969,
+          1028.9583740234375,
+          769.1807250976562
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.2430419921875,
+          356.8104248046875,
+          951.2025146484375,
+          413.531494140625
+        ],
+        "raw_bbox": [
+          892.3038330078125,
+          356.9010009765625,
+          951.2025146484375,
+          413.531494140625
+        ],
+        "confidence": 0.9193649888038635,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 337,
+        "timestamp": 11.244566666666667,
+        "bbox": [
+          952.7440185546875,
+          233.749755859375,
+          984.2720947265625,
+          265.64752197265625
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8"
+        ],
+        "source_count": 1,
+        "predicted_center": [
+          968.3450767238992,
+          248.31377193931507
+        ],
+        "association_error": 1.3944242526619013,
+        "mahalanobis_sq": 0.005954653554699252
+      }
+    },
+    {
+      "clip_frame_id": 57,
+      "clip_timestamp": 1.9019,
+      "source_frame_id": 338,
+      "source_timestamp": 11.277933333333333,
+      "person": {
+        "class": "person",
+        "confidence": 0.8971180319786072,
+        "bbox": [
+          913.3184204101562,
+          461.4642333984375,
+          1031.7427978515625,
+          770.0367431640625
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.2430419921875,
+          356.8346252441406,
+          951.12744140625,
+          413.5600280761719
+        ],
+        "raw_bbox": [
+          892.32421875,
+          356.8346252441406,
+          951.1016845703125,
+          413.5600280761719
+        ],
+        "confidence": 0.9169145226478577,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 338,
+        "timestamp": 11.277933333333333,
+        "bbox": [
+          948.944580078125,
+          228.4371337890625,
+          981.775634765625,
+          262.1310729980469
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8"
+        ],
+        "source_count": 1,
+        "predicted_center": [
+          964.7234941259406,
+          242.8883528599685
+        ],
+        "association_error": 2.4788902976410085,
+        "mahalanobis_sq": 0.018818337752036875
+      }
+    },
+    {
+      "clip_frame_id": 58,
+      "clip_timestamp": 1.935267,
+      "source_frame_id": 339,
+      "source_timestamp": 11.3113,
+      "person": {
+        "class": "person",
+        "confidence": 0.8996545076370239,
+        "bbox": [
+          911.5499267578125,
+          475.4091796875,
+          1037.011962890625,
+          770.4503173828125
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.3038330078125,
+          356.8689880371094,
+          951.12744140625,
+          413.5600280761719
+        ],
+        "raw_bbox": [
+          892.3345947265625,
+          356.8730773925781,
+          951.2274169921875,
+          413.5801696777344
+        ],
+        "confidence": 0.9166019558906555,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 339,
+        "timestamp": 11.3113,
+        "bbox": [
+          946.0889892578125,
+          226.39288330078125,
+          977.2918701171875,
+          259.5550537109375
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8"
+        ],
+        "source_count": 1,
+        "predicted_center": [
+          961.9852098150262,
+          240.11869263001282
+        ],
+        "association_error": 2.870452168348337,
+        "mahalanobis_sq": 0.025232906156801776
+      }
+    },
+    {
+      "clip_frame_id": 59,
+      "clip_timestamp": 1.968633,
+      "source_frame_id": 340,
+      "source_timestamp": 11.344666666666667,
+      "person": {
+        "class": "person",
+        "confidence": 0.9014310240745544,
+        "bbox": [
+          909.5989379882812,
+          487.17022705078125,
+          1043.012451171875,
+          770.3505249023438
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.308837890625,
+          356.8689880371094,
+          951.2025146484375,
+          413.5801696777344
+        ],
+        "raw_bbox": [
+          892.308837890625,
+          356.7379455566406,
+          951.2315673828125,
+          413.6298522949219
+        ],
+        "confidence": 0.9167034029960632,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 340,
+        "timestamp": 11.344666666666667,
+        "bbox": [
+          942.7008056640625,
+          225.66815185546875,
+          973.53515625,
+          258.22210693359375
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8"
+        ],
+        "source_count": 1,
+        "predicted_center": [
+          958.2210815285755,
+          239.8686136557816
+        ],
+        "association_error": 2.079073673809515,
+        "mahalanobis_sq": 0.013237513076025975
+      }
+    },
+    {
+      "clip_frame_id": 60,
+      "clip_timestamp": 2.002,
+      "source_frame_id": 341,
+      "source_timestamp": 11.378033333333333,
+      "person": {
+        "class": "person",
+        "confidence": 0.9055792689323425,
+        "bbox": [
+          908.9827880859375,
+          489.6167907714844,
+          1042.087646484375,
+          770.3935546875
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.308837890625,
+          356.8346252441406,
+          951.2274169921875,
+          413.5801696777344
+        ],
+        "raw_bbox": [
+          892.282470703125,
+          356.77716064453125,
+          951.35791015625,
+          413.61541748046875
+        ],
+        "confidence": 0.9181641936302185,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 341,
+        "timestamp": 11.378033333333333,
+        "bbox": [
+          939.283935546875,
+          225.90676879882812,
+          970.19482421875,
+          257.7167663574219
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8"
+        ],
+        "source_count": 1,
+        "predicted_center": [
+          954.5463897219438,
+          240.4868220748333
+        ],
+        "association_error": 1.338927103648692,
+        "mahalanobis_sq": 0.005490103219067462
+      }
+    },
+    {
+      "clip_frame_id": 61,
+      "clip_timestamp": 2.035367,
+      "source_frame_id": 342,
+      "source_timestamp": 11.4114,
+      "person": {
+        "class": "person",
+        "confidence": 0.8956500291824341,
+        "bbox": [
+          907.2859497070312,
+          489.2628479003906,
+          1043.3966064453125,
+          770.2467651367188
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.308837890625,
+          356.8346252441406,
+          951.2315673828125,
+          413.61541748046875
+        ],
+        "raw_bbox": [
+          892.2528076171875,
+          356.836669921875,
+          951.2886962890625,
+          413.711669921875
+        ],
+        "confidence": 0.9200928807258606,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 342,
+        "timestamp": 11.4114,
+        "bbox": [
+          935.4586181640625,
+          227.11599731445312,
+          966.7330322265625,
+          259.176025390625
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8"
+        ],
+        "source_count": 1,
+        "predicted_center": [
+          951.2715807761058,
+          241.4384416102216
+        ],
+        "association_error": 1.7165909381847742,
+        "mahalanobis_sq": 0.009024024688912197
+      }
+    },
+    {
+      "clip_frame_id": 62,
+      "clip_timestamp": 2.068733,
+      "source_frame_id": 343,
+      "source_timestamp": 11.444766666666666,
+      "person": {
+        "class": "person",
+        "confidence": 0.902195155620575,
+        "bbox": [
+          908.5427856445312,
+          489.6961669921875,
+          1038.966552734375,
+          770.9580688476562
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.282470703125,
+          356.836669921875,
+          951.2315673828125,
+          413.6298522949219
+        ],
+        "raw_bbox": [
+          892.2650146484375,
+          357.11614990234375,
+          951.0977783203125,
+          413.71661376953125
+        ],
+        "confidence": 0.9184077978134155,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 343,
+        "timestamp": 11.444766666666666,
+        "bbox": [
+          932.0345458984375,
+          230.18307495117188,
+          962.6737060546875,
+          261.0088195800781
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8"
+        ],
+        "source_count": 1,
+        "predicted_center": [
+          947.5467573272906,
+          243.99026183205459
+        ],
+        "association_error": 1.6171989824581132,
+        "mahalanobis_sq": 0.008009281583647812
+      }
+    },
+    {
+      "clip_frame_id": 63,
+      "clip_timestamp": 2.1021,
+      "source_frame_id": 344,
+      "source_timestamp": 11.478133333333334,
+      "person": {
+        "class": "person",
+        "confidence": 0.904597818851471,
+        "bbox": [
+          907.4666748046875,
+          490.1730651855469,
+          1033.5908203125,
+          772.3412475585938
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.2650146484375,
+          356.836669921875,
+          951.2886962890625,
+          413.6298522949219
+        ],
+        "raw_bbox": [
+          892.2048950195312,
+          356.926513671875,
+          951.3171997070312,
+          413.560302734375
+        ],
+        "confidence": 0.9187023043632507,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 344,
+        "timestamp": 11.478133333333334,
+        "bbox": [
+          928.98193359375,
+          233.77224731445312,
+          959.1026611328125,
+          264.3532409667969
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8"
+        ],
+        "source_count": 1,
+        "predicted_center": [
+          943.6641869140705,
+          247.64687659425954
+        ],
+        "association_error": 1.465485728573734,
+        "mahalanobis_sq": 0.006577030118468767
+      }
+    },
+    {
+      "clip_frame_id": 64,
+      "clip_timestamp": 2.135467,
+      "source_frame_id": 345,
+      "source_timestamp": 11.5115,
+      "person": {
+        "class": "person",
+        "confidence": 0.913763165473938,
+        "bbox": [
+          900.2175903320312,
+          490.1756286621094,
+          1026.97705078125,
+          770.77099609375
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.2528076171875,
+          356.836669921875,
+          951.2886962890625,
+          413.61541748046875
+        ],
+        "raw_bbox": [
+          892.2266845703125,
+          356.8203125,
+          951.2000732421875,
+          413.5552978515625
+        ],
+        "confidence": 0.9191560745239258,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 345,
+        "timestamp": 11.5115,
+        "bbox": [
+          924.9803466796875,
+          239.5809783935547,
+          955.9473876953125,
+          270.28009033203125
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8"
+        ],
+        "source_count": 1,
+        "predicted_center": [
+          940.5569627148342,
+          252.1910757267536
+        ],
+        "association_error": 2.7410400208278958,
+        "mahalanobis_sq": 0.023008981599102765
+      }
+    },
+    {
+      "clip_frame_id": 65,
+      "clip_timestamp": 2.168833,
+      "source_frame_id": 346,
+      "source_timestamp": 11.544866666666667,
+      "person": {
+        "class": "person",
+        "confidence": 0.9133699536323547,
+        "bbox": [
+          898.3026123046875,
+          489.6138610839844,
+          1022.284423828125,
+          770.805419921875
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.2266845703125,
+          356.917236328125,
+          951.2886962890625,
+          413.595947265625
+        ],
+        "raw_bbox": [
+          892.14306640625,
+          356.917236328125,
+          951.28955078125,
+          413.595947265625
+        ],
+        "confidence": 0.919760525226593,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 346,
+        "timestamp": 11.544866666666667,
+        "bbox": [
+          921.7075500488281,
+          245.4999008178711,
+          951.9028625488281,
+          276.9175567626953
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8",
+          "YOLO11m"
+        ],
+        "source_count": 2,
+        "predicted_center": [
+          936.9723859041086,
+          259.9172968264052
+        ],
+        "association_error": 1.302207947198717,
+        "mahalanobis_sq": 0.0051931076650021234
+      }
+    },
+    {
+      "clip_frame_id": 66,
+      "clip_timestamp": 2.2022,
+      "source_frame_id": 347,
+      "source_timestamp": 11.578233333333333,
+      "person": {
+        "class": "person",
+        "confidence": 0.9102500677108765,
+        "bbox": [
+          897.7432250976562,
+          489.6158752441406,
+          1018.6162719726562,
+          771.06689453125
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.2048950195312,
+          356.917236328125,
+          951.2000732421875,
+          413.560302734375
+        ],
+        "raw_bbox": [
+          892.1964111328125,
+          356.82470703125,
+          951.1180419921875,
+          413.53076171875
+        ],
+        "confidence": 0.9180459380149841,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 347,
+        "timestamp": 11.578233333333333,
+        "bbox": [
+          918.7283935546875,
+          253.8916015625,
+          948.4828186035156,
+          283.0272979736328
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8",
+          "YOLO11m"
+        ],
+        "source_count": 2,
+        "predicted_center": [
+          933.1994166484408,
+          267.34872418792247
+        ],
+        "association_error": 1.1826669725525176,
+        "mahalanobis_sq": 0.004283429084568594
+      }
+    },
+    {
+      "clip_frame_id": 67,
+      "clip_timestamp": 2.235567,
+      "source_frame_id": 348,
+      "source_timestamp": 11.6116,
+      "person": {
+        "class": "person",
+        "confidence": 0.9078128933906555,
+        "bbox": [
+          900.1128540039062,
+          490.60693359375,
+          1017.7786254882812,
+          770.99560546875
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.2048950195312,
+          356.82470703125,
+          951.2000732421875,
+          413.560302734375
+        ],
+        "raw_bbox": [
+          892.2373657226562,
+          356.5216064453125,
+          951.1854858398438,
+          413.603515625
+        ],
+        "confidence": 0.9186274409294128,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 348,
+        "timestamp": 11.6116,
+        "bbox": [
+          916.00341796875,
+          264.6292419433594,
+          943.487548828125,
+          291.2200012207031
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8"
+        ],
+        "source_count": 1,
+        "predicted_center": [
+          930.2249326043278,
+          275.4489030684523
+        ],
+        "association_error": 2.52171641932762,
+        "mahalanobis_sq": 0.019474178037900455
+      }
+    },
+    {
+      "clip_frame_id": 68,
+      "clip_timestamp": 2.268933,
+      "source_frame_id": 349,
+      "source_timestamp": 11.644966666666667,
+      "person": {
+        "class": "person",
+        "confidence": 0.9026008248329163,
+        "bbox": [
+          907.2927856445312,
+          490.8797607421875,
+          1015.9570922851562,
+          771.1814575195312
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.2266845703125,
+          356.8203125,
+          951.2000732421875,
+          413.595947265625
+        ],
+        "raw_bbox": [
+          892.2349243164062,
+          356.4117431640625,
+          951.3025512695312,
+          413.6400146484375
+        ],
+        "confidence": 0.9175066947937012,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 349,
+        "timestamp": 11.644966666666667,
+        "bbox": [
+          913.076416015625,
+          275.3266906738281,
+          940.2889404296875,
+          303.7676696777344
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8"
+        ],
+        "source_count": 1,
+        "predicted_center": [
+          926.1270272943032,
+          286.57100476890787
+        ],
+        "association_error": 3.027601031618553,
+        "mahalanobis_sq": 0.0280713909581242
+      }
+    },
+    {
+      "clip_frame_id": 69,
+      "clip_timestamp": 2.3023,
+      "source_frame_id": 350,
+      "source_timestamp": 11.678333333333333,
+      "person": {
+        "class": "person",
+        "confidence": 0.8919005990028381,
+        "bbox": [
+          910.470703125,
+          491.1199951171875,
+          1015.1656494140625,
+          771.1536254882812
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.2349243164062,
+          356.5216064453125,
+          951.1854858398438,
+          413.595947265625
+        ],
+        "raw_bbox": [
+          892.2559814453125,
+          356.47393798828125,
+          951.1693115234375,
+          413.5380859375
+        ],
+        "confidence": 0.9139991998672485,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 350,
+        "timestamp": 11.678333333333333,
+        "bbox": [
+          908.82177734375,
+          285.85980224609375,
+          938.188232421875,
+          313.86785888671875
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8"
+        ],
+        "source_count": 1,
+        "predicted_center": [
+          923.3386330910727,
+          300.3379749906805
+        ],
+        "association_error": 0.502486326338391,
+        "mahalanobis_sq": 0.0007732414741941961
+      }
+    },
+    {
+      "clip_frame_id": 70,
+      "clip_timestamp": 2.335667,
+      "source_frame_id": 351,
+      "source_timestamp": 11.7117,
+      "person": {
+        "class": "person",
+        "confidence": 0.8780956864356995,
+        "bbox": [
+          912.7863159179688,
+          492.002197265625,
+          1013.307373046875,
+          771.674560546875
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.2349243164062,
+          356.5216064453125,
+          951.1693115234375,
+          413.5380859375
+        ],
+        "raw_bbox": [
+          892.1280517578125,
+          356.548828125,
+          951.0540771484375,
+          413.52911376953125
+        ],
+        "confidence": 0.9146023392677307,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 351,
+        "timestamp": 11.7117,
+        "bbox": [
+          904.082763671875,
+          297.3159637451172,
+          934.76171875,
+          326.1202392578125
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8",
+          "YOLO11m"
+        ],
+        "source_count": 2,
+        "predicted_center": [
+          920.3366438356993,
+          310.7638165302966
+        ],
+        "association_error": 1.321662576593961,
+        "mahalanobis_sq": 0.005349433949721337
+      }
+    },
+    {
+      "clip_frame_id": 71,
+      "clip_timestamp": 2.369033,
+      "source_frame_id": 352,
+      "source_timestamp": 11.745066666666666,
+      "person": {
+        "class": "person",
+        "confidence": 0.8748409748077393,
+        "bbox": [
+          913.63330078125,
+          492.3035888671875,
+          1012.2703857421875,
+          771.2719116210938
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.2349243164062,
+          356.4912109375,
+          951.1693115234375,
+          413.603515625
+        ],
+        "raw_bbox": [
+          892.0517578125,
+          356.4912109375,
+          950.9462890625,
+          413.66015625
+        ],
+        "confidence": 0.9200288653373718,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 352,
+        "timestamp": 11.745066666666666,
+        "bbox": [
+          902.2687301635742,
+          310.217343300581,
+          930.9119720458984,
+          338.11635398864746
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8",
+          "YOLO11m ROI"
+        ],
+        "source_count": 2,
+        "predicted_center": [
+          915.7190196251372,
+          323.13608158177044
+        ],
+        "association_error": 1.3497034063763471,
+        "mahalanobis_sq": 0.005578832620007708
+      }
+    },
+    {
+      "clip_frame_id": 72,
+      "clip_timestamp": 2.4024,
+      "source_frame_id": 353,
+      "source_timestamp": 11.778433333333334,
+      "person": {
+        "class": "person",
+        "confidence": 0.8715798258781433,
+        "bbox": [
+          913.6563720703125,
+          492.5310974121094,
+          1010.2899169921875,
+          771.1176147460938
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.1280517578125,
+          356.4912109375,
+          951.1693115234375,
+          413.54925537109375
+        ],
+        "raw_bbox": [
+          891.803955078125,
+          357.10931396484375,
+          951.24462890625,
+          413.54925537109375
+        ],
+        "confidence": 0.9218729734420776,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 353,
+        "timestamp": 11.778433333333334,
+        "bbox": [
+          899.8647155761719,
+          323.5351758003235,
+          927.2841110229492,
+          352.64377212524414
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8",
+          "YOLO11m ROI"
+        ],
+        "source_count": 2,
+        "predicted_center": [
+          913.2956974223878,
+          336.34047651686546
+        ],
+        "association_error": 1.7710659519106142,
+        "mahalanobis_sq": 0.00960585687918831
+      }
+    },
+    {
+      "clip_frame_id": 73,
+      "clip_timestamp": 2.435767,
+      "source_frame_id": 354,
+      "source_timestamp": 11.8118,
+      "person": {
+        "class": "person",
+        "confidence": 0.8738585114479065,
+        "bbox": [
+          913.1836547851562,
+          493.4068908691406,
+          1008.608154296875,
+          771.8065795898438
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.1280517578125,
+          356.4912109375,
+          951.0540771484375,
+          413.54925537109375
+        ],
+        "raw_bbox": [
+          892.8939208984375,
+          356.44970703125,
+          950.9266357421875,
+          413.66729736328125
+        ],
+        "confidence": 0.8793259859085083,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 354,
+        "timestamp": 11.8118,
+        "bbox": [
+          895.129150390625,
+          339.99114990234375,
+          924.355224609375,
+          366.871826171875
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8"
+        ],
+        "source_count": 1,
+        "predicted_center": [
+          910.5661140053695,
+          351.46657164729857
+        ],
+        "association_error": 2.13066921534,
+        "mahalanobis_sq": 0.013902685736412242
+      }
+    },
+    {
+      "clip_frame_id": 74,
+      "clip_timestamp": 2.469133,
+      "source_frame_id": 355,
+      "source_timestamp": 11.845166666666668,
+      "person": {
+        "class": "person",
+        "confidence": 0.8709291815757751,
+        "bbox": [
+          913.257568359375,
+          493.7123107910156,
+          1006.7642211914062,
+          771.310791015625
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.1280517578125,
+          356.4912109375,
+          951.0540771484375,
+          413.66015625
+        ],
+        "raw_bbox": [
+          892.19482421875,
+          355.66693115234375,
+          951.15673828125,
+          414.09332275390625
+        ],
+        "confidence": 0.8997601866722107,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 355,
+        "timestamp": 11.845166666666668,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          906.2691778549328,
+          368.23967233532784
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 75,
+      "clip_timestamp": 2.5025,
+      "source_frame_id": 356,
+      "source_timestamp": 11.878533333333333,
+      "person": {
+        "class": "person",
+        "confidence": 0.8650991916656494,
+        "bbox": [
+          913.3592529296875,
+          494.3599548339844,
+          1004.8511962890625,
+          771.7980346679688
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.0517578125,
+          356.44970703125,
+          950.9462890625,
+          413.66015625
+        ],
+        "raw_bbox": [
+          891.9786376953125,
+          355.13427734375,
+          949.9508056640625,
+          413.3050537109375
+        ],
+        "confidence": 0.9086712598800659,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 356,
+        "timestamp": 11.878533333333333,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          902.6859660718588,
+          383.3106688938027
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 76,
+      "clip_timestamp": 2.535867,
+      "source_frame_id": 357,
+      "source_timestamp": 11.9119,
+      "person": {
+        "class": "person",
+        "confidence": 0.8671863079071045,
+        "bbox": [
+          913.0431518554688,
+          494.9709777832031,
+          1003.7697143554688,
+          771.95458984375
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          891.9986572265625,
+          355.66693115234375,
+          951.1043701171875,
+          413.54925537109375
+        ],
+        "raw_bbox": [
+          891.9986572265625,
+          355.3529968261719,
+          951.1043701171875,
+          413.3928527832031
+        ],
+        "confidence": 0.9072420001029968,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 357,
+        "timestamp": 11.9119,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          899.1027542887849,
+          398.3816654522776
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 77,
+      "clip_timestamp": 2.569233,
+      "source_frame_id": 358,
+      "source_timestamp": 11.945266666666667,
+      "person": {
+        "class": "person",
+        "confidence": 0.8743835687637329,
+        "bbox": [
+          912.9095458984375,
+          495.4721374511719,
+          1003.3369140625,
+          772.1620483398438
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.073486328125,
+          355.43670654296875,
+          951.1043701171875,
+          413.66729736328125
+        ],
+        "raw_bbox": [
+          892.073486328125,
+          355.43670654296875,
+          951.4139404296875,
+          413.76763916015625
+        ],
+        "confidence": 0.9085569381713867,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 358,
+        "timestamp": 11.945266666666667,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          895.5195425057107,
+          413.45266201075333
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 78,
+      "clip_timestamp": 2.6026,
+      "source_frame_id": 359,
+      "source_timestamp": 11.978633333333333,
+      "person": {
+        "class": "person",
+        "confidence": 0.8796762824058533,
+        "bbox": [
+          912.874755859375,
+          496.1721496582031,
+          1002.5164184570312,
+          772.2171020507812
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.073486328125,
+          355.43670654296875,
+          951.15673828125,
+          413.6963195800781
+        ],
+        "raw_bbox": [
+          892.0979614257812,
+          355.6986389160156,
+          951.4116821289062,
+          413.6963195800781
+        ],
+        "confidence": 0.9126841425895691,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 359,
+        "timestamp": 11.978633333333333,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          891.9363307226367,
+          428.52365856922825
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 79,
+      "clip_timestamp": 2.635967,
+      "source_frame_id": 360,
+      "source_timestamp": 12.012,
+      "person": {
+        "class": "person",
+        "confidence": 0.8828444480895996,
+        "bbox": [
+          910.0933837890625,
+          496.9720458984375,
+          1003.2297973632812,
+          772.3002319335938
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          891.9986572265625,
+          355.43670654296875,
+          951.4116821289062,
+          413.3928527832031
+        ],
+        "raw_bbox": [
+          891.941650390625,
+          356.36407470703125,
+          951.424560546875,
+          412.00543212890625
+        ],
+        "confidence": 0.9131025075912476,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 360,
+        "timestamp": 12.012,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          888.3531189395626,
+          443.59465512770396
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 80,
+      "clip_timestamp": 2.669333,
+      "source_frame_id": 361,
+      "source_timestamp": 12.045366666666666,
+      "person": {
+        "class": "person",
+        "confidence": 0.8863948583602905,
+        "bbox": [
+          908.4263305664062,
+          498.03680419921875,
+          1003.8242797851562,
+          771.9212036132812
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          891.9986572265625,
+          355.6986389160156,
+          951.4116821289062,
+          413.3928527832031
+        ],
+        "raw_bbox": [
+          891.281494140625,
+          356.1715393066406,
+          951.248779296875,
+          411.3177795410156
+        ],
+        "confidence": 0.9101097583770752,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 361,
+        "timestamp": 12.045366666666666,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          884.7699071564886,
+          458.6656516861788
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 81,
+      "clip_timestamp": 2.7027,
+      "source_frame_id": 362,
+      "source_timestamp": 12.078733333333334,
+      "person": {
+        "class": "person",
+        "confidence": 0.8942139148712158,
+        "bbox": [
+          905.7533569335938,
+          498.460693359375,
+          1004.5914916992188,
+          771.9585571289062
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          891.941650390625,
+          356.1715393066406,
+          951.4139404296875,
+          412.00543212890625
+        ],
+        "raw_bbox": [
+          891.6669921875,
+          356.40509033203125,
+          951.46484375,
+          406.71282958984375
+        ],
+        "confidence": 0.8909983038902283,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 362,
+        "timestamp": 12.078733333333334,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          881.1866953734144,
+          473.73664824465453
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 82,
+      "clip_timestamp": 2.736067,
+      "source_frame_id": 363,
+      "source_timestamp": 12.1121,
+      "person": {
+        "class": "person",
+        "confidence": 0.8999674916267395,
+        "bbox": [
+          902.4633178710938,
+          500.271240234375,
+          1007.28955078125,
+          772.6238403320312
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          891.6669921875,
+          356.36407470703125,
+          951.4116821289062,
+          411.3177795410156
+        ],
+        "raw_bbox": [
+          891.31982421875,
+          356.5026550292969,
+          950.3507080078125,
+          405.5979919433594
+        ],
+        "confidence": 0.884682297706604,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 363,
+        "timestamp": 12.1121,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          877.6034835903405,
+          488.80764480312945
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 83,
+      "clip_timestamp": 2.769433,
+      "source_frame_id": 364,
+      "source_timestamp": 12.145466666666668,
+      "person": {
+        "class": "person",
+        "confidence": 0.90913987159729,
+        "bbox": [
+          900.173583984375,
+          500.67572021484375,
+          1008.25927734375,
+          772.08251953125
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          891.6669921875,
+          356.3851318359375,
+          951.248779296875,
+          406.71282958984375
+        ],
+        "raw_bbox": [
+          891.7860107421875,
+          356.3851318359375,
+          949.9385986328125,
+          406.22705078125
+        ],
+        "confidence": 0.8822018504142761,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 364,
+        "timestamp": 12.145466666666668,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 84,
+      "clip_timestamp": 2.8028,
+      "source_frame_id": 365,
+      "source_timestamp": 12.178833333333333,
+      "person": {
+        "class": "person",
+        "confidence": 0.9104886651039124,
+        "bbox": [
+          898.7764892578125,
+          501.5841064453125,
+          1008.9539794921875,
+          771.9320068359375
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          891.6669921875,
+          356.40509033203125,
+          950.739013671875,
+          406.22705078125
+        ],
+        "raw_bbox": [
+          892.3155517578125,
+          356.45159912109375,
+          950.739013671875,
+          406.2001953125
+        ],
+        "confidence": 0.8883394598960876,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 365,
+        "timestamp": 12.178833333333333,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 85,
+      "clip_timestamp": 2.836167,
+      "source_frame_id": 366,
+      "source_timestamp": 12.2122,
+      "person": {
+        "class": "person",
+        "confidence": 0.9111098051071167,
+        "bbox": [
+          897.9929809570312,
+          502.1340637207031,
+          1010.6837768554688,
+          771.5405883789062
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          891.7860107421875,
+          356.45159912109375,
+          950.3507080078125,
+          406.22705078125
+        ],
+        "raw_bbox": [
+          892.4244384765625,
+          356.5466613769531,
+          950.1697998046875,
+          407.4264221191406
+        ],
+        "confidence": 0.8847683072090149,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 366,
+        "timestamp": 12.2122,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 86,
+      "clip_timestamp": 2.869533,
+      "source_frame_id": 367,
+      "source_timestamp": 12.245566666666667,
+      "person": {
+        "class": "person",
+        "confidence": 0.9078922867774963,
+        "bbox": [
+          899.4931640625,
+          502.5978698730469,
+          1011.9050903320312,
+          770.9247436523438
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.109619140625,
+          356.5026550292969,
+          950.3507080078125,
+          406.22705078125
+        ],
+        "raw_bbox": [
+          892.109619140625,
+          356.744873046875,
+          950.666015625,
+          409.4188232421875
+        ],
+        "confidence": 0.8767528533935547,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 367,
+        "timestamp": 12.245566666666667,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 87,
+      "clip_timestamp": 2.9029,
+      "source_frame_id": 368,
+      "source_timestamp": 12.278933333333333,
+      "person": {
+        "class": "person",
+        "confidence": 0.90382981300354,
+        "bbox": [
+          903.1962890625,
+          502.3834533691406,
+          1014.6117553710938,
+          770.2220458984375
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.3155517578125,
+          356.5466613769531,
+          950.666015625,
+          407.4264221191406
+        ],
+        "raw_bbox": [
+          892.825927734375,
+          356.6240234375,
+          951.1121826171875,
+          414.5050048828125
+        ],
+        "confidence": 0.8711032867431641,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 368,
+        "timestamp": 12.278933333333333,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 88,
+      "clip_timestamp": 2.936267,
+      "source_frame_id": 369,
+      "source_timestamp": 12.3123,
+      "person": {
+        "class": "person",
+        "confidence": 0.9038556814193726,
+        "bbox": [
+          905.9177856445312,
+          502.59722900390625,
+          1015.3189086914062,
+          770.2882690429688
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.335693359375,
+          356.6240234375,
+          950.739013671875,
+          409.4188232421875
+        ],
+        "raw_bbox": [
+          892.335693359375,
+          356.826904296875,
+          951.2509765625,
+          421.38433837890625
+        ],
+        "confidence": 0.8808332085609436,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 369,
+        "timestamp": 12.3123,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 89,
+      "clip_timestamp": 2.969633,
+      "source_frame_id": 370,
+      "source_timestamp": 12.345666666666666,
+      "person": {
+        "class": "person",
+        "confidence": 0.9070459008216858,
+        "bbox": [
+          906.8377075195312,
+          502.11474609375,
+          1016.334228515625,
+          768.5381469726562
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.335693359375,
+          356.7351989746094,
+          951.1121826171875,
+          414.5050048828125
+        ],
+        "raw_bbox": [
+          892.029296875,
+          356.7351989746094,
+          952.247802734375,
+          422.8811340332031
+        ],
+        "confidence": 0.7743340730667114,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 370,
+        "timestamp": 12.345666666666666,
+        "bbox": [
+          911.8332061767578,
+          402.25486755371094,
+          938.8215179443359,
+          427.7775573730469
+        ],
+        "status": "initialized",
+        "sources": [
+          "Basketball YOLOv8",
+          "YOLO11m ROI"
+        ],
+        "source_count": 2,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 90,
+      "clip_timestamp": 3.003,
+      "source_frame_id": 371,
+      "source_timestamp": 12.379033333333334,
+      "person": {
+        "class": "person",
+        "confidence": 0.9043035507202148,
+        "bbox": [
+          907.9740600585938,
+          501.3705139160156,
+          1016.63232421875,
+          768.8641357421875
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.335693359375,
+          356.744873046875,
+          951.2509765625,
+          414.5050048828125
+        ],
+        "raw_bbox": [
+          892.3941040039062,
+          356.75970458984375,
+          952.2393188476562,
+          407.399169921875
+        ],
+        "confidence": 0.8548069000244141,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 371,
+        "timestamp": 12.379033333333334,
+        "bbox": [
+          913.8323059082031,
+          410.06995391845703,
+          940.5815887451172,
+          435.6522216796875
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8",
+          "YOLO11m",
+          "YOLO11m ROI"
+        ],
+        "source_count": 3,
+        "predicted_center": [
+          925.3273620605469,
+          415.0162124633789
+        ],
+        "association_error": 8.066902119473106,
+        "mahalanobis_sq": 0.01805015783786685
+      }
+    },
+    {
+      "clip_frame_id": 91,
+      "clip_timestamp": 3.036367,
+      "source_frame_id": 372,
+      "source_timestamp": 12.4124,
+      "person": {
+        "class": "person",
+        "confidence": 0.8993453979492188,
+        "bbox": [
+          910.1824951171875,
+          500.154052734375,
+          1016.86669921875,
+          767.99658203125
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.335693359375,
+          356.7351989746094,
+          952.1511840820312,
+          414.5050048828125
+        ],
+        "raw_bbox": [
+          892.1539916992188,
+          356.59185791015625,
+          952.1511840820312,
+          409.6396484375
+        ],
+        "confidence": 0.8860556483268738,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 372,
+        "timestamp": 12.4124,
+        "bbox": [
+          916.2349548339844,
+          418.21728515625,
+          943.1611633300781,
+          444.65167236328125
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8",
+          "YOLO11m",
+          "YOLO11m ROI"
+        ],
+        "source_count": 3,
+        "predicted_center": [
+          929.0338866138761,
+          430.4862332034764
+        ],
+        "association_error": 1.157710975363728,
+        "mahalanobis_sq": 0.003532623960660655
+      }
+    },
+    {
+      "clip_frame_id": 92,
+      "clip_timestamp": 3.069733,
+      "source_frame_id": 373,
+      "source_timestamp": 12.445766666666668,
+      "person": {
+        "class": "person",
+        "confidence": 0.888466477394104,
+        "bbox": [
+          914.0196533203125,
+          499.6475830078125,
+          1017.10693359375,
+          763.619384765625
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.335693359375,
+          356.7351989746094,
+          952.1511840820312,
+          410.9851379394531
+        ],
+        "raw_bbox": [
+          892.796142578125,
+          356.2613830566406,
+          952.02294921875,
+          410.9851379394531
+        ],
+        "confidence": 0.8959491848945618,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 373,
+        "timestamp": 12.445766666666668,
+        "bbox": [
+          918.0787963867188,
+          427.0560302734375,
+          945.4288482666016,
+          455.59918212890625
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8",
+          "YOLO11m",
+          "YOLO11m ROI"
+        ],
+        "source_count": 3,
+        "predicted_center": [
+          931.9608540666153,
+          439.74442662200346
+        ],
+        "association_error": 1.5966589245185776,
+        "mahalanobis_sq": 0.00778464680641251
+      }
+    },
+    {
+      "clip_frame_id": 93,
+      "clip_timestamp": 3.1031,
+      "source_frame_id": 374,
+      "source_timestamp": 12.479133333333333,
+      "person": {
+        "class": "person",
+        "confidence": 0.8883700966835022,
+        "bbox": [
+          919.3870849609375,
+          498.1318359375,
+          1016.0167846679688,
+          761.3500366210938
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.1539916992188,
+          356.59185791015625,
+          952.1511840820312,
+          410.9851379394531
+        ],
+        "raw_bbox": [
+          892.0081787109375,
+          356.1541442871094,
+          951.9788818359375,
+          411.5639953613281
+        ],
+        "confidence": 0.9063830971717834,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 374,
+        "timestamp": 12.479133333333333,
+        "bbox": [
+          919.708740234375,
+          438.06239318847656,
+          947.761474609375,
+          466.4883728027344
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8",
+          "YOLO11m",
+          "YOLO11m ROI"
+        ],
+        "source_count": 3,
+        "predicted_center": [
+          933.9670539588766,
+          450.7103879086379
+        ],
+        "association_error": 1.5820900158523514,
+        "mahalanobis_sq": 0.00765300104338058
+      }
+    },
+    {
+      "clip_frame_id": 94,
+      "clip_timestamp": 3.136467,
+      "source_frame_id": 375,
+      "source_timestamp": 12.5125,
+      "person": {
+        "class": "person",
+        "confidence": 0.8849232792854309,
+        "bbox": [
+          921.8178100585938,
+          498.6596374511719,
+          1015.2499389648438,
+          759.6123657226562
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.1539916992188,
+          356.2613830566406,
+          952.02294921875,
+          410.9851379394531
+        ],
+        "raw_bbox": [
+          892.1238403320312,
+          356.04864501953125,
+          950.4573364257812,
+          413.53692626953125
+        ],
+        "confidence": 0.9060724377632141,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 375,
+        "timestamp": 12.5125,
+        "bbox": [
+          922.3218231201172,
+          449.9790725708008,
+          949.2900695800781,
+          478.94549560546875
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8",
+          "YOLO11m",
+          "YOLO11m ROI"
+        ],
+        "source_count": 3,
+        "predicted_center": [
+          935.779247991774,
+          462.82390489309427
+        ],
+        "association_error": 1.6385967133735668,
+        "mahalanobis_sq": 0.008219707642120332
+      }
+    },
+    {
+      "clip_frame_id": 95,
+      "clip_timestamp": 3.169833,
+      "source_frame_id": 376,
+      "source_timestamp": 12.545866666666667,
+      "person": {
+        "class": "person",
+        "confidence": 0.8865942358970642,
+        "bbox": [
+          921.7791137695312,
+          498.3260192871094,
+          1014.6066284179688,
+          758.3333129882812
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.1238403320312,
+          356.2613830566406,
+          951.9788818359375,
+          411.5639953613281
+        ],
+        "raw_bbox": [
+          892.052001953125,
+          356.26715087890625,
+          949.893798828125,
+          412.96502685546875
+        ],
+        "confidence": 0.9101837873458862,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 376,
+        "timestamp": 12.545866666666667,
+        "bbox": [
+          924.5478973388672,
+          463.45982360839844,
+          951.3147583007812,
+          490.5689697265625
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8",
+          "YOLO11m",
+          "YOLO11m ROI"
+        ],
+        "source_count": 3,
+        "predicted_center": [
+          937.835380849879,
+          476.21807217767457
+        ],
+        "association_error": 0.8020838572782388,
+        "mahalanobis_sq": 0.001970162486983976
+      }
+    },
+    {
+      "clip_frame_id": 96,
+      "clip_timestamp": 3.2032,
+      "source_frame_id": 377,
+      "source_timestamp": 12.579233333333333,
+      "person": {
+        "class": "person",
+        "confidence": 0.8851869702339172,
+        "bbox": [
+          920.5074462890625,
+          496.8836975097656,
+          1013.433837890625,
+          756.7771606445312
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.1238403320312,
+          356.1988525390625,
+          950.4573364257812,
+          412.842041015625
+        ],
+        "raw_bbox": [
+          892.1298217773438,
+          356.1988525390625,
+          949.9966430664062,
+          412.842041015625
+        ],
+        "confidence": 0.9100320339202881,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 377,
+        "timestamp": 12.579233333333333,
+        "bbox": [
+          925.6911239624023,
+          478.2324752807617,
+          952.849609375,
+          509.11212158203125
+        ],
+        "status": "tracked",
+        "sources": [
+          "Basketball YOLOv8",
+          "YOLO11m ROI"
+        ],
+        "source_count": 2,
+        "predicted_center": [
+          940.0227888940002,
+          489.4744144947122
+        ],
+        "association_error": 4.26478238026228,
+        "mahalanobis_sq": 0.055700493107193806
+      }
+    },
+    {
+      "clip_frame_id": 97,
+      "clip_timestamp": 3.236567,
+      "source_frame_id": 378,
+      "source_timestamp": 12.6126,
+      "person": {
+        "class": "person",
+        "confidence": 0.8914153575897217,
+        "bbox": [
+          918.6985473632812,
+          497.63525390625,
+          1012.7279663085938,
+          756.630615234375
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.0970458984375,
+          356.1988525390625,
+          950.1883544921875,
+          412.842041015625
+        ],
+        "raw_bbox": [
+          892.0970458984375,
+          356.2230224609375,
+          950.1883544921875,
+          411.7841796875
+        ],
+        "confidence": 0.9064674973487854,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 378,
+        "timestamp": 12.6126,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          940.9162353727655,
+          508.7964540802567
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 98,
+      "clip_timestamp": 3.269933,
+      "source_frame_id": 379,
+      "source_timestamp": 12.645966666666666,
+      "person": {
+        "class": "person",
+        "confidence": 0.891785204410553,
+        "bbox": [
+          918.9144287109375,
+          498.48944091796875,
+          1011.845947265625,
+          757.5280151367188
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.1238403320312,
+          356.2230224609375,
+          950.186767578125,
+          412.842041015625
+        ],
+        "raw_bbox": [
+          892.185302734375,
+          356.27642822265625,
+          950.186767578125,
+          411.86505126953125
+        ],
+        "confidence": 0.9100055694580078,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 379,
+        "timestamp": 12.645966666666666,
+        "bbox": null,
+        "status": "rejected",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          942.4614661208891,
+          524.4820849812544
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 99,
+      "clip_timestamp": 3.3033,
+      "source_frame_id": 380,
+      "source_timestamp": 12.679333333333334,
+      "person": {
+        "class": "person",
+        "confidence": 0.8928827047348022,
+        "bbox": [
+          914.3058471679688,
+          499.2542724609375,
+          1010.5068969726562,
+          758.0571899414062
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.1298217773438,
+          356.26715087890625,
+          950.186767578125,
+          411.86505126953125
+        ],
+        "raw_bbox": [
+          892.156005859375,
+          356.287109375,
+          950.715087890625,
+          411.778564453125
+        ],
+        "confidence": 0.9079554080963135,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 380,
+        "timestamp": 12.679333333333334,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          944.0066968690128,
+          540.1677158822529
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 100,
+      "clip_timestamp": 3.336667,
+      "source_frame_id": 381,
+      "source_timestamp": 12.7127,
+      "person": {
+        "class": "person",
+        "confidence": 0.8945695161819458,
+        "bbox": [
+          913.71240234375,
+          500.81378173828125,
+          1010.2803955078125,
+          757.8504638671875
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.1298217773438,
+          356.2230224609375,
+          950.1883544921875,
+          411.86505126953125
+        ],
+        "raw_bbox": [
+          892.1104736328125,
+          356.1890869140625,
+          950.6632080078125,
+          412.51116943359375
+        ],
+        "confidence": 0.9117345809936523,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 381,
+        "timestamp": 12.7127,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          945.5519276171362,
+          555.8533467832505
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 101,
+      "clip_timestamp": 3.370033,
+      "source_frame_id": 382,
+      "source_timestamp": 12.746066666666668,
+      "person": {
+        "class": "person",
+        "confidence": 0.8887731432914734,
+        "bbox": [
+          912.8944702148438,
+          501.8183898925781,
+          1008.4180297851562,
+          757.1441040039062
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.156005859375,
+          356.22686767578125,
+          950.6632080078125,
+          411.86505126953125
+        ],
+        "raw_bbox": [
+          892.258056640625,
+          356.22686767578125,
+          950.970458984375,
+          412.9776611328125
+        ],
+        "confidence": 0.9137282371520996,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 382,
+        "timestamp": 12.746066666666668,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          947.0971583652599,
+          571.538977684249
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 102,
+      "clip_timestamp": 3.4034,
+      "source_frame_id": 383,
+      "source_timestamp": 12.779433333333333,
+      "person": {
+        "class": "person",
+        "confidence": 0.885974645614624,
+        "bbox": [
+          911.954833984375,
+          502.2655334472656,
+          1007.4818725585938,
+          756.6277465820312
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.156005859375,
+          356.22686767578125,
+          950.715087890625,
+          412.51116943359375
+        ],
+        "raw_bbox": [
+          891.9853515625,
+          356.19879150390625,
+          950.990234375,
+          414.09954833984375
+        ],
+        "confidence": 0.9169005751609802,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 383,
+        "timestamp": 12.779433333333333,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          948.6423891133835,
+          587.2246085852466
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 103,
+      "clip_timestamp": 3.436767,
+      "source_frame_id": 384,
+      "source_timestamp": 12.8128,
+      "person": {
+        "class": "person",
+        "confidence": 0.8824481964111328,
+        "bbox": [
+          911.8009643554688,
+          502.8599853515625,
+          1005.1111450195312,
+          756.5755615234375
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.1104736328125,
+          356.19879150390625,
+          950.8173828125,
+          412.9776611328125
+        ],
+        "raw_bbox": [
+          891.94091796875,
+          356.1584777832031,
+          950.8173828125,
+          414.0348815917969
+        ],
+        "confidence": 0.9162198305130005,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 384,
+        "timestamp": 12.8128,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          950.1876198615071,
+          602.9102394862443
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 104,
+      "clip_timestamp": 3.470133,
+      "source_frame_id": 385,
+      "source_timestamp": 12.846166666666667,
+      "person": {
+        "class": "person",
+        "confidence": 0.8801388740539551,
+        "bbox": [
+          910.8323364257812,
+          504.2816162109375,
+          1003.3884887695312,
+          754.51611328125
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.0894775390625,
+          356.19879150390625,
+          950.8966064453125,
+          413.71722412109375
+        ],
+        "raw_bbox": [
+          892.0894775390625,
+          356.31951904296875,
+          950.8966064453125,
+          413.71722412109375
+        ],
+        "confidence": 0.9141812920570374,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 385,
+        "timestamp": 12.846166666666667,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          951.7328506096308,
+          618.5958703872428
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 105,
+      "clip_timestamp": 3.5035,
+      "source_frame_id": 386,
+      "source_timestamp": 12.879533333333333,
+      "person": {
+        "class": "person",
+        "confidence": 0.8809823989868164,
+        "bbox": [
+          909.7798461914062,
+          504.0722351074219,
+          1001.3812866210938,
+          752.2196655273438
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.0894775390625,
+          356.22686767578125,
+          950.8966064453125,
+          413.7222900390625
+        ],
+        "raw_bbox": [
+          892.1826171875,
+          356.4371337890625,
+          950.78662109375,
+          413.7222900390625
+        ],
+        "confidence": 0.9128291010856628,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 386,
+        "timestamp": 12.879533333333333,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          953.2780813577543,
+          634.2815012882405
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 106,
+      "clip_timestamp": 3.536867,
+      "source_frame_id": 387,
+      "source_timestamp": 12.9129,
+      "person": {
+        "class": "person",
+        "confidence": 0.8819504976272583,
+        "bbox": [
+          908.7791748046875,
+          503.9256591796875,
+          999.1197509765625,
+          751.332275390625
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.0894775390625,
+          356.31951904296875,
+          950.8173828125,
+          413.8447265625
+        ],
+        "raw_bbox": [
+          892.1837158203125,
+          356.42529296875,
+          950.3062744140625,
+          413.8447265625
+        ],
+        "confidence": 0.9156481623649597,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 387,
+        "timestamp": 12.9129,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 107,
+      "clip_timestamp": 3.570233,
+      "source_frame_id": 388,
+      "source_timestamp": 12.946266666666666,
+      "person": {
+        "class": "person",
+        "confidence": 0.8803422451019287,
+        "bbox": [
+          908.4202880859375,
+          502.7720947265625,
+          998.590576171875,
+          745.651611328125
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.1558837890625,
+          356.42529296875,
+          950.78662109375,
+          413.8447265625
+        ],
+        "raw_bbox": [
+          892.1558837890625,
+          356.4327392578125,
+          950.3148193359375,
+          414.1219482421875
+        ],
+        "confidence": 0.9137728214263916,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 388,
+        "timestamp": 12.946266666666666,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 108,
+      "clip_timestamp": 3.6036,
+      "source_frame_id": 389,
+      "source_timestamp": 12.979633333333334,
+      "person": {
+        "class": "person",
+        "confidence": 0.8795918226242065,
+        "bbox": [
+          907.6717529296875,
+          502.50457763671875,
+          998.4393310546875,
+          744.5643310546875
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.1693115234375,
+          356.42529296875,
+          950.7054443359375,
+          413.8447265625
+        ],
+        "raw_bbox": [
+          892.1693115234375,
+          356.3527526855469,
+          950.7054443359375,
+          414.2467346191406
+        ],
+        "confidence": 0.9161087274551392,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 389,
+        "timestamp": 12.979633333333334,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 109,
+      "clip_timestamp": 3.636967,
+      "source_frame_id": 390,
+      "source_timestamp": 13.013,
+      "person": {
+        "class": "person",
+        "confidence": 0.8804827928543091,
+        "bbox": [
+          907.3753662109375,
+          501.4184875488281,
+          998.4739990234375,
+          744.6395874023438
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.1693115234375,
+          356.42529296875,
+          950.6663208007812,
+          414.1219482421875
+        ],
+        "raw_bbox": [
+          892.1332397460938,
+          356.2801513671875,
+          950.6663208007812,
+          414.1390380859375
+        ],
+        "confidence": 0.9152691960334778,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 390,
+        "timestamp": 13.013,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 110,
+      "clip_timestamp": 3.670333,
+      "source_frame_id": 391,
+      "source_timestamp": 13.046366666666666,
+      "person": {
+        "class": "person",
+        "confidence": 0.8784453868865967,
+        "bbox": [
+          906.8941040039062,
+          501.0929260253906,
+          999.6157836914062,
+          743.7061767578125
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.1693115234375,
+          356.3527526855469,
+          950.6630859375,
+          414.12799072265625
+        ],
+        "raw_bbox": [
+          892.1773681640625,
+          356.33380126953125,
+          950.6630859375,
+          414.12799072265625
+        ],
+        "confidence": 0.9168140292167664,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 391,
+        "timestamp": 13.046366666666666,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 111,
+      "clip_timestamp": 3.7037,
+      "source_frame_id": 392,
+      "source_timestamp": 13.079733333333333,
+      "person": {
+        "class": "person",
+        "confidence": 0.8827569484710693,
+        "bbox": [
+          906.5223999023438,
+          501.0486145019531,
+          1002.8549194335938,
+          742.9960327148438
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.1558837890625,
+          356.33380126953125,
+          950.6630859375,
+          414.12799072265625
+        ],
+        "raw_bbox": [
+          892.076416015625,
+          356.291259765625,
+          950.590087890625,
+          414.11651611328125
+        ],
+        "confidence": 0.9166141748428345,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 392,
+        "timestamp": 13.079733333333333,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 112,
+      "clip_timestamp": 3.737067,
+      "source_frame_id": 393,
+      "source_timestamp": 13.1131,
+      "person": {
+        "class": "person",
+        "confidence": 0.8883101940155029,
+        "bbox": [
+          906.5894165039062,
+          501.350830078125,
+          1006.796630859375,
+          742.9611206054688
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.133544921875,
+          356.33380126953125,
+          950.6663208007812,
+          414.12799072265625
+        ],
+        "raw_bbox": [
+          892.133544921875,
+          356.3982238769531,
+          950.760986328125,
+          414.0634460449219
+        ],
+        "confidence": 0.9150424599647522,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 393,
+        "timestamp": 13.1131,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 113,
+      "clip_timestamp": 3.770433,
+      "source_frame_id": 394,
+      "source_timestamp": 13.146466666666667,
+      "person": {
+        "class": "person",
+        "confidence": 0.8941444754600525,
+        "bbox": [
+          907.2313842773438,
+          502.74591064453125,
+          1011.0913696289062,
+          742.3914184570312
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.133544921875,
+          356.33380126953125,
+          950.6663208007812,
+          414.12799072265625
+        ],
+        "raw_bbox": [
+          892.2007446289062,
+          356.3988037109375,
+          950.7702026367188,
+          414.2091064453125
+        ],
+        "confidence": 0.9166520237922668,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 394,
+        "timestamp": 13.146466666666667,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 114,
+      "clip_timestamp": 3.8038,
+      "source_frame_id": 395,
+      "source_timestamp": 13.179833333333333,
+      "person": {
+        "class": "person",
+        "confidence": 0.8934627175331116,
+        "bbox": [
+          907.5430297851562,
+          502.9508056640625,
+          1015.775390625,
+          742.652587890625
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.16357421875,
+          356.33380126953125,
+          950.760986328125,
+          414.12799072265625
+        ],
+        "raw_bbox": [
+          892.16357421875,
+          356.3020324707031,
+          950.797119140625,
+          414.2290954589844
+        ],
+        "confidence": 0.9143097400665283,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 395,
+        "timestamp": 13.179833333333333,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 115,
+      "clip_timestamp": 3.837167,
+      "source_frame_id": 396,
+      "source_timestamp": 13.2132,
+      "person": {
+        "class": "person",
+        "confidence": 0.8928990364074707,
+        "bbox": [
+          908.0729370117188,
+          503.7576599121094,
+          1019.6537475585938,
+          742.8397216796875
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.16357421875,
+          356.3020324707031,
+          950.760986328125,
+          414.18829345703125
+        ],
+        "raw_bbox": [
+          892.1959228515625,
+          356.2890625,
+          950.6971435546875,
+          414.18829345703125
+        ],
+        "confidence": 0.9132376909255981,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 396,
+        "timestamp": 13.2132,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 116,
+      "clip_timestamp": 3.870533,
+      "source_frame_id": 397,
+      "source_timestamp": 13.246566666666666,
+      "person": {
+        "class": "person",
+        "confidence": 0.8985686302185059,
+        "bbox": [
+          908.1615600585938,
+          505.4391174316406,
+          1023.2451782226562,
+          743.4181518554688
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.1650390625,
+          356.38555908203125,
+          950.7702026367188,
+          414.2091064453125
+        ],
+        "raw_bbox": [
+          892.1650390625,
+          356.38555908203125,
+          950.775390625,
+          414.23992919921875
+        ],
+        "confidence": 0.9143883585929871,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 397,
+        "timestamp": 13.246566666666666,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 117,
+      "clip_timestamp": 3.9039,
+      "source_frame_id": 398,
+      "source_timestamp": 13.279933333333334,
+      "person": {
+        "class": "person",
+        "confidence": 0.897331178188324,
+        "bbox": [
+          908.4959716796875,
+          506.46881103515625,
+          1028.843505859375,
+          743.14306640625
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.1754760742188,
+          356.33892822265625,
+          950.7702026367188,
+          414.2290954589844
+        ],
+        "raw_bbox": [
+          892.1754760742188,
+          356.33892822265625,
+          950.6035766601562,
+          414.28753662109375
+        ],
+        "confidence": 0.9152409434318542,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 398,
+        "timestamp": 13.279933333333334,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 118,
+      "clip_timestamp": 3.937267,
+      "source_frame_id": 399,
+      "source_timestamp": 13.3133,
+      "person": {
+        "class": "person",
+        "confidence": 0.8949440717697144,
+        "bbox": [
+          908.5116577148438,
+          506.89599609375,
+          1031.708251953125,
+          742.5558471679688
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.1754760742188,
+          356.3020324707031,
+          950.6971435546875,
+          414.23992919921875
+        ],
+        "raw_bbox": [
+          892.2484130859375,
+          356.2392578125,
+          950.5374755859375,
+          414.2547607421875
+        ],
+        "confidence": 0.9167726039886475,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 399,
+        "timestamp": 13.3133,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 119,
+      "clip_timestamp": 3.970633,
+      "source_frame_id": 400,
+      "source_timestamp": 13.346666666666666,
+      "person": {
+        "class": "person",
+        "confidence": 0.8896855115890503,
+        "bbox": [
+          909.7544555664062,
+          507.6272277832031,
+          1034.61181640625,
+          740.355712890625
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.1959228515625,
+          356.33892822265625,
+          950.6971435546875,
+          414.23992919921875
+        ],
+        "raw_bbox": [
+          892.3251953125,
+          356.37109375,
+          950.952392578125,
+          414.011474609375
+        ],
+        "confidence": 0.9105167388916016,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 400,
+        "timestamp": 13.346666666666666,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 120,
+      "clip_timestamp": 4.004,
+      "source_frame_id": 401,
+      "source_timestamp": 13.380033333333333,
+      "person": {
+        "class": "person",
+        "confidence": 0.8751101493835449,
+        "bbox": [
+          910.38720703125,
+          507.6675109863281,
+          1035.7691650390625,
+          739.1636962890625
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.1987915039062,
+          356.33892822265625,
+          950.775390625,
+          414.23992919921875
+        ],
+        "raw_bbox": [
+          892.1987915039062,
+          356.2711181640625,
+          950.9193725585938,
+          413.8697509765625
+        ],
+        "confidence": 0.9133431315422058,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 401,
+        "timestamp": 13.380033333333333,
+        "bbox": [
+          977.5601043701172,
+          524.1207580566406,
+          1005.7474975585938,
+          546.6282501220703
+        ],
+        "status": "initialized",
+        "sources": [
+          "YOLO11m ROI"
+        ],
+        "source_count": 1,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 121,
+      "clip_timestamp": 4.037367,
+      "source_frame_id": 402,
+      "source_timestamp": 13.4134,
+      "person": {
+        "class": "person",
+        "confidence": 0.887120246887207,
+        "bbox": [
+          909.3890991210938,
+          508.53076171875,
+          1036.124755859375,
+          739.3621215820312
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.2374267578125,
+          356.2711181640625,
+          950.8426513671875,
+          414.011474609375
+        ],
+        "raw_bbox": [
+          892.2374267578125,
+          356.1418762207031,
+          950.8426513671875,
+          413.9216003417969
+        ],
+        "confidence": 0.9129897952079773,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 402,
+        "timestamp": 13.4134,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          991.6538009643555,
+          535.3745040893555
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 122,
+      "clip_timestamp": 4.070733,
+      "source_frame_id": 403,
+      "source_timestamp": 13.446766666666667,
+      "person": {
+        "class": "person",
+        "confidence": 0.8905697464942932,
+        "bbox": [
+          908.6806640625,
+          505.3316345214844,
+          1034.839599609375,
+          738.2672119140625
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.2374267578125,
+          356.2392578125,
+          950.8426513671875,
+          413.94500732421875
+        ],
+        "raw_bbox": [
+          892.2255249023438,
+          356.22222900390625,
+          950.8246459960938,
+          413.94500732421875
+        ],
+        "confidence": 0.9115301966667175,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 403,
+        "timestamp": 13.446766666666667,
+        "bbox": [
+          982.8421630859375,
+          521.5767669677734,
+          1010.193603515625,
+          545.2988891601562
+        ],
+        "status": "tracked",
+        "sources": [
+          "YOLO11m ROI"
+        ],
+        "source_count": 1,
+        "predicted_center": [
+          991.6538009643555,
+          535.3745040893555
+        ],
+        "association_error": 5.2354570958849225,
+        "mahalanobis_sq": 0.001903576171053892
+      }
+    },
+    {
+      "clip_frame_id": 123,
+      "clip_timestamp": 4.1041,
+      "source_frame_id": 404,
+      "source_timestamp": 13.480133333333333,
+      "person": {
+        "class": "person",
+        "confidence": 0.8937342762947083,
+        "bbox": [
+          908.7769775390625,
+          504.025634765625,
+          1031.87744140625,
+          734.12255859375
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.2255249023438,
+          356.22222900390625,
+          950.8426513671875,
+          413.9216003417969
+        ],
+        "raw_bbox": [
+          892.1364135742188,
+          356.17822265625,
+          950.7638549804688,
+          413.8623046875
+        ],
+        "confidence": 0.9154692888259888,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 404,
+        "timestamp": 13.480133333333333,
+        "bbox": [
+          984.8509521484375,
+          522.0778961181641,
+          1012.9554138183594,
+          548.2203369140625
+        ],
+        "status": "tracked",
+        "sources": [
+          "YOLO11m ROI"
+        ],
+        "source_count": 1,
+        "predicted_center": [
+          998.9610150591556,
+          532.4650742378462
+        ],
+        "association_error": 2.684665249246383,
+        "mahalanobis_sq": 0.021639935497596536
+      }
+    },
+    {
+      "clip_frame_id": 124,
+      "clip_timestamp": 4.137467,
+      "source_frame_id": 405,
+      "source_timestamp": 13.5135,
+      "person": {
+        "class": "person",
+        "confidence": 0.9010064601898193,
+        "bbox": [
+          911.1690673828125,
+          503.6983337402344,
+          1029.3760986328125,
+          732.2428588867188
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.2255249023438,
+          356.19952392578125,
+          950.8426513671875,
+          413.8697509765625
+        ],
+        "raw_bbox": [
+          892.2567138671875,
+          356.19952392578125,
+          950.9715576171875,
+          413.85406494140625
+        ],
+        "confidence": 0.9139391779899597,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 405,
+        "timestamp": 13.5135,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          1001.3245793212152,
+          535.8639771957515
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 125,
+      "clip_timestamp": 4.170833,
+      "source_frame_id": 406,
+      "source_timestamp": 13.546866666666666,
+      "person": {
+        "class": "person",
+        "confidence": 0.9017981290817261,
+        "bbox": [
+          911.9066162109375,
+          501.7695007324219,
+          1028.15185546875,
+          730.6345825195312
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.2255249023438,
+          356.19952392578125,
+          950.8426513671875,
+          413.8623046875
+        ],
+        "raw_bbox": [
+          892.205810546875,
+          356.26409912109375,
+          950.9462890625,
+          413.8082275390625
+        ],
+        "confidence": 0.9147576093673706,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 406,
+        "timestamp": 13.546866666666666,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          1003.738391990152,
+          536.9308032446316
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 126,
+      "clip_timestamp": 4.2042,
+      "source_frame_id": 407,
+      "source_timestamp": 13.580233333333334,
+      "person": {
+        "class": "person",
+        "confidence": 0.8996317386627197,
+        "bbox": [
+          913.138916015625,
+          501.5204772949219,
+          1027.87841796875,
+          729.1005859375
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.205810546875,
+          356.22222900390625,
+          950.8246459960938,
+          413.85406494140625
+        ],
+        "raw_bbox": [
+          892.1602172851562,
+          356.30224609375,
+          950.7340698242188,
+          413.76019287109375
+        ],
+        "confidence": 0.9136345982551575,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 407,
+        "timestamp": 13.580233333333334,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          1006.1522046590889,
+          537.997629293512
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 127,
+      "clip_timestamp": 4.237567,
+      "source_frame_id": 408,
+      "source_timestamp": 13.6136,
+      "person": {
+        "class": "person",
+        "confidence": 0.8986721038818359,
+        "bbox": [
+          916.1360473632812,
+          504.3021240234375,
+          1026.8594970703125,
+          727.3279418945312
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.205810546875,
+          356.25421142578125,
+          950.7638549804688,
+          413.8082275390625
+        ],
+        "raw_bbox": [
+          892.210693359375,
+          356.25421142578125,
+          950.554443359375,
+          413.60906982421875
+        ],
+        "confidence": 0.9128869771957397,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 408,
+        "timestamp": 13.6136,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          1008.5660173280255,
+          539.0644553423922
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 128,
+      "clip_timestamp": 4.270933,
+      "source_frame_id": 409,
+      "source_timestamp": 13.646966666666666,
+      "person": {
+        "class": "person",
+        "confidence": 0.9006484150886536,
+        "bbox": [
+          918.5601196289062,
+          507.9729309082031,
+          1027.72314453125,
+          727.3945922851562
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.205810546875,
+          356.26409912109375,
+          950.7340698242188,
+          413.7940368652344
+        ],
+        "raw_bbox": [
+          892.1705322265625,
+          356.2826843261719,
+          950.6326904296875,
+          413.7940368652344
+        ],
+        "confidence": 0.9133354425430298,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 409,
+        "timestamp": 13.646966666666666,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          1010.9798299969623,
+          540.1312813912724
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 129,
+      "clip_timestamp": 4.3043,
+      "source_frame_id": 410,
+      "source_timestamp": 13.680333333333333,
+      "person": {
+        "class": "person",
+        "confidence": 0.8948400020599365,
+        "bbox": [
+          921.0704956054688,
+          511.1736145019531,
+          1028.1820068359375,
+          728.2673950195312
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.1705322265625,
+          356.26409912109375,
+          950.6326904296875,
+          413.7940368652344
+        ],
+        "raw_bbox": [
+          892.1270751953125,
+          356.25018310546875,
+          950.397216796875,
+          413.895263671875
+        ],
+        "confidence": 0.9127170443534851,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 410,
+        "timestamp": 13.680333333333333,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          1013.3936426658992,
+          541.1981074401526
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 130,
+      "clip_timestamp": 4.337667,
+      "source_frame_id": 411,
+      "source_timestamp": 13.7137,
+      "person": {
+        "class": "person",
+        "confidence": 0.8871783018112183,
+        "bbox": [
+          921.4951171875,
+          513.7109985351562,
+          1028.5482177734375,
+          727.9965209960938
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.1602172851562,
+          356.25421142578125,
+          950.554443359375,
+          413.7940368652344
+        ],
+        "raw_bbox": [
+          892.099609375,
+          356.193359375,
+          950.46044921875,
+          413.8148193359375
+        ],
+        "confidence": 0.9140238165855408,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 411,
+        "timestamp": 13.7137,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          1015.8074553348359,
+          542.2649334890328
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 131,
+      "clip_timestamp": 4.371033,
+      "source_frame_id": 412,
+      "source_timestamp": 13.747066666666667,
+      "person": {
+        "class": "person",
+        "confidence": 0.8969727754592896,
+        "bbox": [
+          922.93212890625,
+          518.105712890625,
+          1027.0499267578125,
+          726.6468505859375
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.1270751953125,
+          356.25018310546875,
+          950.554443359375,
+          413.7940368652344
+        ],
+        "raw_bbox": [
+          892.092529296875,
+          356.22210693359375,
+          950.7060546875,
+          413.78741455078125
+        ],
+        "confidence": 0.912813663482666,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 412,
+        "timestamp": 13.747066666666667,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          1018.2212680037728,
+          543.3317595379132
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 132,
+      "clip_timestamp": 4.4044,
+      "source_frame_id": 413,
+      "source_timestamp": 13.780433333333333,
+      "person": {
+        "class": "person",
+        "confidence": 0.8962735533714294,
+        "bbox": [
+          920.5783081054688,
+          521.1253662109375,
+          1021.5972290039062,
+          726.326904296875
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.1270751953125,
+          356.22210693359375,
+          950.5857543945312,
+          413.8148193359375
+        ],
+        "raw_bbox": [
+          892.1607055664062,
+          356.18157958984375,
+          950.5857543945312,
+          413.84576416015625
+        ],
+        "confidence": 0.9125622510910034,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 413,
+        "timestamp": 13.780433333333333,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": [
+          1020.6350806727096,
+          544.3985855867933
+        ],
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 133,
+      "clip_timestamp": 4.437767,
+      "source_frame_id": 414,
+      "source_timestamp": 13.8138,
+      "person": {
+        "class": "person",
+        "confidence": 0.8892139792442322,
+        "bbox": [
+          919.0118408203125,
+          523.458251953125,
+          1015.5723266601562,
+          726.9041137695312
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.1270751953125,
+          356.193359375,
+          950.4739379882812,
+          413.84576416015625
+        ],
+        "raw_bbox": [
+          892.1664428710938,
+          356.16259765625,
+          950.4739379882812,
+          413.935546875
+        ],
+        "confidence": 0.91604083776474,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 414,
+        "timestamp": 13.8138,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 134,
+      "clip_timestamp": 4.471133,
+      "source_frame_id": 415,
+      "source_timestamp": 13.847166666666666,
+      "person": {
+        "class": "person",
+        "confidence": 0.8848687410354614,
+        "bbox": [
+          917.8672485351562,
+          523.7971801757812,
+          1014.20947265625,
+          727.1341552734375
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.1250610351562,
+          356.193359375,
+          950.4739379882812,
+          413.84576416015625
+        ],
+        "raw_bbox": [
+          892.1250610351562,
+          356.2100830078125,
+          950.4673461914062,
+          413.8702392578125
+        ],
+        "confidence": 0.9154511094093323,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 415,
+        "timestamp": 13.847166666666666,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 135,
+      "clip_timestamp": 4.5045,
+      "source_frame_id": 416,
+      "source_timestamp": 13.880533333333334,
+      "person": {
+        "class": "person",
+        "confidence": 0.8742402791976929,
+        "bbox": [
+          914.9097290039062,
+          524.2573852539062,
+          1014.3140258789062,
+          726.8565673828125
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.1250610351562,
+          356.18157958984375,
+          950.5440673828125,
+          413.84576416015625
+        ],
+        "raw_bbox": [
+          892.0823974609375,
+          356.164306640625,
+          950.5440673828125,
+          413.6439208984375
+        ],
+        "confidence": 0.9177845120429993,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 416,
+        "timestamp": 13.880533333333334,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 136,
+      "clip_timestamp": 4.537867,
+      "source_frame_id": 417,
+      "source_timestamp": 13.9139,
+      "person": {
+        "class": "person",
+        "confidence": 0.8661599159240723,
+        "bbox": [
+          908.8178100585938,
+          523.2156982421875,
+          1014.1649780273438,
+          725.257568359375
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.1250610351562,
+          356.164306640625,
+          950.4876708984375,
+          413.84576416015625
+        ],
+        "raw_bbox": [
+          892.0897216796875,
+          356.09954833984375,
+          950.4876708984375,
+          413.72979736328125
+        ],
+        "confidence": 0.9167959690093994,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 417,
+        "timestamp": 13.9139,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 137,
+      "clip_timestamp": 4.571233,
+      "source_frame_id": 418,
+      "source_timestamp": 13.947266666666666,
+      "person": {
+        "class": "person",
+        "confidence": 0.8871117830276489,
+        "bbox": [
+          904.196044921875,
+          521.1583251953125,
+          1015.22900390625,
+          723.9659423828125
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.0897216796875,
+          356.16259765625,
+          950.4876708984375,
+          413.72979736328125
+        ],
+        "raw_bbox": [
+          892.0841064453125,
+          356.15191650390625,
+          950.6689453125,
+          413.68939208984375
+        ],
+        "confidence": 0.9171510934829712,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 418,
+        "timestamp": 13.947266666666666,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 138,
+      "clip_timestamp": 4.6046,
+      "source_frame_id": 419,
+      "source_timestamp": 13.980633333333333,
+      "person": {
+        "class": "person",
+        "confidence": 0.8953017592430115,
+        "bbox": [
+          891.6815185546875,
+          518.2582397460938,
+          1011.886962890625,
+          725.1013793945312
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.0897216796875,
+          356.164306640625,
+          950.5440673828125,
+          413.71875
+        ],
+        "raw_bbox": [
+          892.2068481445312,
+          356.1849365234375,
+          950.6543579101562,
+          413.71875
+        ],
+        "confidence": 0.9160955548286438,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 419,
+        "timestamp": 13.980633333333333,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 139,
+      "clip_timestamp": 4.637967,
+      "source_frame_id": 420,
+      "source_timestamp": 14.014,
+      "person": {
+        "class": "person",
+        "confidence": 0.9037191867828369,
+        "bbox": [
+          883.2321166992188,
+          514.014892578125,
+          1010.5416870117188,
+          721.6997680664062
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.0897216796875,
+          356.15191650390625,
+          950.5440673828125,
+          413.7158203125
+        ],
+        "raw_bbox": [
+          892.1466674804688,
+          355.9656982421875,
+          950.4476928710938,
+          413.7158203125
+        ],
+        "confidence": 0.9176325798034668,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 420,
+        "timestamp": 14.014,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 140,
+      "clip_timestamp": 4.671333,
+      "source_frame_id": 421,
+      "source_timestamp": 14.047366666666667,
+      "person": {
+        "class": "person",
+        "confidence": 0.9000483155250549,
+        "bbox": [
+          875.6689453125,
+          510.8126220703125,
+          1006.1046752929688,
+          720.3502807617188
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.1235961914062,
+          356.15191650390625,
+          950.5111694335938,
+          413.71875
+        ],
+        "raw_bbox": [
+          892.1235961914062,
+          356.1986083984375,
+          950.5111694335938,
+          413.7783203125
+        ],
+        "confidence": 0.9181728363037109,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 421,
+        "timestamp": 14.047366666666667,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 141,
+      "clip_timestamp": 4.7047,
+      "source_frame_id": 422,
+      "source_timestamp": 14.080733333333333,
+      "person": {
+        "class": "person",
+        "confidence": 0.9069089889526367,
+        "bbox": [
+          870.769775390625,
+          511.0359191894531,
+          1004.3876953125,
+          722.35693359375
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.1235961914062,
+          356.1849365234375,
+          950.5111694335938,
+          413.71875
+        ],
+        "raw_bbox": [
+          892.0365600585938,
+          356.201904296875,
+          950.3884887695312,
+          413.807861328125
+        ],
+        "confidence": 0.9162855744361877,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 422,
+        "timestamp": 14.080733333333333,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 142,
+      "clip_timestamp": 4.738067,
+      "source_frame_id": 423,
+      "source_timestamp": 14.1141,
+      "person": {
+        "class": "person",
+        "confidence": 0.8972004652023315,
+        "bbox": [
+          871.447265625,
+          510.7315979003906,
+          997.878662109375,
+          721.2466430664062
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.1235961914062,
+          356.1849365234375,
+          950.4476928710938,
+          413.7783203125
+        ],
+        "raw_bbox": [
+          892.0435791015625,
+          356.13555908203125,
+          950.3787841796875,
+          413.79205322265625
+        ],
+        "confidence": 0.9150347113609314,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 423,
+        "timestamp": 14.1141,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 143,
+      "clip_timestamp": 4.771433,
+      "source_frame_id": 424,
+      "source_timestamp": 14.147466666666666,
+      "person": {
+        "class": "person",
+        "confidence": 0.8990200757980347,
+        "bbox": [
+          871.0914916992188,
+          510.1226806640625,
+          989.70849609375,
+          721.0925903320312
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.0435791015625,
+          356.1986083984375,
+          950.4476928710938,
+          413.79205322265625
+        ],
+        "raw_bbox": [
+          892.0330810546875,
+          356.3444519042969,
+          951.0042724609375,
+          413.9064636230469
+        ],
+        "confidence": 0.9148830771446228,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 424,
+        "timestamp": 14.147466666666666,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 144,
+      "clip_timestamp": 4.8048,
+      "source_frame_id": 425,
+      "source_timestamp": 14.180833333333334,
+      "person": {
+        "class": "person",
+        "confidence": 0.8904884457588196,
+        "bbox": [
+          870.04248046875,
+          508.5216979980469,
+          980.4085693359375,
+          721.7752685546875
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.0435791015625,
+          356.1986083984375,
+          950.456298828125,
+          413.8070068359375
+        ],
+        "raw_bbox": [
+          892.20361328125,
+          356.0096435546875,
+          950.456298828125,
+          413.8070068359375
+        ],
+        "confidence": 0.9185120463371277,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 425,
+        "timestamp": 14.180833333333334,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 145,
+      "clip_timestamp": 4.838167,
+      "source_frame_id": 426,
+      "source_timestamp": 14.2142,
+      "person": {
+        "class": "person",
+        "confidence": 0.8735368847846985,
+        "bbox": [
+          865.8850708007812,
+          506.1544189453125,
+          962.6738891601562,
+          720.5247802734375
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.0435791015625,
+          356.13555908203125,
+          950.3884887695312,
+          413.8070068359375
+        ],
+        "raw_bbox": [
+          892.2171020507812,
+          355.99005126953125,
+          949.9589233398438,
+          413.79315185546875
+        ],
+        "confidence": 0.9182126522064209,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 426,
+        "timestamp": 14.2142,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 146,
+      "clip_timestamp": 4.871533,
+      "source_frame_id": 427,
+      "source_timestamp": 14.247566666666666,
+      "person": {
+        "class": "person",
+        "confidence": 0.8815140128135681,
+        "bbox": [
+          858.83056640625,
+          505.05340576171875,
+          949.3016967773438,
+          721.0112915039062
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.20361328125,
+          356.0096435546875,
+          950.3787841796875,
+          413.8070068359375
+        ],
+        "raw_bbox": [
+          892.2305297851562,
+          356.00262451171875,
+          950.1303100585938,
+          413.99200439453125
+        ],
+        "confidence": 0.9181697368621826,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 427,
+        "timestamp": 14.247566666666666,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 147,
+      "clip_timestamp": 4.9049,
+      "source_frame_id": 428,
+      "source_timestamp": 14.280933333333333,
+      "person": {
+        "class": "person",
+        "confidence": 0.8761517405509949,
+        "bbox": [
+          851.9219970703125,
+          503.42681884765625,
+          935.501953125,
+          720.0844116210938
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.20361328125,
+          356.0096435546875,
+          950.1416015625,
+          413.9064636230469
+        ],
+        "raw_bbox": [
+          892.1278076171875,
+          356.1058349609375,
+          950.1416015625,
+          414.01971435546875
+        ],
+        "confidence": 0.9199327230453491,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 428,
+        "timestamp": 14.280933333333333,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    },
+    {
+      "clip_frame_id": 148,
+      "clip_timestamp": 4.938267,
+      "source_frame_id": 429,
+      "source_timestamp": 14.3143,
+      "person": {
+        "class": "person",
+        "confidence": 0.8618001937866211,
+        "bbox": [
+          845.5052490234375,
+          503.3389892578125,
+          922.582763671875,
+          718.97021484375
+        ],
+        "source": "YOLO11m"
+      },
+      "hoop": {
+        "bbox": [
+          892.20361328125,
+          356.0096435546875,
+          950.1303100585938,
+          413.99200439453125
+        ],
+        "raw_bbox": [
+          892.183837890625,
+          356.12640380859375,
+          950.05712890625,
+          414.01409912109375
+        ],
+        "confidence": 0.918783962726593,
+        "status": "smoothed"
+      },
+      "ball": {
+        "frame_id": 429,
+        "timestamp": 14.3143,
+        "bbox": null,
+        "status": "missing",
+        "sources": [],
+        "source_count": 0,
+        "predicted_center": null,
+        "association_error": null,
+        "mahalanobis_sq": null
+      }
+    }
+  ]
+}

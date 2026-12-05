@@ -1,0 +1,393 @@
+{
+  "schema_version": "1.0",
+  "script_sha256": "1c7baf51a0def2e4c7d154ae14dd99cef992c170fab28fed123accd79911e98f",
+  "sessions": [
+    "session_01",
+    "session_01-2",
+    "session_02"
+  ],
+  "split": "development_only",
+  "held_out_sessions": [
+    "session_02-2",
+    "session_03",
+    "session_03-2"
+  ],
+  "mode": "development_sweep",
+  "configurations": [
+    {
+      "anchor": "release",
+      "interval_s": 0.25,
+      "policy": "supported_only"
+    },
+    {
+      "anchor": "release",
+      "interval_s": 0.25,
+      "policy": "supported_suppresses_fallback"
+    },
+    {
+      "anchor": "release",
+      "interval_s": 0.5,
+      "policy": "supported_only"
+    },
+    {
+      "anchor": "release",
+      "interval_s": 0.5,
+      "policy": "supported_suppresses_fallback"
+    },
+    {
+      "anchor": "release",
+      "interval_s": 0.75,
+      "policy": "supported_only"
+    },
+    {
+      "anchor": "release",
+      "interval_s": 0.75,
+      "policy": "supported_suppresses_fallback"
+    },
+    {
+      "anchor": "release",
+      "interval_s": 1.0,
+      "policy": "supported_only"
+    },
+    {
+      "anchor": "release",
+      "interval_s": 1.0,
+      "policy": "supported_suppresses_fallback"
+    },
+    {
+      "anchor": "keyframe",
+      "interval_s": 0.25,
+      "policy": "supported_only"
+    },
+    {
+      "anchor": "keyframe",
+      "interval_s": 0.25,
+      "policy": "supported_suppresses_fallback"
+    },
+    {
+      "anchor": "keyframe",
+      "interval_s": 0.5,
+      "policy": "supported_only"
+    },
+    {
+      "anchor": "keyframe",
+      "interval_s": 0.5,
+      "policy": "supported_suppresses_fallback"
+    },
+    {
+      "anchor": "keyframe",
+      "interval_s": 0.75,
+      "policy": "supported_only"
+    },
+    {
+      "anchor": "keyframe",
+      "interval_s": 0.75,
+      "policy": "supported_suppresses_fallback"
+    },
+    {
+      "anchor": "keyframe",
+      "interval_s": 1.0,
+      "policy": "supported_only"
+    },
+    {
+      "anchor": "keyframe",
+      "interval_s": 1.0,
+      "policy": "supported_suppresses_fallback"
+    }
+  ],
+  "input_identity": [
+    {
+      "session": "session_01",
+      "metadata": {
+        "source_video": "session_01.mp4",
+        "width": 1920,
+        "height": 1080,
+        "fps": 29.97850565723869,
+        "total_frames": 3537,
+        "duration_seconds": 117.98453333333333,
+        "codec": "h264"
+      },
+      "source_sha256": "1f3bd6c8bf2448b0146c4e0267435a8e0e14e443ee27ca71462cc1e718447322",
+      "source_hash_verified": true,
+      "input_sha256": {
+        "candidates": "d21bad540f8be6f5ab6c2c7c1957e658e2ad273f6369a88dc05b890b1d535187",
+        "keyframes": "becf6e316ceb36a3854042776012edbe87726c917d77cbc40dfbf8dffdbdd7b6",
+        "manifest": "204ac8adc24532df03992e017118e5871cfd8d91fc3a8d3374c6e8ab8a926713"
+      }
+    },
+    {
+      "session": "session_01-2",
+      "metadata": {
+        "source_video": "session_01-2.mp4",
+        "width": 1920,
+        "height": 1080,
+        "fps": 29.98779525157711,
+        "total_frames": 1688,
+        "duration_seconds": 56.289566666666666,
+        "codec": "h264"
+      },
+      "source_sha256": "fcb5e7e95692a2905bf4c3a31a628a749665a94b4f2cb862b54cd4e068f5f24c",
+      "source_hash_verified": true,
+      "input_sha256": {
+        "candidates": "0357e2997f490175e7780e2f7bd2efdfc2ff3ef908d771668097abbf21d89af2",
+        "keyframes": "0dbfde411031034d9c1778793d63e093ea2e1a3557a42c8a2f6e3190d0cb077f",
+        "manifest": "58072516b184aa4e3f8d143491d5a2f37f47ca97ccc365113da626be9c96445a"
+      }
+    },
+    {
+      "session": "session_02",
+      "metadata": {
+        "source_video": "session_02.mp4",
+        "width": 1920,
+        "height": 1080,
+        "fps": 29.9785200635059,
+        "total_frames": 3531,
+        "duration_seconds": 117.78433333333334,
+        "codec": "h264"
+      },
+      "source_sha256": "4d8b7790e8a9e0bcbe591822712c73724bed3aee00d367f199eae9ae8bd42ab9",
+      "source_hash_verified": true,
+      "input_sha256": {
+        "candidates": "4957ac536738d8f75f3f4a5989d23f9af7ad417bcb9747fd5ea2b0ad132d9a8a",
+        "keyframes": "4963db839f1ed4878ee6ed3d153b285c99efbe41d2793f0b9c5c669006c75b42",
+        "manifest": "e9276445c2dd4752616d9d11411196ca76f2dc04712abbfaaa175f68d3d5d9d1"
+      }
+    }
+  ],
+  "annotations": {
+    "session_01": {
+      "path": "data/annotations/session_01.mp4_log.xlsx",
+      "available": true,
+      "sha256": "3ce8347cdce2cc47a263fb637d57241b3d35c0763b896eb51e747aeaa87775f3",
+      "ground_truth": [
+        {
+          "shot_id": 1,
+          "start_time": 0.0,
+          "end_time": 3.0,
+          "outcome": "miss"
+        },
+        {
+          "shot_id": 2,
+          "start_time": 5.0,
+          "end_time": 8.0,
+          "outcome": "make"
+        },
+        {
+          "shot_id": 3,
+          "start_time": 12.0,
+          "end_time": 14.0,
+          "outcome": "miss"
+        },
+        {
+          "shot_id": 4,
+          "start_time": 17.0,
+          "end_time": 19.0,
+          "outcome": "miss"
+        },
+        {
+          "shot_id": 5,
+          "start_time": 26.0,
+          "end_time": 29.0,
+          "outcome": "miss"
+        },
+        {
+          "shot_id": 6,
+          "start_time": 40.0,
+          "end_time": 42.0,
+          "outcome": "make"
+        },
+        {
+          "shot_id": 7,
+          "start_time": 47.0,
+          "end_time": 49.0,
+          "outcome": "make"
+        },
+        {
+          "shot_id": 8,
+          "start_time": 54.0,
+          "end_time": 58.0,
+          "outcome": "miss"
+        },
+        {
+          "shot_id": 9,
+          "start_time": 64.0,
+          "end_time": 67.0,
+          "outcome": "miss"
+        },
+        {
+          "shot_id": 10,
+          "start_time": 72.0,
+          "end_time": 75.0,
+          "outcome": "miss"
+        },
+        {
+          "shot_id": 11,
+          "start_time": 78.0,
+          "end_time": 80.0,
+          "outcome": "make"
+        },
+        {
+          "shot_id": 12,
+          "start_time": 86.0,
+          "end_time": 90.0,
+          "outcome": "miss"
+        },
+        {
+          "shot_id": 13,
+          "start_time": 99.0,
+          "end_time": 102.0,
+          "outcome": "miss"
+        },
+        {
+          "shot_id": 14,
+          "start_time": 112.0,
+          "end_time": 115.0,
+          "outcome": "miss"
+        }
+      ]
+    },
+    "session_01-2": {
+      "path": "data/annotations/session_01-2.mp4_log.xlsx",
+      "available": true,
+      "sha256": "763aac3f5c13a76afd30981ab8919e5fb982a72920f964fb28a9bb0307f96d36",
+      "ground_truth": [
+        {
+          "shot_id": 1,
+          "start_time": 1.0,
+          "end_time": 4.0,
+          "outcome": "make"
+        },
+        {
+          "shot_id": 2,
+          "start_time": 8.0,
+          "end_time": 11.0,
+          "outcome": "miss"
+        },
+        {
+          "shot_id": 3,
+          "start_time": 13.0,
+          "end_time": 15.0,
+          "outcome": "miss"
+        },
+        {
+          "shot_id": 4,
+          "start_time": 23.0,
+          "end_time": 25.0,
+          "outcome": "miss"
+        },
+        {
+          "shot_id": 5,
+          "start_time": 36.0,
+          "end_time": 39.0,
+          "outcome": "make"
+        },
+        {
+          "shot_id": 6,
+          "start_time": 43.0,
+          "end_time": 46.0,
+          "outcome": "make"
+        },
+        {
+          "shot_id": 7,
+          "start_time": 51.0,
+          "end_time": 54.0,
+          "outcome": "miss"
+        }
+      ]
+    },
+    "session_02": {
+      "path": "data/annotations/session_02.mp4_log.xlsx",
+      "available": true,
+      "sha256": "d18e79275d5829c675b9cbf2c4ab733a3e2fb92d8fe45d73b2fb360aceea48a2",
+      "ground_truth": [
+        {
+          "shot_id": 1,
+          "start_time": 4.0,
+          "end_time": 6.0,
+          "outcome": "make"
+        },
+        {
+          "shot_id": 2,
+          "start_time": 11.0,
+          "end_time": 14.0,
+          "outcome": "make"
+        },
+        {
+          "shot_id": 3,
+          "start_time": 18.0,
+          "end_time": 22.0,
+          "outcome": "make"
+        },
+        {
+          "shot_id": 4,
+          "start_time": 30.0,
+          "end_time": 34.0,
+          "outcome": "miss"
+        },
+        {
+          "shot_id": 5,
+          "start_time": 35.0,
+          "end_time": 38.0,
+          "outcome": "miss"
+        },
+        {
+          "shot_id": 6,
+          "start_time": 45.0,
+          "end_time": 48.0,
+          "outcome": "make"
+        },
+        {
+          "shot_id": 7,
+          "start_time": 52.0,
+          "end_time": 55.0,
+          "outcome": "miss"
+        },
+        {
+          "shot_id": 8,
+          "start_time": 59.0,
+          "end_time": 62.0,
+          "outcome": "miss"
+        },
+        {
+          "shot_id": 9,
+          "start_time": 69.0,
+          "end_time": 72.0,
+          "outcome": "miss"
+        },
+        {
+          "shot_id": 10,
+          "start_time": 76.0,
+          "end_time": 78.0,
+          "outcome": "make"
+        },
+        {
+          "shot_id": 11,
+          "start_time": 82.0,
+          "end_time": 84.0,
+          "outcome": "make"
+        },
+        {
+          "shot_id": 12,
+          "start_time": 90.0,
+          "end_time": 93.0,
+          "outcome": "make"
+        },
+        {
+          "shot_id": 13,
+          "start_time": 100.0,
+          "end_time": 104.0,
+          "outcome": "make"
+        },
+        {
+          "shot_id": 14,
+          "start_time": 113.0,
+          "end_time": 115.0,
+          "outcome": "make"
+        }
+      ]
+    }
+  },
+  "ranking": "selected anchor supported, release supported, takeoff supported, point available, both evidence, clip length, lowest shot ID",
+  "suppression_rule": "strict time difference < interval; both anchors in clip intersection; supported keeper only; no transitive chaining",
+  "note": "Selection only; no clip merging, no model inference, no threshold auto-selection. Counts are not verified attempt counts."
+}

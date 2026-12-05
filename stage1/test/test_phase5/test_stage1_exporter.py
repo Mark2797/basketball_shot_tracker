@@ -49,7 +49,7 @@ def fixture(root, count=1, localized=True):
     _, _, provenance = load_session(ex,tracked,candidates,actions)
     rows=[]
     if count:
-        row=dict(shot_id=1,candidate_id=1,release=frame_ref(side[2]),keyframe=frame_ref(side[1]),ground_contact_point=[10.,20.] if localized else None,release_method='bbox_change_point',keyframe_method='combined_change_point',point_method='ankle_x_bbox_y' if localized else 'unavailable',release_reliability='supported',keyframe_reliability='supported',localization_status='estimated' if localized else 'unavailable',release_frame_path=f'{folder}/release_frame.png',shot_frame_path=f'{folder}/shot_frame.png',keyframes_path=f'{folder}/keyframes.json')
+        row=dict(shot_id=1,candidate_id=1,release=frame_ref(side[2]),keyframe=frame_ref(side[1]),ground_contact_point=[10.,20.] if localized else None,release_method='bbox_change_point',keyframe_method='combined_change_point',point_method='ankle_x_bbox_y' if localized else 'unavailable',release_reliability='supported',keyframe_reliability='supported',raw_release_fit=True,raw_takeoff_fit=True,localization_status='estimated' if localized else 'unavailable',release_frame_path=f'{folder}/release_frame.png',shot_frame_path=f'{folder}/shot_frame.png',keyframes_path=f'{folder}/keyframes.json')
         for name,val in [('release_frame.png',2),('shot_frame.png',1)]:
             assert cv2.imwrite(str(kf/folder/name),np.full((48,64,3),val,np.uint8))
         save_json(kf/folder/'keyframes.json',row); rows.append(row)
@@ -84,6 +84,41 @@ class Tests(unittest.TestCase):
             m=Stage1Exporter().export_session(*args,out,source_sha256='c'*64)
             self.assertEqual(m['summary']['localized'],0); self.assertEqual(m['summary']['unavailable'],1)
             self.assertIsNone(m['shots'][0]['ground_contact_point'])
+    def test_duplicate_selection_and_renumber(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); args=fixture(root); video,tracked,candidates,actions,ex,kf=args
+            # Duplicate the real fixture's candidate/clip, then mark the first
+            # candidate fallback. The second candidate must win and become ID 1.
+            cand=dict(candidates['candidates'][0],event_id=2)
+            candidates['candidates'].append(cand)
+            for d in (ex,kf): shutil.copytree(d/'shots/shot_001',d/'shots/shot_002')
+            side=load_json(ex/'shots/shot_002/frames.json'); side['shot_id']=2
+            save_json(ex/'shots/shot_002/frames.json',side)
+            e=load_json(ex/'extraction_summary.json'); info=dict(e['shots'][0],shot_id=2,candidate_id=2)
+            for k in ('clip_path','frames_path'): info[k]=info[k].replace('shot_001','shot_002')
+            e['shots'].append(info); save_json(ex/'extraction_summary.json',e)
+            k=load_json(kf/'keyframe_summary.json'); row=dict(k['shots'][0],shot_id=2,candidate_id=2)
+            for field in ('release_frame_path','shot_frame_path','keyframes_path'): row[field]=row[field].replace('shot_001','shot_002')
+            k['shots'][0].update(raw_release_fit=False,raw_takeoff_fit=False,release_reliability='uncertain',keyframe_reliability='uncertain',localization_status='uncertain')
+            k['shots'].append(row); _,_,k['provenance']=load_session(ex,tracked,candidates,actions)
+            for r in k['shots']:save_json(kf/r['keyframes_path'],r)
+            save_json(kf/'keyframe_summary.json',k)
+            old_hash=sha256(ex/'shots/shot_002/frames.json')
+            out=root/OUTPUT_DIRNAME
+            m=Stage1Exporter().export_session(*args,out,source_sha256='a'*64)
+            self.assertEqual(m['summary']['shots'],1)
+            self.assertEqual(m['shots'][0]['original_shot_id'],2)
+            self.assertEqual(m['shots'][0]['candidate_id'],2)
+            self.assertEqual(m['deduplication']['suppressed'][0]['kept_exported_shot_id'],1)
+            self.assertEqual(load_json(out/m['shots'][0]['frames_path'])['shot_id'],1)
+            self.assertEqual(sha256(ex/'shots/shot_002/frames.json'),old_hash)
+            self.assertEqual(validate_stage1_output(out),m)
+            baseline=Stage1Exporter().export_session(*args,root/'baseline',source_sha256='a'*64,deduplicate=False)
+            self.assertEqual(baseline['summary']['shots'],2)
+            self.assertEqual(baseline['deduplication']['suppressed_count'],0)
+            m['deduplication']['suppressed'][0]['kept_exported_shot_id']=2
+            save_json(out/'stage1_manifest.json',m)
+            with self.assertRaisesRegex(ValueError,'keeper mapping'):validate_stage1_output(out)
     def test_wrong_provenance_no_publication(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); args=fixture(root); out=root/OUTPUT_DIRNAME

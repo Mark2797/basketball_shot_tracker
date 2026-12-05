@@ -1,0 +1,249 @@
+{
+  "sessions": [
+    "session_01",
+    "session_01-2",
+    "session_02",
+    "session_02-2"
+  ],
+  "identities": [
+    {
+      "session": "session_01",
+      "metadata": {
+        "source_video": "session_01.mp4",
+        "width": 1920,
+        "height": 1080,
+        "fps": 29.97850565723869,
+        "total_frames": 3537,
+        "duration_seconds": 117.98453333333333,
+        "codec": "h264"
+      },
+      "source_sha256": "1f3bd6c8bf2448b0146c4e0267435a8e0e14e443ee27ca71462cc1e718447322",
+      "source_hash_verified": true,
+      "inputs": {
+        "tracked_detections": "406a1a7ce2210559bd4299fe23a778b45821994248f73864171ae509ed13f273",
+        "action_timeline": "bc9946ccad6f3eb1e74a5226fb8a0e598e93092801b215939bd4272cf49a2d28",
+        "shot_candidates": "d21bad540f8be6f5ab6c2c7c1957e658e2ad273f6369a88dc05b890b1d535187"
+      },
+      "annotation_sha256": "3ce8347cdce2cc47a263fb637d57241b3d35c0763b896eb51e747aeaa87775f3",
+      "manual_annotation_sha256": "29c91b9fcd797c06e5133d7d77beb0a61da96c2912765b5a9b863f5320ae8b18",
+      "manual_status": "source timeline checked; extraction provenance not revalidated",
+      "annotations": 14
+    },
+    {
+      "session": "session_01-2",
+      "metadata": {
+        "source_video": "session_01-2.mp4",
+        "width": 1920,
+        "height": 1080,
+        "fps": 29.98779525157711,
+        "total_frames": 1688,
+        "duration_seconds": 56.289566666666666,
+        "codec": "h264"
+      },
+      "source_sha256": "fcb5e7e95692a2905bf4c3a31a628a749665a94b4f2cb862b54cd4e068f5f24c",
+      "source_hash_verified": true,
+      "inputs": {
+        "tracked_detections": "c1a9593540ea1446186f912521b75cc072b14351f9217d062a062d7b05264a00",
+        "action_timeline": "75e23cc4577b5e5e3313ff349d454d3c1f02d434a699b63e6f81417c953f701f",
+        "shot_candidates": "0357e2997f490175e7780e2f7bd2efdfc2ff3ef908d771668097abbf21d89af2"
+      },
+      "annotation_sha256": "763aac3f5c13a76afd30981ab8919e5fb982a72920f964fb28a9bb0307f96d36",
+      "manual_annotation_sha256": "f48fd308b0a9a3ee2cf1c7e394c487373f1020f2dde98659cd41e1fc6be86219",
+      "manual_status": "source timeline checked; extraction provenance not revalidated",
+      "annotations": 7
+    },
+    {
+      "session": "session_02",
+      "metadata": {
+        "source_video": "session_02.mp4",
+        "width": 1920,
+        "height": 1080,
+        "fps": 29.9785200635059,
+        "total_frames": 3531,
+        "duration_seconds": 117.78433333333334,
+        "codec": "h264"
+      },
+      "source_sha256": "4d8b7790e8a9e0bcbe591822712c73724bed3aee00d367f199eae9ae8bd42ab9",
+      "source_hash_verified": true,
+      "inputs": {
+        "tracked_detections": "fdeb9b2a359f15541fd0d02fbf0a0f12a7dacfd98bfcfcfc0f65fcc7d9e7def4",
+        "action_timeline": "4ed50153ff7b2653572dbfc826b22f9a491c7c43434d7d0acc418160ad543516",
+        "shot_candidates": "4957ac536738d8f75f3f4a5989d23f9af7ad417bcb9747fd5ea2b0ad132d9a8a"
+      },
+      "annotation_sha256": "d18e79275d5829c675b9cbf2c4ab733a3e2fb92d8fe45d73b2fb360aceea48a2",
+      "manual_annotation_sha256": null,
+      "manual_status": "missing",
+      "annotations": 14
+    },
+    {
+      "session": "session_02-2",
+      "metadata": {
+        "source_video": "session_02-2.mp4",
+        "width": 1920,
+        "height": 1080,
+        "fps": 29.97978583916084,
+        "total_frames": 3073,
+        "duration_seconds": 102.5024,
+        "codec": "h264"
+      },
+      "source_sha256": "685c2fd43d3cc9f1e77fbbbf51700900f2886441a078af9e60a2ffb43c403acc",
+      "source_hash_verified": true,
+      "inputs": {
+        "tracked_detections": "bab1938d15d261bfc936ae4289412069c218340ec190148e32a2964aeef3feb2",
+        "action_timeline": "22e757ead8721ae63f9ea86f59e334acb6d7ba9f7a8f65febf60003284eda9cb",
+        "shot_candidates": "e71e7871756a8df4d6dd417d0c4159da6fd4eeaf537582075d6e5b1e57fbc831"
+      },
+      "annotation_sha256": "d3dda5fa46c81b679acae1a3e9121fe979ff9931bf17990175d6dd2f12d9b88f",
+      "manual_annotation_sha256": null,
+      "manual_status": "missing",
+      "annotations": 12
+    }
+  ],
+  "configs": [
+    {
+      "name": "baseline",
+      "normalization": "diagonal",
+      "radius": 0.03,
+      "anchor": "minimum",
+      "gap": 0.75,
+      "adaptive_group": false,
+      "association": 0.5,
+      "release_fusion": false,
+      "action_gap": 0.75,
+      "action_threshold": 0.67
+    },
+    {
+      "name": "hoop_1.5",
+      "normalization": "hoop",
+      "radius": 1.5,
+      "anchor": "minimum",
+      "gap": 0.75,
+      "adaptive_group": false,
+      "association": 0.5,
+      "release_fusion": false,
+      "action_gap": 0.75,
+      "action_threshold": 0.67
+    },
+    {
+      "name": "gap_1.25",
+      "normalization": "diagonal",
+      "radius": 0.03,
+      "anchor": "minimum",
+      "gap": 1.25,
+      "adaptive_group": false,
+      "association": 0.5,
+      "release_fusion": false,
+      "action_gap": 0.75,
+      "action_threshold": 0.67
+    },
+    {
+      "name": "association_1",
+      "normalization": "diagonal",
+      "radius": 0.03,
+      "anchor": "minimum",
+      "gap": 0.75,
+      "adaptive_group": false,
+      "association": 1.0,
+      "release_fusion": false,
+      "action_gap": 0.75,
+      "action_threshold": 0.67
+    },
+    {
+      "name": "adaptive_group",
+      "normalization": "diagonal",
+      "radius": 0.03,
+      "anchor": "minimum",
+      "gap": 0.75,
+      "adaptive_group": true,
+      "association": 0.5,
+      "release_fusion": false,
+      "action_gap": 0.75,
+      "action_threshold": 0.67
+    },
+    {
+      "name": "release_fusion",
+      "normalization": "diagonal",
+      "radius": 0.03,
+      "anchor": "minimum",
+      "gap": 0.75,
+      "adaptive_group": false,
+      "association": 0.5,
+      "release_fusion": true,
+      "action_gap": 0.75,
+      "action_threshold": 0.67
+    },
+    {
+      "name": "fixed_moderate",
+      "normalization": "diagonal",
+      "radius": 0.03,
+      "anchor": "minimum",
+      "gap": 1.0,
+      "adaptive_group": false,
+      "association": 0.75,
+      "release_fusion": false,
+      "action_gap": 0.75,
+      "action_threshold": 0.67
+    },
+    {
+      "name": "hybrid_full",
+      "normalization": "diagonal",
+      "radius": 0.03,
+      "anchor": "hybrid_rank",
+      "gap": 0.75,
+      "adaptive_group": true,
+      "association": 0.5,
+      "release_fusion": true,
+      "action_gap": 0.75,
+      "action_threshold": 0.67
+    },
+    {
+      "name": "hybrid_score_full",
+      "normalization": "diagonal",
+      "radius": 0.03,
+      "anchor": "hybrid_score",
+      "gap": 0.75,
+      "adaptive_group": true,
+      "association": 0.5,
+      "release_fusion": true,
+      "action_gap": 0.75,
+      "action_threshold": 0.67
+    },
+    {
+      "name": "hoop_hybrid_full",
+      "normalization": "hoop",
+      "radius": 1.0,
+      "anchor": "hybrid_rank",
+      "gap": 0.75,
+      "adaptive_group": true,
+      "association": 0.5,
+      "release_fusion": true,
+      "action_gap": 0.75,
+      "action_threshold": 0.67
+    }
+  ],
+  "robustness_kinds": [
+    "ball_mask_25",
+    "ball_mask_50",
+    "ball_mask_75",
+    "ball_blocks",
+    "box_noise",
+    "person_mask_50",
+    "hoop_mask_50",
+    "subsample_3",
+    "zoom_0.7",
+    "zoom_1.4",
+    "action_noise",
+    "action_only",
+    "geometry_only"
+  ],
+  "seeds": 10,
+  "script_sha256": "50c2275c69f75e1f0f340b794169a0840f14ab3f9096eecd81607e7a800ed6b0",
+  "detector_sha256": "f5b0cf1148983868a5a0546fd6eca46d2e491e39e1bf1692e6e9fdd2bcc8d601",
+  "phase5_evaluated": false,
+  "limitations": [
+    "synthetic cache perturbations only",
+    "no new Phase 5 extraction/pose/NMS",
+    "no hard rejection of action-only candidates",
+    "optional session becomes development once used"
+  ]
+}

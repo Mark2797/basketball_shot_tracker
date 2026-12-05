@@ -1,0 +1,334 @@
+{
+  "benchmark_experiment_sha256": "3acbbb84c211b66a7a5a7763305fdebbf9f999582b959f52cef2e593a04b3eb8",
+  "status": "completed",
+  "sessions": [
+    "session_01",
+    "session_01-2",
+    "session_02",
+    "session_02-2"
+  ],
+  "methods": {
+    "baseline": [
+      false,
+      true
+    ],
+    "fixed_moderate": [
+      true
+    ],
+    "hoop_moderate": [
+      false,
+      true
+    ]
+  },
+  "module_sha256": {
+    "shot_detector.py": "f5b0cf1148983868a5a0546fd6eca46d2e491e39e1bf1692e6e9fdd2bcc8d601",
+    "shot_extractor.py": "5c44c959bffda2271231d9714dddcf7b1f71b6833e032bb44914614db469c7d0",
+    "shot_frame_estimator.py": "f3ec8e478f03d2c4ef7a94041be8f4e2e8737ce5c7dcb2177a72870588bc712a",
+    "stage1_exporter.py": "274f8a548a80f6de7c214aa23dc40a85fb22f74b224739353c160fd7a0e90064",
+    "shot_deduplicator.py": "bd321c8879fcb1f777467d2985ac7d03317ae469cba5b201e9eabb978b8328f8"
+  },
+  "pose_model_sha256": "29b17eaf3a3117cbea906090dbedf9159f7c6a49db58ec8b99ed2dfde1cf6eb2",
+  "script_sha256": "b6906b1c12f5bb7dc53567f3d5bb8e95b3dbacbb705e8d9acf64a0fe0d815f84",
+  "benchmark_script_sha256": "adc288df9ca0346342ae04a7892d0fcfc396d55e113eac73e8cf53a2bf68ff2b",
+  "device_requested": "mps",
+  "identities": [
+    {
+      "session": "session_01",
+      "metadata": {
+        "source_video": "session_01.mp4",
+        "width": 1920,
+        "height": 1080,
+        "fps": 29.97850565723869,
+        "total_frames": 3537,
+        "duration_seconds": 117.98453333333333,
+        "codec": "h264"
+      },
+      "source_sha256": "1f3bd6c8bf2448b0146c4e0267435a8e0e14e443ee27ca71462cc1e718447322",
+      "source_hash_verified": true,
+      "inputs": {
+        "tracked_detections": "406a1a7ce2210559bd4299fe23a778b45821994248f73864171ae509ed13f273",
+        "action_timeline": "bc9946ccad6f3eb1e74a5226fb8a0e598e93092801b215939bd4272cf49a2d28",
+        "shot_candidates": "d21bad540f8be6f5ab6c2c7c1957e658e2ad273f6369a88dc05b890b1d535187"
+      },
+      "annotation_sha256": "3ce8347cdce2cc47a263fb637d57241b3d35c0763b896eb51e747aeaa87775f3",
+      "manual_annotation_sha256": "29c91b9fcd797c06e5133d7d77beb0a61da96c2912765b5a9b863f5320ae8b18",
+      "manual_status": "metadata and source IDs/timestamps verified; original clip-local provenance not reused",
+      "ground_truth": 14
+    },
+    {
+      "session": "session_01-2",
+      "metadata": {
+        "source_video": "session_01-2.mp4",
+        "width": 1920,
+        "height": 1080,
+        "fps": 29.98779525157711,
+        "total_frames": 1688,
+        "duration_seconds": 56.289566666666666,
+        "codec": "h264"
+      },
+      "source_sha256": "fcb5e7e95692a2905bf4c3a31a628a749665a94b4f2cb862b54cd4e068f5f24c",
+      "source_hash_verified": true,
+      "inputs": {
+        "tracked_detections": "c1a9593540ea1446186f912521b75cc072b14351f9217d062a062d7b05264a00",
+        "action_timeline": "75e23cc4577b5e5e3313ff349d454d3c1f02d434a699b63e6f81417c953f701f",
+        "shot_candidates": "0357e2997f490175e7780e2f7bd2efdfc2ff3ef908d771668097abbf21d89af2"
+      },
+      "annotation_sha256": "763aac3f5c13a76afd30981ab8919e5fb982a72920f964fb28a9bb0307f96d36",
+      "manual_annotation_sha256": "f48fd308b0a9a3ee2cf1c7e394c487373f1020f2dde98659cd41e1fc6be86219",
+      "manual_status": "metadata and source IDs/timestamps verified; original clip-local provenance not reused",
+      "ground_truth": 7
+    },
+    {
+      "session": "session_02",
+      "metadata": {
+        "source_video": "session_02.mp4",
+        "width": 1920,
+        "height": 1080,
+        "fps": 29.9785200635059,
+        "total_frames": 3531,
+        "duration_seconds": 117.78433333333334,
+        "codec": "h264"
+      },
+      "source_sha256": "4d8b7790e8a9e0bcbe591822712c73724bed3aee00d367f199eae9ae8bd42ab9",
+      "source_hash_verified": true,
+      "inputs": {
+        "tracked_detections": "fdeb9b2a359f15541fd0d02fbf0a0f12a7dacfd98bfcfcfc0f65fcc7d9e7def4",
+        "action_timeline": "4ed50153ff7b2653572dbfc826b22f9a491c7c43434d7d0acc418160ad543516",
+        "shot_candidates": "4957ac536738d8f75f3f4a5989d23f9af7ad417bcb9747fd5ea2b0ad132d9a8a"
+      },
+      "annotation_sha256": "d18e79275d5829c675b9cbf2c4ab733a3e2fb92d8fe45d73b2fb360aceea48a2",
+      "manual_annotation_sha256": null,
+      "manual_status": "missing",
+      "ground_truth": 14
+    },
+    {
+      "session": "session_02-2",
+      "metadata": {
+        "source_video": "session_02-2.mp4",
+        "width": 1920,
+        "height": 1080,
+        "fps": 29.97978583916084,
+        "total_frames": 3073,
+        "duration_seconds": 102.5024,
+        "codec": "h264"
+      },
+      "source_sha256": "685c2fd43d3cc9f1e77fbbbf51700900f2886441a078af9e60a2ffb43c403acc",
+      "source_hash_verified": true,
+      "inputs": {
+        "tracked_detections": "bab1938d15d261bfc936ae4289412069c218340ec190148e32a2964aeef3feb2",
+        "action_timeline": "22e757ead8721ae63f9ea86f59e334acb6d7ba9f7a8f65febf60003284eda9cb",
+        "shot_candidates": "e71e7871756a8df4d6dd417d0c4159da6fd4eeaf537582075d6e5b1e57fbc831"
+      },
+      "annotation_sha256": "d3dda5fa46c81b679acae1a3e9121fe979ff9931bf17990175d6dd2f12d9b88f",
+      "manual_annotation_sha256": null,
+      "manual_status": "missing",
+      "ground_truth": 12
+    }
+  ],
+  "runs": [
+    {
+      "session": "session_01",
+      "method": "baseline",
+      "candidates": 14,
+      "phase4_seconds": 0.029135749995475635,
+      "extraction_seconds": 36.79661683399172,
+      "keyframe_seconds": 84.19813054200495,
+      "baseline_cache_reused": true,
+      "timing_note": "historical extraction/keyframe timings",
+      "configuration": {
+        "method": "baseline",
+        "normalization_requested": "diagonal",
+        "normalization_used": "diagonal",
+        "hoop_scale_px": 58.4083251953125,
+        "effective_diagonal_threshold": 0.03
+      }
+    },
+    {
+      "session": "session_01",
+      "method": "fixed_moderate",
+      "candidates": 14,
+      "phase4_seconds": 0.023465040998416953,
+      "extraction_seconds": 36.47798866700032,
+      "keyframe_seconds": 81.19070679201104,
+      "baseline_cache_reused": false,
+      "timing_note": "measured this run",
+      "configuration": {
+        "method": "fixed_moderate",
+        "normalization_requested": "diagonal",
+        "normalization_used": "diagonal",
+        "hoop_scale_px": 58.4083251953125,
+        "effective_diagonal_threshold": 0.03
+      }
+    },
+    {
+      "session": "session_01",
+      "method": "hoop_moderate",
+      "candidates": 14,
+      "phase4_seconds": 0.024108000012347475,
+      "extraction_seconds": 38.493889457997284,
+      "keyframe_seconds": 81.22567033300584,
+      "baseline_cache_reused": false,
+      "timing_note": "measured this run",
+      "configuration": {
+        "method": "hoop_moderate",
+        "normalization_requested": "hoop",
+        "normalization_used": "hoop",
+        "hoop_scale_px": 58.4083251953125,
+        "effective_diagonal_threshold": 0.039771302659882685
+      }
+    },
+    {
+      "session": "session_01-2",
+      "method": "baseline",
+      "candidates": 7,
+      "phase4_seconds": 0.011521583001012914,
+      "extraction_seconds": 14.67238154199731,
+      "keyframe_seconds": 32.32608749999781,
+      "baseline_cache_reused": true,
+      "timing_note": "historical extraction/keyframe timings",
+      "configuration": {
+        "method": "baseline",
+        "normalization_requested": "diagonal",
+        "normalization_used": "diagonal",
+        "hoop_scale_px": 56.13946533203125,
+        "effective_diagonal_threshold": 0.03
+      }
+    },
+    {
+      "session": "session_01-2",
+      "method": "fixed_moderate",
+      "candidates": 7,
+      "phase4_seconds": 0.011471541001810692,
+      "extraction_seconds": 15.232120000000577,
+      "keyframe_seconds": 34.59905658400385,
+      "baseline_cache_reused": false,
+      "timing_note": "measured this run",
+      "configuration": {
+        "method": "fixed_moderate",
+        "normalization_requested": "diagonal",
+        "normalization_used": "diagonal",
+        "hoop_scale_px": 56.13946533203125,
+        "effective_diagonal_threshold": 0.03
+      }
+    },
+    {
+      "session": "session_01-2",
+      "method": "hoop_moderate",
+      "candidates": 7,
+      "phase4_seconds": 0.011887958011357114,
+      "extraction_seconds": 16.201674917014316,
+      "keyframe_seconds": 36.80590375000611,
+      "baseline_cache_reused": false,
+      "timing_note": "measured this run",
+      "configuration": {
+        "method": "hoop_moderate",
+        "normalization_requested": "hoop",
+        "normalization_used": "hoop",
+        "hoop_scale_px": 56.13946533203125,
+        "effective_diagonal_threshold": 0.03822639425832043
+      }
+    },
+    {
+      "session": "session_02",
+      "method": "baseline",
+      "candidates": 21,
+      "phase4_seconds": 0.028632042012759484,
+      "extraction_seconds": 46.88312533299904,
+      "keyframe_seconds": 114.69838391699886,
+      "baseline_cache_reused": true,
+      "timing_note": "historical extraction/keyframe timings",
+      "configuration": {
+        "method": "baseline",
+        "normalization_requested": "diagonal",
+        "normalization_used": "diagonal",
+        "hoop_scale_px": 58.063232421875,
+        "effective_diagonal_threshold": 0.03
+      }
+    },
+    {
+      "session": "session_02",
+      "method": "fixed_moderate",
+      "candidates": 17,
+      "phase4_seconds": 0.02514504099963233,
+      "extraction_seconds": 41.87073037499795,
+      "keyframe_seconds": 95.27744920800615,
+      "baseline_cache_reused": false,
+      "timing_note": "measured this run",
+      "configuration": {
+        "method": "fixed_moderate",
+        "normalization_requested": "diagonal",
+        "normalization_used": "diagonal",
+        "hoop_scale_px": 58.063232421875,
+        "effective_diagonal_threshold": 0.03
+      }
+    },
+    {
+      "session": "session_02",
+      "method": "hoop_moderate",
+      "candidates": 15,
+      "phase4_seconds": 0.02460449999489356,
+      "extraction_seconds": 38.84362066599715,
+      "keyframe_seconds": 92.63903774999199,
+      "baseline_cache_reused": false,
+      "timing_note": "measured this run",
+      "configuration": {
+        "method": "hoop_moderate",
+        "normalization_requested": "hoop",
+        "normalization_used": "hoop",
+        "hoop_scale_px": 58.063232421875,
+        "effective_diagonal_threshold": 0.039536322644752535
+      }
+    },
+    {
+      "session": "session_02-2",
+      "method": "baseline",
+      "candidates": 17,
+      "phase4_seconds": 0.02237412499380298,
+      "extraction_seconds": 32.16877449999447,
+      "keyframe_seconds": 85.02460299999802,
+      "baseline_cache_reused": true,
+      "timing_note": "historical extraction/keyframe timings",
+      "configuration": {
+        "method": "baseline",
+        "normalization_requested": "diagonal",
+        "normalization_used": "diagonal",
+        "hoop_scale_px": 55.49090576171875,
+        "effective_diagonal_threshold": 0.03
+      }
+    },
+    {
+      "session": "session_02-2",
+      "method": "fixed_moderate",
+      "candidates": 13,
+      "phase4_seconds": 0.021968750006635673,
+      "extraction_seconds": 33.51513287500711,
+      "keyframe_seconds": 72.02165891700133,
+      "baseline_cache_reused": false,
+      "timing_note": "measured this run",
+      "configuration": {
+        "method": "fixed_moderate",
+        "normalization_requested": "diagonal",
+        "normalization_used": "diagonal",
+        "hoop_scale_px": 55.49090576171875,
+        "effective_diagonal_threshold": 0.03
+      }
+    },
+    {
+      "session": "session_02-2",
+      "method": "hoop_moderate",
+      "candidates": 13,
+      "phase4_seconds": 0.021512125007575378,
+      "extraction_seconds": 33.36800170800416,
+      "keyframe_seconds": 71.15747333300533,
+      "baseline_cache_reused": false,
+      "timing_note": "measured this run",
+      "configuration": {
+        "method": "hoop_moderate",
+        "normalization_requested": "hoop",
+        "normalization_used": "hoop",
+        "hoop_scale_px": 55.49090576171875,
+        "effective_diagonal_threshold": 0.03778477812093575
+      }
+    }
+  ]
+}

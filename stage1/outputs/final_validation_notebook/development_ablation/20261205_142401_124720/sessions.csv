@@ -1,0 +1,5 @@
+session,shots,localized,uncertain,unavailable,estimated,before_nms,suppressed,assets,validation,raw_sha256,run_status,runtime_s
+session_01,14,14,0,0,14,14,0,71,passed,matched,completed,
+session_01-2,7,7,1,0,6,7,0,36,passed,matched,completed,
+session_02,14,14,2,0,12,17,3,71,passed,matched,completed,
+session_02-2,12,12,1,0,11,13,1,61,passed,matched,completed,

@@ -1,0 +1,56 @@
+{
+  "shot_id": 11,
+  "candidate_id": 11,
+  "release": {
+    "clip_frame_id": 58,
+    "clip_timestamp": 1.935267,
+    "source_frame_id": 2099,
+    "source_timestamp": 70.03663333333333
+  },
+  "nominal_keyframe": {
+    "clip_frame_id": 58,
+    "clip_timestamp": 1.935267,
+    "source_frame_id": 2099,
+    "source_timestamp": 70.03663333333333
+  },
+  "keyframe": {
+    "clip_frame_id": 58,
+    "clip_timestamp": 1.935267,
+    "source_frame_id": 2099,
+    "source_timestamp": 70.03663333333333
+  },
+  "ground_contact_point": [
+    804.0319557189941,
+    808.91748046875
+  ],
+  "release_method": "geometry_anchor_offset_fallback",
+  "keyframe_method": "earlier_visible_person_proxy",
+  "point_method": "ankle_x_bbox_y",
+  "release_reliability": "uncertain",
+  "keyframe_reliability": "uncertain",
+  "localization_status": "uncertain",
+  "raw_release_fit": false,
+  "raw_takeoff_fit": false,
+  "person_observation_gap_s": 0.0,
+  "diagnostics": {
+    "bbox_release": null,
+    "wrist_release": null,
+    "takeoff": {
+      "combined": null,
+      "bbox": null,
+      "ankle": null
+    },
+    "selected_release_delta_bic": null,
+    "selected_takeoff_delta_bic": null
+  },
+  "release_frame_path": "shots/shot_011/release_frame.png",
+  "shot_frame_path": "shots/shot_011/shot_frame.png",
+  "keyframes_path": "shots/shot_011/keyframes.json",
+  "pose_frames": 149,
+  "matched_pose_frames": 149,
+  "timing_seconds": {
+    "pose": 5.1784495409956435,
+    "estimation": 0.004619625004124828,
+    "image_export": 0.15489845800038893
+  }
+}

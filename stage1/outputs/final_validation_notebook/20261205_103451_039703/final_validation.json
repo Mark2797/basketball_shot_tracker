@@ -1,0 +1,587 @@
+{
+  "schema_version": "1.0",
+  "requested_sessions": [
+    "session_01",
+    "session_01-2",
+    "session_02",
+    "session_02-2",
+    "session_03",
+    "session_03-2"
+  ],
+  "validated_sessions": [
+    "session_01",
+    "session_01-2",
+    "session_02",
+    "session_02-2",
+    "session_03",
+    "session_03-2"
+  ],
+  "asset_validation_enabled": true,
+  "source_identity": {
+    "session_01": "1f3bd6c8bf2448b0146c4e0267435a8e0e14e443ee27ca71462cc1e718447322",
+    "session_01-2": "fcb5e7e95692a2905bf4c3a31a628a749665a94b4f2cb862b54cd4e068f5f24c",
+    "session_02": "e2a27c71553dc524e2d092cd13470e6773a625da743c945de122f7e0ec5011d5",
+    "session_02-2": "685c2fd43d3cc9f1e77fbbbf51700900f2886441a078af9e60a2ffb43c403acc",
+    "session_03": "4d8b7790e8a9e0bcbe591822712c73724bed3aee00d367f199eae9ae8bd42ab9",
+    "session_03-2": "d7b42b9b7af3efeb9c2cf48c913ef1ed2512fde400fa46aeb565fbeb8987e055"
+  },
+  "manifest_sha256": {
+    "session_01": "95119897eaf5eca2d03745e2943f19a622d070b3cf006f92eee93be6c4b8eff3",
+    "session_01-2": "c87ec722b41a1f3c2adaf2e79947faf7cce1404f5f91ad028f381530d3356b20",
+    "session_02": "862f2bae0e475cd382dfd6f629e90a9fd883a1e3c6c73eb46097602cfcd9a598",
+    "session_02-2": "21e5be501cc2a75dc8fdad570df2ea2fd1929d52e9c936d74f3f949b6dc0e0de",
+    "session_03": "1cd8248ff16702107d4e8bc2a878f3f74d63ad9429db4fa456fe0e209d39d6fb",
+    "session_03-2": "c9923b89495e6d5fddba6ffdcef2b1bac2c4127f56344bf3eef5529d1c9cc68c"
+  },
+  "summary": {
+    "shots": 106,
+    "localized": 106,
+    "estimated": 85,
+    "uncertain": 21,
+    "unavailable": 0,
+    "assets": 536
+  },
+  "sessions": [
+    {
+      "session": "session_01",
+      "shots": 14,
+      "localized": 14,
+      "uncertain": 0,
+      "unavailable": 0,
+      "estimated": 14,
+      "assets": 71,
+      "validation": "passed",
+      "raw_sha256": "not checked",
+      "run_status": "completed",
+      "runtime_s": 719.6236143329879
+    },
+    {
+      "session": "session_01-2",
+      "shots": 7,
+      "localized": 7,
+      "uncertain": 1,
+      "unavailable": 0,
+      "estimated": 6,
+      "assets": 36,
+      "validation": "passed",
+      "raw_sha256": "not checked",
+      "run_status": "completed",
+      "runtime_s": 328.9223545410059
+    },
+    {
+      "session": "session_02",
+      "shots": 35,
+      "localized": 35,
+      "uncertain": 7,
+      "unavailable": 0,
+      "estimated": 28,
+      "assets": 176,
+      "validation": "passed",
+      "raw_sha256": "not checked",
+      "run_status": "completed",
+      "runtime_s": 1556.9282247090014
+    },
+    {
+      "session": "session_02-2",
+      "shots": 17,
+      "localized": 17,
+      "uncertain": 3,
+      "unavailable": 0,
+      "estimated": 14,
+      "assets": 86,
+      "validation": "passed",
+      "raw_sha256": "not checked",
+      "run_status": "completed",
+      "runtime_s": 687.7700291669898
+    },
+    {
+      "session": "session_03",
+      "shots": 21,
+      "localized": 21,
+      "uncertain": 6,
+      "unavailable": 0,
+      "estimated": 15,
+      "assets": 106,
+      "validation": "passed",
+      "raw_sha256": "not checked",
+      "run_status": "completed",
+      "runtime_s": 786.1528647919913
+    },
+    {
+      "session": "session_03-2",
+      "shots": 12,
+      "localized": 12,
+      "uncertain": 4,
+      "unavailable": 0,
+      "estimated": 8,
+      "assets": 61,
+      "validation": "passed",
+      "raw_sha256": "not checked",
+      "run_status": "completed",
+      "runtime_s": 536.3440575830027
+    }
+  ],
+  "failures": [],
+  "detection": {
+    "session_01": {
+      "annotation_file": "session_01.mp4_log.xlsx",
+      "annotation_sha256": "3ce8347cdce2cc47a263fb637d57241b3d35c0763b896eb51e747aeaa87775f3",
+      "ground_truth": [
+        {
+          "shot_id": 1,
+          "start_time": 0.0,
+          "end_time": 3.0,
+          "outcome": "miss"
+        },
+        {
+          "shot_id": 2,
+          "start_time": 5.0,
+          "end_time": 8.0,
+          "outcome": "make"
+        },
+        {
+          "shot_id": 3,
+          "start_time": 12.0,
+          "end_time": 14.0,
+          "outcome": "miss"
+        },
+        {
+          "shot_id": 4,
+          "start_time": 17.0,
+          "end_time": 19.0,
+          "outcome": "miss"
+        },
+        {
+          "shot_id": 5,
+          "start_time": 26.0,
+          "end_time": 29.0,
+          "outcome": "miss"
+        },
+        {
+          "shot_id": 6,
+          "start_time": 40.0,
+          "end_time": 42.0,
+          "outcome": "make"
+        },
+        {
+          "shot_id": 7,
+          "start_time": 47.0,
+          "end_time": 49.0,
+          "outcome": "make"
+        },
+        {
+          "shot_id": 8,
+          "start_time": 54.0,
+          "end_time": 58.0,
+          "outcome": "miss"
+        },
+        {
+          "shot_id": 9,
+          "start_time": 64.0,
+          "end_time": 67.0,
+          "outcome": "miss"
+        },
+        {
+          "shot_id": 10,
+          "start_time": 72.0,
+          "end_time": 75.0,
+          "outcome": "miss"
+        },
+        {
+          "shot_id": 11,
+          "start_time": 78.0,
+          "end_time": 80.0,
+          "outcome": "make"
+        },
+        {
+          "shot_id": 12,
+          "start_time": 86.0,
+          "end_time": 90.0,
+          "outcome": "miss"
+        },
+        {
+          "shot_id": 13,
+          "start_time": 99.0,
+          "end_time": 102.0,
+          "outcome": "miss"
+        },
+        {
+          "shot_id": 14,
+          "start_time": 112.0,
+          "end_time": 115.0,
+          "outcome": "miss"
+        }
+      ],
+      "strict": {
+        "tp": 14,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "pairs": {
+          "1": 1,
+          "2": 2,
+          "3": 3,
+          "4": 4,
+          "5": 5,
+          "6": 6,
+          "7": 7,
+          "8": 8,
+          "9": 9,
+          "10": 10,
+          "11": 11,
+          "12": 12,
+          "13": 13,
+          "14": 14
+        },
+        "fp_shots": [],
+        "missed_annotations": []
+      },
+      "tolerant": {
+        "tp": 14,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "pairs": {
+          "1": 1,
+          "2": 2,
+          "3": 3,
+          "4": 4,
+          "5": 5,
+          "6": 6,
+          "7": 7,
+          "8": 8,
+          "9": 9,
+          "10": 10,
+          "11": 11,
+          "12": 12,
+          "13": 13,
+          "14": 14
+        },
+        "fp_shots": [],
+        "missed_annotations": []
+      },
+      "coverage": [
+        {
+          "annotation_id": 1,
+          "coverage": 1.0,
+          "best_shot_id": 1
+        },
+        {
+          "annotation_id": 2,
+          "coverage": 1.0,
+          "best_shot_id": 2
+        },
+        {
+          "annotation_id": 3,
+          "coverage": 1.0,
+          "best_shot_id": 3
+        },
+        {
+          "annotation_id": 4,
+          "coverage": 1.0,
+          "best_shot_id": 4
+        },
+        {
+          "annotation_id": 5,
+          "coverage": 1.0,
+          "best_shot_id": 5
+        },
+        {
+          "annotation_id": 6,
+          "coverage": 1.0,
+          "best_shot_id": 6
+        },
+        {
+          "annotation_id": 7,
+          "coverage": 1.0,
+          "best_shot_id": 7
+        },
+        {
+          "annotation_id": 8,
+          "coverage": 1.0,
+          "best_shot_id": 8
+        },
+        {
+          "annotation_id": 9,
+          "coverage": 1.0,
+          "best_shot_id": 9
+        },
+        {
+          "annotation_id": 10,
+          "coverage": 1.0,
+          "best_shot_id": 10
+        },
+        {
+          "annotation_id": 11,
+          "coverage": 1.0,
+          "best_shot_id": 11
+        },
+        {
+          "annotation_id": 12,
+          "coverage": 1.0,
+          "best_shot_id": 12
+        },
+        {
+          "annotation_id": 13,
+          "coverage": 1.0,
+          "best_shot_id": 13
+        },
+        {
+          "annotation_id": 14,
+          "coverage": 1.0,
+          "best_shot_id": 14
+        }
+      ],
+      "full_coverage": 14
+    },
+    "session_01-2": {
+      "annotation_file": "session_01-2.mp4_log.xlsx",
+      "annotation_sha256": "763aac3f5c13a76afd30981ab8919e5fb982a72920f964fb28a9bb0307f96d36",
+      "ground_truth": [
+        {
+          "shot_id": 1,
+          "start_time": 1.0,
+          "end_time": 4.0,
+          "outcome": "make"
+        },
+        {
+          "shot_id": 2,
+          "start_time": 8.0,
+          "end_time": 11.0,
+          "outcome": "miss"
+        },
+        {
+          "shot_id": 3,
+          "start_time": 13.0,
+          "end_time": 15.0,
+          "outcome": "miss"
+        },
+        {
+          "shot_id": 4,
+          "start_time": 23.0,
+          "end_time": 25.0,
+          "outcome": "miss"
+        },
+        {
+          "shot_id": 5,
+          "start_time": 36.0,
+          "end_time": 39.0,
+          "outcome": "make"
+        },
+        {
+          "shot_id": 6,
+          "start_time": 43.0,
+          "end_time": 46.0,
+          "outcome": "make"
+        },
+        {
+          "shot_id": 7,
+          "start_time": 51.0,
+          "end_time": 54.0,
+          "outcome": "miss"
+        }
+      ],
+      "strict": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "pairs": {
+          "1": 1,
+          "2": 2,
+          "3": 3,
+          "4": 4,
+          "5": 5,
+          "6": 6,
+          "7": 7
+        },
+        "fp_shots": [],
+        "missed_annotations": []
+      },
+      "tolerant": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "pairs": {
+          "1": 1,
+          "2": 2,
+          "3": 3,
+          "4": 4,
+          "5": 5,
+          "6": 6,
+          "7": 7
+        },
+        "fp_shots": [],
+        "missed_annotations": []
+      },
+      "coverage": [
+        {
+          "annotation_id": 1,
+          "coverage": 1.0,
+          "best_shot_id": 1
+        },
+        {
+          "annotation_id": 2,
+          "coverage": 1.0,
+          "best_shot_id": 2
+        },
+        {
+          "annotation_id": 3,
+          "coverage": 1.0,
+          "best_shot_id": 3
+        },
+        {
+          "annotation_id": 4,
+          "coverage": 1.0,
+          "best_shot_id": 4
+        },
+        {
+          "annotation_id": 5,
+          "coverage": 1.0,
+          "best_shot_id": 5
+        },
+        {
+          "annotation_id": 6,
+          "coverage": 1.0,
+          "best_shot_id": 6
+        },
+        {
+          "annotation_id": 7,
+          "coverage": 1.0,
+          "best_shot_id": 7
+        }
+      ],
+      "full_coverage": 7
+    }
+  },
+  "detection_aggregate": {
+    "strict": {
+      "tp": 21,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "tolerant": {
+      "tp": 21,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "annotation_issues": [
+    {
+      "session": "session_02",
+      "error": "FileNotFoundError: session_02.mp4_log.xlsx"
+    },
+    {
+      "session": "session_02-2",
+      "error": "FileNotFoundError: session_02-2.mp4_log.xlsx"
+    },
+    {
+      "session": "session_03",
+      "error": "FileNotFoundError: session_03.mp4_log.xlsx"
+    },
+    {
+      "session": "session_03-2",
+      "error": "FileNotFoundError: session_03-2.mp4_log.xlsx"
+    }
+  ],
+  "keyframe_metrics": {
+    "session_01": {
+      "release_error_frames": {
+        "n": 14,
+        "mean": 0.7142857142857143,
+        "median": 1.0,
+        "max": 2
+      },
+      "release_error_ms": {
+        "n": 14,
+        "mean": 23.83333333333346,
+        "median": 33.36666666666588,
+        "max": 66.73333333333886
+      },
+      "keyframe_error_frames": {
+        "n": 14,
+        "mean": 1.8571428571428572,
+        "median": 1.0,
+        "max": 6
+      },
+      "keyframe_error_ms": {
+        "n": 14,
+        "mean": 61.9666666666669,
+        "median": 33.36666666666632,
+        "max": 200.20000000000948
+      },
+      "ground_error_px": {
+        "n": 14,
+        "mean": 11.238808259311229,
+        "median": 9.787454747313763,
+        "max": 35.031031833061775
+      }
+    },
+    "session_01-2": {
+      "release_error_frames": {
+        "n": 7,
+        "mean": 1.2857142857142858,
+        "median": 1.0,
+        "max": 2
+      },
+      "release_error_ms": {
+        "n": 7,
+        "mean": 42.89999999999924,
+        "median": 33.36666666666588,
+        "max": 66.73333333333353
+      },
+      "keyframe_error_frames": {
+        "n": 7,
+        "mean": 3.4285714285714284,
+        "median": 3.0,
+        "max": 8
+      },
+      "keyframe_error_ms": {
+        "n": 7,
+        "mean": 114.40000000000103,
+        "median": 100.10000000000474,
+        "max": 266.93333333333413
+      },
+      "ground_error_px": {
+        "n": 7,
+        "mean": 12.6762340873472,
+        "median": 11.522810822646303,
+        "max": 27.872100285272964
+      }
+    }
+  },
+  "keyframe_issues": [
+    {
+      "session": "session_02",
+      "error": "No manual keyframe file"
+    },
+    {
+      "session": "session_02-2",
+      "error": "No manual keyframe file"
+    },
+    {
+      "session": "session_03",
+      "error": "No manual keyframe file"
+    },
+    {
+      "session": "session_03-2",
+      "error": "No manual keyframe file"
+    }
+  ],
+  "manual_review_required": true
+}

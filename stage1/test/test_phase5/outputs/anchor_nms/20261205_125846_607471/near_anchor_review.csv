@@ -1,0 +1,6 @@
+session,shot_a,shot_b,release_gap_s,keyframe_gap_s,release_a,release_b,release_supported_a,release_supported_b,takeoff_supported_a,takeoff_supported_b,shared_release_clip,shared_takeoff_clip,clip_start_a,clip_end_a,clip_start_b,clip_end_b,source_a,source_b,manual_same_attempt
+session_02,1,2,0.9676333333333336,0.8675333333333333,3.2365666666666666,4.2042,False,True,False,True,True,True,1.2709333333333337,6.270933333333334,2.3386666666666667,7.75,both,both,
+session_02,3,4,0.0,0.0,11.8118,11.8118,True,True,True,True,True,True,9.5,12.75,10.013,15.25,action_only,both,
+session_02,10,11,0.0,0.03336666666666588,52.4524,52.4524,True,True,True,True,True,True,49.75,55.4534,51.4544,56.4544,both,geometry_only,
+session_02,15,16,1.0010000000000048,0.867533333333327,75.10836666666667,76.10936666666667,False,True,False,True,True,True,73.14273333333334,78.25,74.3773,79.3773,both,geometry_only,
+session_02,18,19,0.0,0.0,90.9909,90.9909,True,True,True,True,True,True,88.75,92.0,89.092,94.092,action_only,geometry_only,

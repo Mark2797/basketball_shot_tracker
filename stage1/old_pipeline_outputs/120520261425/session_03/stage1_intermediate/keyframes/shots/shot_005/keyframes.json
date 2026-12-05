@@ -1,0 +1,79 @@
+{
+  "shot_id": 5,
+  "candidate_id": 5,
+  "release": {
+    "clip_frame_id": 58,
+    "clip_timestamp": 1.935267,
+    "source_frame_id": 1020,
+    "source_timestamp": 34.034
+  },
+  "nominal_keyframe": {
+    "clip_frame_id": 58,
+    "clip_timestamp": 1.935267,
+    "source_frame_id": 1020,
+    "source_timestamp": 34.034
+  },
+  "keyframe": {
+    "clip_frame_id": 58,
+    "clip_timestamp": 1.935267,
+    "source_frame_id": 1020,
+    "source_timestamp": 34.034
+  },
+  "ground_contact_point": [
+    939.7287979125977,
+    783.9578857421875
+  ],
+  "release_method": "geometry_anchor_offset_fallback",
+  "keyframe_method": "earlier_visible_person_proxy",
+  "point_method": "ankle_x_bbox_y",
+  "release_reliability": "uncertain",
+  "keyframe_reliability": "uncertain",
+  "localization_status": "uncertain",
+  "raw_release_fit": false,
+  "raw_takeoff_fit": false,
+  "person_observation_gap_s": 0.0,
+  "diagnostics": {
+    "bbox_release": null,
+    "wrist_release": null,
+    "takeoff": {
+      "combined": null,
+      "bbox": null,
+      "ankle": {
+        "index": 50,
+        "sse": 0.001349864161815664,
+        "sse_linear": 0.0013737620027994297,
+        "delta_bic": -5.867361490767636,
+        "bic_prefers_hinge": false,
+        "pre_slope": -0.01421729354866726,
+        "post_slope": 0.004152668779672023,
+        "observations": 23,
+        "support": [
+          39,
+          61
+        ],
+        "max_observed_gap_s": 0.033366666666672984,
+        "breakpoint_bracket_s": [
+          33.7337,
+          33.80043333333333
+        ],
+        "coefficients": [
+          -2.728428795117057,
+          -0.01421729354866726,
+          0.018369962328339283
+        ]
+      }
+    },
+    "selected_release_delta_bic": null,
+    "selected_takeoff_delta_bic": null
+  },
+  "release_frame_path": "shots/shot_005/release_frame.png",
+  "shot_frame_path": "shots/shot_005/shot_frame.png",
+  "keyframes_path": "shots/shot_005/keyframes.json",
+  "pose_frames": 149,
+  "matched_pose_frames": 149,
+  "timing_seconds": {
+    "pose": 4.805874666999443,
+    "estimation": 0.0051776670006802306,
+    "image_export": 0.15752958299708553
+  }
+}

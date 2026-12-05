@@ -1,0 +1,172 @@
+{
+  "shot_id": 3,
+  "candidate_id": 3,
+  "release": {
+    "clip_frame_id": 63,
+    "clip_timestamp": 2.1021,
+    "source_frame_id": 371,
+    "source_timestamp": 12.379033333333334
+  },
+  "nominal_keyframe": {
+    "clip_frame_id": 56,
+    "clip_timestamp": 1.868533,
+    "source_frame_id": 364,
+    "source_timestamp": 12.145466666666668
+  },
+  "keyframe": {
+    "clip_frame_id": 56,
+    "clip_timestamp": 1.868533,
+    "source_frame_id": 364,
+    "source_timestamp": 12.145466666666668
+  },
+  "ground_contact_point": [
+    390.53260040283203,
+    747.9889526367188
+  ],
+  "release_method": "bbox_change_point",
+  "keyframe_method": "combined_change_point",
+  "point_method": "ankle_x_bbox_y",
+  "release_reliability": "supported",
+  "keyframe_reliability": "supported",
+  "localization_status": "estimated",
+  "raw_release_fit": true,
+  "raw_takeoff_fit": true,
+  "person_observation_gap_s": 0.23356666666666648,
+  "diagnostics": {
+    "bbox_release": {
+      "index": 63,
+      "sse": 0.003000835184547291,
+      "sse_linear": 0.14892598887187675,
+      "delta_bic": 60.711073231257636,
+      "bic_prefers_hinge": true,
+      "pre_slope": 0.0868401468056049,
+      "post_slope": 2.3901484459382543,
+      "observations": 17,
+      "support": [
+        54,
+        70
+      ],
+      "max_observed_gap_s": 0.033366666666667655,
+      "breakpoint_bracket_s": [
+        12.345666666666666,
+        12.4124
+      ],
+      "coefficients": [
+        0.018351252801064432,
+        0.0868401468056049,
+        2.3033082991326492
+      ]
+    },
+    "wrist_release": {
+      "index": 63,
+      "sse": 0.0036227920349921295,
+      "sse_linear": 0.1946502383446469,
+      "delta_bic": 62.060881235008644,
+      "bic_prefers_hinge": true,
+      "pre_slope": 0.03424849840238862,
+      "post_slope": 2.6695777202518545,
+      "observations": 17,
+      "support": [
+        54,
+        70
+      ],
+      "max_observed_gap_s": 0.033366666666667655,
+      "breakpoint_bracket_s": [
+        12.345666666666666,
+        12.4124
+      ],
+      "coefficients": [
+        0.08211877586630378,
+        0.03424849840238862,
+        2.635329221849466
+      ]
+    },
+    "takeoff": {
+      "combined": {
+        "index": 56,
+        "sse": 0.0014350762432573678,
+        "sse_linear": 0.011296082364625145,
+        "delta_bic": 41.18348541220778,
+        "bic_prefers_hinge": true,
+        "pre_slope": -0.07154534250348826,
+        "post_slope": 0.30589097881664623,
+        "observations": 23,
+        "support": [
+          44,
+          66
+        ],
+        "max_observed_gap_s": 0.033366666666667655,
+        "breakpoint_bracket_s": [
+          12.1121,
+          12.178833333333333
+        ],
+        "coefficients": [
+          -2.854369094404277,
+          -0.07154534250348826,
+          0.3774363213201345
+        ]
+      },
+      "bbox": {
+        "index": 57,
+        "sse": 0.0016715008391314711,
+        "sse_linear": 0.01052024579343971,
+        "delta_bic": 36.039343346357555,
+        "bic_prefers_hinge": true,
+        "pre_slope": -0.07133411159106458,
+        "post_slope": 0.2988499523429549,
+        "observations": 23,
+        "support": [
+          44,
+          66
+        ],
+        "max_observed_gap_s": 0.033366666666667655,
+        "breakpoint_bracket_s": [
+          12.145466666666668,
+          12.2122
+        ],
+        "coefficients": [
+          -2.855510089023251,
+          -0.07133411159106458,
+          0.3701840639340195
+        ]
+      },
+      "ankle": {
+        "index": 55,
+        "sse": 0.0015266831918601,
+        "sse_linear": 0.012682871496877385,
+        "delta_bic": 42.423573080272895,
+        "bic_prefers_hinge": true,
+        "pre_slope": -0.07917665328415385,
+        "post_slope": 0.31772860286825877,
+        "observations": 23,
+        "support": [
+          44,
+          66
+        ],
+        "max_observed_gap_s": 0.033366666666667655,
+        "breakpoint_bracket_s": [
+          12.078733333333334,
+          12.145466666666668
+        ],
+        "coefficients": [
+          -2.7530393198869905,
+          -0.07917665328415385,
+          0.3969052561524126
+        ]
+      }
+    },
+    "selected_release_delta_bic": 60.711073231257636,
+    "selected_takeoff_delta_bic": 41.18348541220778
+  },
+  "release_frame_path": "shots/shot_003/release_frame.png",
+  "shot_frame_path": "shots/shot_003/shot_frame.png",
+  "keyframes_path": "shots/shot_003/keyframes.json",
+  "pose_frames": 187,
+  "matched_pose_frames": 187,
+  "timing_seconds": {
+    "pose": 6.229062291997252,
+    "estimation": 0.00738933400134556,
+    "image_export": 0.16440374999365304
+  },
+  "original_shot_id": 3
+}

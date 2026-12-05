@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "status": "completed",
+  "metadata": {
+    "source_video": "session_01-2.mp4",
+    "width": 1920,
+    "height": 1080,
+    "fps": 29.98779525157711,
+    "total_frames": 1688,
+    "duration_seconds": 56.289566666666666,
+    "codec": "h264"
+  },
+  "source_sha256": "fcb5e7e95692a2905bf4c3a31a628a749665a94b4f2cb862b54cd4e068f5f24c",
+  "requested_device": "mps",
+  "reference_frame_id": 0,
+  "model_sha256": {
+    "yolo11m.pt": "d5ffc1a674953a08e11a8d21e022781b1b23a19b730afc309290bd9fb5305b95",
+    "basketball_yolov8.pt": "72c1e7c64cc6054db3dc5429385630f81c2136f5935fed546e6887bfe158d306",
+    "yolo11m-pose.pt": "29b17eaf3a3117cbea906090dbedf9159f7c6a49db58ec8b99ed2dfde1cf6eb2"
+  },
+  "module_sha256": {
+    "video_processor.py": "60c5b1bc24436cd33d4a47b88122d6317a09bd48e51bb573943b5fb2c0674d9d",
+    "object_detector.py": "4e3d3dd695e3ccaa480079814e0883f15e76e5cf108f12e89ac59c550aa3a866",
+    "object_tracker.py": "478b2474ff9386f6a967c7b127d2d129033047a8507a8aaa01ed01fbc1480bc8",
+    "action_recognizer.py": "dd5a541a8306f550366bd7e51e558d789c523cbca80c43dc50fbcf9f379f5ee8",
+    "shot_detector.py": "f5b0cf1148983868a5a0546fd6eca46d2e491e39e1bf1692e6e9fdd2bcc8d601",
+    "shot_extractor.py": "5c44c959bffda2271231d9714dddcf7b1f71b6833e032bb44914614db469c7d0",
+    "shot_frame_estimator.py": "f3ec8e478f03d2c4ef7a94041be8f4e2e8737ce5c7dcb2177a72870588bc712a",
+    "stage1_exporter.py": "bdf8b00be6957a559fa834848c625efd6512b7966779a99f48541b1e93640e56"
+  },
+  "stages": {
+    "object_detection": {
+      "status": "completed",
+      "elapsed_seconds": 149.55007366699283
+    },
+    "object_tracking": {
+      "status": "completed",
+      "elapsed_seconds": 0.17803904099855572
+    },
+    "action_recognition": {
+      "status": "completed",
+      "elapsed_seconds": 143.20590679100133
+    },
+    "shot_detection": {
+      "status": "completed",
+      "elapsed_seconds": 0.010604625000269152
+    },
+    "shot_extraction": {
+      "status": "completed",
+      "elapsed_seconds": 14.67238154199731
+    },
+    "keyframe_estimation": {
+      "status": "completed",
+      "elapsed_seconds": 32.32608749999781
+    },
+    "stage1_export": {
+      "status": "completed",
+      "elapsed_seconds": 0.5683957079891115
+    }
+  },
+  "resolved_device": "mps",
+  "summary": {
+    "shots": 7,
+    "localized": 7,
+    "uncertain": 1,
+    "unavailable": 0
+  },
+  "stage1_manifest": "stage1_output/stage1_manifest.json",
+  "elapsed_seconds": 341.3832962919987
+}

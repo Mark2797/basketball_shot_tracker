@@ -1,0 +1,7 @@
+session,shots,localized,uncertain,unavailable,estimated,before_nms,suppressed,assets,validation,raw_sha256,run_status,runtime_s
+session_01,14,14,0,0,14,14,0,71,passed,matched,completed,724.902396000005
+session_01-2,7,7,1,0,6,7,0,36,passed,matched,completed,347.55534458400507
+session_02,14,14,2,0,12,17,3,71,passed,matched,completed,811.5264812920068
+session_02-2,12,12,1,0,11,13,1,61,passed,matched,completed,705.7983526249882
+session_03,31,31,4,0,27,31,0,156,passed,matched,completed,1545.0231132920017
+session_03-2,10,10,3,0,7,10,0,51,passed,matched,completed,572.6650419590005

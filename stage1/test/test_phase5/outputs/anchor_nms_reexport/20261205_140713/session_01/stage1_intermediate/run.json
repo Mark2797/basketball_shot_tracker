@@ -1,0 +1,25 @@
+{
+  "status": "completed",
+  "mode": "cached_phase5c_5d_reexport",
+  "metadata": {
+    "source_video": "session_01.mp4",
+    "width": 1920,
+    "height": 1080,
+    "fps": 29.97850565723869,
+    "total_frames": 3537,
+    "duration_seconds": 117.98453333333333,
+    "codec": "h264"
+  },
+  "source_sha256": "1f3bd6c8bf2448b0146c4e0267435a8e0e14e443ee27ca71462cc1e718447322",
+  "original_run_sha256": "c56231817d70a85a6f571cae8687549fd84e04aa2ae69ed65cc3142f2cf57852",
+  "original_manifest_sha256": "204ac8adc24532df03992e017118e5871cfd8d91fc3a8d3374c6e8ab8a926713",
+  "source_cache_root": "/Users/mengtautsai/Documents/GitHub/basketball_shot_tracker/outputs/session_01/stage1_intermediate",
+  "summary": {
+    "shots": 14,
+    "localized": 14,
+    "uncertain": 0,
+    "unavailable": 0
+  },
+  "elapsed_seconds": 0.8418935829977272,
+  "baseline_runtime_seconds": 764.4812516660022
+}

@@ -409,8 +409,8 @@ def verification_evidence(candidate, times, person, hoop, cfg):
 class ShotDetector:
     """Detect and fuse shot candidates; retain every fused candidate for Stage 2."""
     def __init__(self, shooting_threshold=.67, geometry_distance_threshold=.030,
-                 geometry_max_gap_seconds=.75, max_action_gap_seconds=.75,
-                 max_merged_support_seconds=6., association_margin=.50,
+                 geometry_max_gap_seconds=1.0, max_action_gap_seconds=.75,
+                 max_merged_support_seconds=6., association_margin=.75,
                  geometry_pre_seconds=3., geometry_post_seconds=2., action_padding_seconds=.50,
                  near_person_threshold=.10, separation_threshold=.15,
                  min_separation_seconds=.20, evidence_max_gap_seconds=.15,

@@ -1,0 +1,112 @@
+{
+  "algorithm": "dual_anchor_nms",
+  "enabled": true,
+  "anchor": "dual",
+  "minimum_shot_interval_s": 1.0,
+  "policy": "supported_suppresses_fallback",
+  "require_shared_clip": true,
+  "clip_merging": false,
+  "original_count": 13,
+  "retained_count": 12,
+  "suppressed_count": 1,
+  "retained": [
+    {
+      "original_shot_id": 1,
+      "candidate_id": 1,
+      "shot_id": 1
+    },
+    {
+      "original_shot_id": 2,
+      "candidate_id": 2,
+      "shot_id": 2
+    },
+    {
+      "original_shot_id": 3,
+      "candidate_id": 3,
+      "shot_id": 3
+    },
+    {
+      "original_shot_id": 4,
+      "candidate_id": 4,
+      "shot_id": 4
+    },
+    {
+      "original_shot_id": 5,
+      "candidate_id": 5,
+      "shot_id": 5
+    },
+    {
+      "original_shot_id": 7,
+      "candidate_id": 7,
+      "shot_id": 6
+    },
+    {
+      "original_shot_id": 8,
+      "candidate_id": 8,
+      "shot_id": 7
+    },
+    {
+      "original_shot_id": 9,
+      "candidate_id": 9,
+      "shot_id": 8
+    },
+    {
+      "original_shot_id": 10,
+      "candidate_id": 10,
+      "shot_id": 9
+    },
+    {
+      "original_shot_id": 11,
+      "candidate_id": 11,
+      "shot_id": 10
+    },
+    {
+      "original_shot_id": 12,
+      "candidate_id": 12,
+      "shot_id": 11
+    },
+    {
+      "original_shot_id": 13,
+      "candidate_id": 13,
+      "shot_id": 12
+    }
+  ],
+  "suppressed": [
+    {
+      "shot_id": 6,
+      "kept_shot_id": 7,
+      "candidate_id": 6,
+      "kept_candidate_id": 7,
+      "anchor": "dual",
+      "interval_s": 1.0,
+      "policy": "supported_suppresses_fallback",
+      "trigger_anchor": "release",
+      "eligible_anchors": "release;keyframe",
+      "anchor_gap_s": 0.0,
+      "release_gap_s": 0.0,
+      "keyframe_gap_s": 0.0,
+      "kept_anchor_supported": true,
+      "removed_anchor_supported": true,
+      "kept_anchor_time": 44.91153333333333,
+      "removed_anchor_time": 44.91153333333333,
+      "kept_release_supported": true,
+      "removed_release_supported": true,
+      "kept_takeoff_supported": true,
+      "removed_takeoff_supported": true,
+      "kept_release_method": "bbox_change_point",
+      "removed_release_method": "bbox_change_point",
+      "kept_keyframe_method": "combined_change_point",
+      "removed_keyframe_method": "combined_change_point",
+      "kept_source": "geometry_only",
+      "removed_source": "action_only",
+      "kept_clip_start": 43.91353333333333,
+      "kept_clip_end": 48.91353333333333,
+      "removed_clip_start": 42.5,
+      "removed_clip_end": 45.75,
+      "clip_union_start": 42.5,
+      "clip_union_end": 48.91353333333333,
+      "reason": "supported_anchor_within_interval_and_shared_clip",
+      "kept_exported_shot_id": 6
+    }
+  ]
+}
