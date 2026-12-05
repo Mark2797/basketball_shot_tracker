@@ -36,24 +36,33 @@ def frame_timing(tracked):
     times = np.asarray([f['timestamp'] for f in frames], dtype=float)
     if (not len(ids) or not np.array_equal(ids, np.arange(len(ids)))
             or not np.isfinite(times).all() or abs(times[0]) > 1e-6
-            or np.any(np.diff(times) <= 0)):
+            or np.any(np.diff(times) < 0)):
         raise ValueError('Expected a complete, ordered, source-relative frame timeline')
     if tracked.get('start_time', 0) != 0 or tracked.get('end_time') is not None:
         raise ValueError('Phase 4 expects a full-video tracking cache')
-    count = tracked['metadata'].get('total_frames')
-    if count and count != len(ids):
-        raise ValueError('Tracking frame count does not match metadata')
+    # Container-reported frame counts can be absent or inaccurate (e.g. VFR).
+    # Use the complete sequentially decoded tracking timeline, not that hint.
     return ids, times
 
 
 def create_windows(tracked, window_seconds=2.0, stride_seconds=0.25, num_frames=16):
-    """Reproduce notebook midpoint sampling and the final end-aligned window."""
+    """Keep the validated sampler; fall back to real frames for sparse timing.
+
+    Every scored window has 16 samples by default. On irregular timing, choose
+    distinct in-window frames when possible, otherwise repeat genuine frames.
+    No synthetic motion is generated. A window with insufficient temporal
+    evidence is explicitly unavailable; it must not suppress geometry events.
+    """
     ids, timestamps = frame_timing(tracked)
-    if window_seconds <= 0 or stride_seconds <= 0 or num_frames <= 0:
+    if (not np.isfinite([window_seconds, stride_seconds]).all()
+            or window_seconds <= 0 or stride_seconds <= 0
+            or not isinstance(num_frames, int) or num_frames <= 0):
         raise ValueError('Window, stride and frame count must be positive')
     last_start = float(timestamps[-1]) - window_seconds
     if last_start < 0:
-        raise ValueError('Video is shorter than window duration')
+        # Do not silently shorten the pretrained model's temporal context.
+        # The caller may still obtain geometry-only candidates.
+        return []
     starts = np.arange(0., last_start + 1e-9, stride_seconds)
     if last_start - starts[-1] > 1e-6:
         starts = np.append(starts, last_start)
@@ -62,40 +71,76 @@ def create_windows(tracked, window_seconds=2.0, stride_seconds=0.25, num_frames=
         end = start + window_seconds
         targets = start + (np.arange(num_frames) + .5) * window_seconds / num_frames
         indices = np.searchsorted(timestamps, targets, side='left')
-        if np.any(indices >= len(ids)):
-            raise ValueError('Sampling target outside video')
+        # Preserve the exact development-video sampling whenever valid.
+        if (np.all(indices < len(ids)) and len(np.unique(indices)) == num_frames
+                and np.all(timestamps[indices] < end)):
+            mode = 'midpoint_ceiling'
+        else:
+            lo = int(np.searchsorted(timestamps, start, side='left'))
+            hi = int(np.searchsorted(timestamps, end, side='left'))
+            available = timestamps[lo:hi]
+            if len(np.unique(available)) < min(2, num_frames):
+                indices = np.empty(0, dtype=int)
+                mode = 'unavailable'
+            else:
+                right = np.clip(np.searchsorted(available, targets, side='left'), 0, len(available)-1)
+                left = np.maximum(right-1, 0)
+                nearest = np.where(abs(available[left]-targets) <= abs(available[right]-targets), left, right)
+                if len(available) >= num_frames:
+                    # Monotone constrained nearest sampling: reserve enough
+                    # observations for the remaining bins, ensuring distinct IDs.
+                    previous = -1
+                    chosen = []
+                    for j, k in enumerate(nearest):
+                        k = int(np.clip(k, previous+1, len(available)-(num_frames-j)))
+                        chosen.append(k)
+                        previous = k
+                    indices = lo + np.asarray(chosen, dtype=int)
+                    mode = 'nearest_distinct'
+                else:
+                    indices = lo + nearest
+                    mode = 'nearest_repeated'
+        if num_frames > 1 and len(np.unique(timestamps[indices])) < 2:
+            indices = np.empty(0, dtype=int)
+            mode = 'unavailable'
         selected_ids, selected_times = ids[indices], timestamps[indices]
-        if len(np.unique(selected_ids)) != num_frames or np.any(selected_times >= end):
-            raise ValueError(f'Insufficient distinct frames for window {i}')
         windows.append(dict(window_id=i, start_time=float(start), end_time=float(end),
                             center_time=float((start+end)/2), frame_ids=selected_ids.tolist(),
-                            timestamps=selected_times.tolist()))
+                            timestamps=selected_times.tolist(), sampling_mode=mode,
+                            unique_frame_count=int(len(np.unique(selected_ids)))))
     return windows
 
 
 def iter_sampled_windows(video, windows):
-    """Decode selected windows once, retaining only the needed RGB frames."""
+    """Decode once; retain requested RGB frames until their final use.
+
+    This also supports repeated frame IDs and irregular sampling, where a later
+    window may request an earlier frame than the preceding window's first ID.
+    """
     required = {fid: t for w in windows for fid, t in zip(w['frame_ids'], w['timestamps'])}
+    last_use = {fid: i for i, w in enumerate(windows) for fid in w['frame_ids']}
     buffer = {}
     last = -1
     with closing(video.frames()) as decoder:
-        for window in windows:
+        for i, window in enumerate(windows):
             ids = window['frame_ids']
-            for fid in list(buffer):
-                if fid < ids[0]:
-                    del buffer[fid]
-            while last < ids[-1]:
+            if not ids:
+                continue
+            while last < max(ids):
                 sample = next(decoder, None)
                 if sample is None:
                     raise ValueError('Video ended before the last sampled frame')
                 last = sample['frame_id']
-                if last in required and last >= ids[0]:
+                if last in required:
                     if not np.isclose(sample['timestamp'], required[last], rtol=0, atol=1e-6):
                         raise ValueError(f'Frame timestamp mismatch: {last}')
                     buffer[last] = np.ascontiguousarray(sample['image'][..., ::-1])
             if not all(fid in buffer for fid in ids):
                 raise ValueError(f"Missing frames for window {window['window_id']}")
             yield window, np.stack([buffer[fid] for fid in ids])
+            for fid in set(ids):
+                if last_use[fid] == i:
+                    del buffer[fid]
 
 
 def dynamic_forward(model, x):
@@ -193,21 +238,19 @@ class ActionRecognizer:
                                 inference_time=elapsed / len(clips)))
         return results
 
-    def process_video(self, video, tracked, skip_window_ids=None, progress_every=50):
+    def process_video(self, video, tracked, progress_every=50):
         """Score full-video windows using tracking timestamps only.
 
         `video` is the existing VideoProcessor. `tracked` supplies timing, not
-        person/ball/hoop observations. Optional skipped IDs must be explicitly
-        supplied by the caller; skipped windows keep null scores, not zeros.
+        person/ball/hoop observations. Score every available window; unavailable
+        windows retain null scores, not zeros.
         """
         if video.get_metadata() != tracked['metadata']:
             raise ValueError('Video and tracking metadata do not match')
         windows = create_windows(tracked)
-        skip = set(skip_window_ids or [])
-        if not skip.issubset({w['window_id'] for w in windows}):
-            raise ValueError('Unknown skipped window ID')
-        results = [{**w, 'status': 'skipped' if w['window_id'] in skip else 'pending', 'MViTv2-S': None} for w in windows]
-        selected = [w for w in windows if w['window_id'] not in skip]
+        results = [{**w, 'status': ('unavailable' if not w['frame_ids'] else
+                    'pending'), 'MViTv2-S': None} for w in windows]
+        selected = [w for w, result in zip(windows, results) if result['status'] == 'pending']
         start = time.perf_counter()
         if selected:
             self.load_model()
@@ -236,8 +279,14 @@ class ActionRecognizer:
         return dict(metadata=tracked['metadata'], configuration=dict(model='MViTv2-S', weights='KINETICS400_V1',
                     input_mode='full-rect-160x288', height=160, width=288, num_frames=16, window_seconds=2.,
                     stride_seconds=.25, letterbox_fill=128, batch_size=self.batch_size, device=self.device,
-                    selective_inference=bool(skip)), summary=dict(total_windows=len(windows), inferred_windows=completed,
-                    skipped_windows=len(skip), runtime_seconds=time.perf_counter()-start), windows=results)
+                    sampling_policy='midpoint_ceiling_with_in_window_fallback'), summary=dict(total_windows=len(windows), inferred_windows=completed,
+                    unavailable_windows=sum(w['status']=='unavailable' for w in results),
+                    repeated_sampling_windows=sum(w['sampling_mode']=='nearest_repeated' for w in results),
+                    decoded_frame_count=len(tracked['frames']),
+                    reported_frame_count_matches=(tracked['metadata']['total_frames']==len(tracked['frames'])
+                        if tracked['metadata'].get('total_frames') else None),
+                    action_unavailable_reason='video_shorter_than_window' if not windows else None,
+                    runtime_seconds=time.perf_counter()-start), windows=results)
 
     save_cache = staticmethod(save_cache)
     load_cache = staticmethod(load_cache)

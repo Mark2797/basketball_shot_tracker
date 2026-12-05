@@ -6,6 +6,7 @@ first decoded frame. Images are yielded as BGR arrays for downstream inference.
 """
 
 
+import math
 from pathlib import Path
 
 import av
@@ -45,7 +46,11 @@ class VideoProcessor:
 
         with av.open(str(self.video_path)) as container:
             # Use the first video stream; audio and other streams are not processed.
+            if not container.streams.video:
+                raise ValueError("Input has no video stream")
             stream = container.streams.video[0]
+            if stream.width <= 0 or stream.height <= 0:
+                raise ValueError("Invalid source video dimensions")
 
             return {
                 "source_video": self.video_path.name,
@@ -78,27 +83,34 @@ class VideoProcessor:
 
         Raises:
             ValueError: If the interval is invalid or a decoded frame has no
-                timestamp.
+                timestamp, timestamps decrease, or decoded dimensions change.
 
         Decoding starts at the beginning, even for a later start_time, to keep
         frame IDs and the timestamp origin consistent across intervals.
         """
 
-        if start_time < 0:
+        if not math.isfinite(start_time) or start_time < 0:
             raise ValueError("start_time must be non-negative")
 
-        if end_time is not None and end_time <= start_time:
+        if end_time is not None and (not math.isfinite(end_time) or end_time <= start_time):
             raise ValueError("end_time must exceed start_time")
 
         with av.open(str(self.video_path)) as container:
+            if not container.streams.video:
+                raise ValueError("Input has no video stream")
+            stream = container.streams.video[0]
+            expected_size = (stream.width, stream.height)
+            if min(expected_size) <= 0:
+                raise ValueError("Invalid source video dimensions")
             first_timestamp = None
+            previous_timestamp = None
 
             for frame_id, frame in enumerate(
                 container.decode(video=0)
             ):
-                if frame.time is None:
+                if frame.time is None or not math.isfinite(frame.time):
                     raise ValueError(
-                        f"Missing timestamp at frame {frame_id}"
+                        f"Missing or invalid timestamp at frame {frame_id}"
                     )
 
                 # Use presentation timestamps rather than frame_id / FPS to preserve
@@ -107,6 +119,14 @@ class VideoProcessor:
                     first_timestamp = frame.time
 
                 timestamp = frame.time - first_timestamp
+                if previous_timestamp is not None and timestamp < previous_timestamp:
+                    raise ValueError(f"Non-monotonic timestamp at frame {frame_id}")
+                previous_timestamp = timestamp
+                # A source may have any fixed resolution, but all downstream
+                # caches share one pixel coordinate system per video segment.
+                if (frame.width, frame.height) != expected_size:
+                    raise ValueError(f"Changing frame dimensions at frame {frame_id}; "
+                                     "use a fixed-resolution segment or preprocess it")
 
                 # Filter after enumeration so a time window never renumbers frames.
                 if timestamp < start_time:

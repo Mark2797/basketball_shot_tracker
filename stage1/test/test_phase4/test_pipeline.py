@@ -292,7 +292,9 @@ def compare_reference(timeline, result, reference):
     ref = reference['normal']['candidates']
     ignore = {'verification', 'action_peak_score'}
     # All other fields must be identical, including raw and grouped action IDs.
-    structural_match = [{k:v for k,v in c.items() if k not in ignore} for c in candidates] == [{k:v for k,v in c.items() if k not in ignore} for c in ref]
+    structural_match = len(candidates) == len(ref) and all(
+        all(k in actual and actual[k] == v for k, v in expected.items() if k not in ignore)
+        for actual, expected in zip(candidates, ref))
     peak_match = len(candidates)==len(ref) and all(
         a['action_peak_score'] is None and b['action_peak_score'] is None or
         a['action_peak_score'] is not None and b['action_peak_score'] is not None and
@@ -309,7 +311,6 @@ def main():
     parser.add_argument('--tracking', required=True, type=Path, help='Existing full-video tracked_detections.json')
     parser.add_argument('--device', default=None, help='mps, cuda, cpu; default auto')
     parser.add_argument('--batch-size', type=int, default=1)
-    parser.add_argument('--selective', action='store_true', help='Opt in; default exhaustive')
     parser.add_argument('--action-cache', type=Path, help='Reuse a previously generated module action_timeline.json')
     parser.add_argument('--reference', type=Path, help='Optional prior full_batch_validation.json for regression')
     parser.add_argument('--replay-reference', action='store_true', help='Use reference scores instead of model inference')
@@ -319,13 +320,11 @@ def main():
         parser.error('--replay-reference requires --reference')
     if args.replay_reference and args.action_cache:
         parser.error('Choose only one source of cached scores')
-    if args.selective and (args.reference or args.action_cache):
-        parser.error('Use fresh exhaustive inference for reference comparison; selective replay is not supported here')
     tracked = load_cache(args.tracking)
     if tracked['metadata']['source_video'] != Path(args.video).name:
         raise ValueError('Tracking source video mismatch')
     windows = create_windows(tracked)
-    detector = ShotDetector(selective_inference=args.selective)
+    detector = ShotDetector()
     reference = load_cache(args.reference) if args.reference else None
     if reference:
         digest = hashlib.sha256(args.tracking.read_bytes()).hexdigest()
@@ -348,7 +347,7 @@ def main():
         from stage1.video_processor import VideoProcessor
         video = VideoProcessor(ROOT/'data/raw'/args.video)
         recognizer = ActionRecognizer(device=args.device, batch_size=args.batch_size)
-        timeline = recognizer.process_video(video, tracked, skip_window_ids=detector.skip_window_ids(tracked))
+        timeline = recognizer.process_video(video, tracked)
         mode = 'fresh_inference'
     result = detector.process_detections(tracked, timeline)
     save_cache(timeline, out/'action_timeline.json')

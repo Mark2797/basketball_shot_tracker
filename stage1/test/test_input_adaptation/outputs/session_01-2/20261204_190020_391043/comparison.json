@@ -1,0 +1,930 @@
+{
+  "source": "/Users/mengtautsai/Documents/GitHub/basketball_shot_tracker/data/raw/session_01-2.mp4",
+  "source_sha256": "fcb5e7e95692a2905bf4c3a31a628a749665a94b4f2cb862b54cd4e068f5f24c",
+  "mode": "fresh_inference",
+  "ffmpeg_version": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "cases": {
+    "original": {
+      "case": "original",
+      "description": "Original input; no re-encoding",
+      "conversion": {
+        "command": null,
+        "seconds": 0.0
+      },
+      "video_sha256": "fcb5e7e95692a2905bf4c3a31a628a749665a94b4f2cb862b54cd4e068f5f24c",
+      "video_bytes": 74964676,
+      "stream": {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "profile": "Main",
+        "level": 42,
+        "codec_type": "video",
+        "codec_tag_string": "avc1",
+        "codec_tag": "0x31637661",
+        "mime_codec_string": "avc1.4d042a",
+        "width": 1920,
+        "height": 1080,
+        "coded_width": 1920,
+        "coded_height": 1080,
+        "has_b_frames": 0,
+        "sample_aspect_ratio": "1:1",
+        "display_aspect_ratio": "16:9",
+        "pix_fmt": "yuv420p",
+        "color_range": "tv",
+        "color_space": "bt709",
+        "color_transfer": "bt709",
+        "color_primaries": "bt709",
+        "chroma_location": "left",
+        "field_order": "progressive",
+        "is_avc": "true",
+        "nal_length_size": "4",
+        "id": "0x1",
+        "r_frame_rate": "30000/1001",
+        "avg_frame_rate": "50640000/1688687",
+        "time_base": "1/30000",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 1688687,
+        "duration": "56.289567",
+        "bit_rate": "10327441",
+        "bits_per_raw_sample": "8",
+        "nb_frames": "1688",
+        "extradata_size": 30,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "VideoHandler"
+        }
+      },
+      "metadata": {
+        "source_video": "session_01-2.mp4",
+        "width": 1920,
+        "height": 1080,
+        "fps": 29.98779525157711,
+        "total_frames": 1688,
+        "duration_seconds": 56.289566666666666,
+        "codec": "h264"
+      },
+      "timing": {
+        "decoded_frames": 1688,
+        "first_timestamp": 0.0,
+        "last_timestamp": 56.289566666666666,
+        "effective_fps": 29.97002997002997,
+        "min_dt": 0.033366666666662326,
+        "median_dt": 0.03336666666666588,
+        "max_dt": 0.033366666666672984,
+        "distinct_dt_microseconds": 1,
+        "duplicate_timestamps": 0
+      },
+      "observations": {
+        "counts": {
+          "raw_person": 1451,
+          "raw_ball": 1176,
+          "raw_hoop": 1685,
+          "tracked_person": 1451,
+          "tracked_ball": 1169,
+          "tracked_hoop": 1688
+        },
+        "fractions": {
+          "raw_person": 0.8595971563981043,
+          "raw_ball": 0.6966824644549763,
+          "raw_hoop": 0.9982227488151659,
+          "tracked_person": 0.8595971563981043,
+          "tracked_ball": 0.6925355450236966,
+          "tracked_hoop": 1.0
+        },
+        "ball_statuses": {
+          "initialized": 12,
+          "tracked": 1157,
+          "missing": 512,
+          "rejected": 7
+        },
+        "hoop_statuses": {
+          "smoothed": 1685,
+          "fallback": 3
+        }
+      },
+      "action": {
+        "total_windows": 219,
+        "inferred_windows": 219,
+        "unavailable_windows": 0,
+        "repeated_sampling_windows": 0,
+        "decoded_frame_count": 1688,
+        "reported_frame_count_matches": true,
+        "action_unavailable_reason": null,
+        "runtime_seconds": 140.45651383399672
+      },
+      "sampling_modes": {
+        "midpoint_ceiling": 219
+      },
+      "shot_summary": {
+        "geometry_events": 7,
+        "action_events": 10,
+        "grouped_action_events": 6,
+        "candidates": 7,
+        "action_partitions": 6,
+        "deduplicated_fragments": 0,
+        "uncertain_candidates": 0,
+        "both": 6,
+        "geometry_only": 1,
+        "action_only": 0,
+        "unavailable_action_windows": 0,
+        "missing_action_windows": 0,
+        "total_clip_seconds": 36.336666666666666
+      },
+      "detection_configuration": {
+        "person_imgsz": 640,
+        "basketball_imgsz": 1920,
+        "person_conf": 0.5,
+        "ball_conf": 0.15,
+        "hoop_conf": 0.5,
+        "roi_model": "YOLO11m",
+        "roi_imgsz": 640,
+        "roi_conf": 0.15
+      },
+      "tracking_configuration": {
+        "hoop_smooth_seconds": 0.16666666666666666,
+        "hoop_max_missing_seconds": 0.16666666666666666,
+        "hoop_max_distance": 60.0,
+        "hoop_max_normalized_distance": 0.027236735535142165,
+        "hoop_distance_reference_diagonal": 2202.9071700822983,
+        "hoop_distance_normalization": "image_diagonal",
+        "ball_duplicate_iou": 0.5,
+        "ball_duplicate_normalized_distance": 0.4,
+        "ball_duplicate_size_similarity": 0.6,
+        "ball_measurement_std": 0.003,
+        "ball_accel_noise": 1.0,
+        "ball_initial_velocity_std": 0.8,
+        "ball_gate_d2": 11.83,
+        "ball_max_missing_seconds": 0.3333333333333333,
+        "ball_association": "source_first_kalman",
+        "ball_coordinate_normalization": "image_diagonal",
+        "hoop_max_distance_pixels": 60.0
+      },
+      "action_configuration": {
+        "model": "MViTv2-S",
+        "weights": "KINETICS400_V1",
+        "input_mode": "full-rect-160x288",
+        "height": 160,
+        "width": 288,
+        "num_frames": 16,
+        "window_seconds": 2.0,
+        "stride_seconds": 0.25,
+        "letterbox_fill": 128,
+        "batch_size": 1,
+        "device": "mps",
+        "sampling_policy": "midpoint_ceiling_with_in_window_fallback"
+      },
+      "shot_configuration": {
+        "shooting_threshold": 0.67,
+        "geometry_distance_threshold": 0.03,
+        "geometry_max_gap_seconds": 0.75,
+        "max_action_gap_seconds": 0.75,
+        "max_merged_support_seconds": 6.0,
+        "association_margin": 0.5,
+        "geometry_pre_seconds": 3.0,
+        "geometry_post_seconds": 2.0,
+        "action_padding_seconds": 0.5,
+        "near_person_threshold": 0.1,
+        "separation_threshold": 0.15,
+        "min_separation_seconds": 0.2,
+        "evidence_max_gap_seconds": 0.15,
+        "transition_lookback_seconds": 1.0
+      },
+      "runtime_seconds": {
+        "detector_load": 0.36794279199966695,
+        "detection": 141.32828454200353,
+        "tracking": 0.06622829199477565,
+        "action": 140.52822041699983,
+        "fusion": 0.010059416999865789,
+        "total": 282.30073545999767
+      },
+      "evaluation": {
+        "strict": {
+          "predicted_count": 7,
+          "ground_truth_count": 7,
+          "count_error": 0,
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "f2": 1.0,
+          "duplicate_fp": 0,
+          "outside_fp": 0,
+          "events": [
+            {
+              "source": "both",
+              "peak_time": 3.3366666666666664,
+              "geometry_event_id": 1,
+              "closest_timestamp": 3.3366666666666664,
+              "closest_frame_id": 100,
+              "minimum_distance": 0.011607171051084749,
+              "action_event_ids": [
+                1
+              ],
+              "action_peak_times": [
+                2.75
+              ],
+              "action_peak_score": 0.7181293368339539,
+              "association_options": [],
+              "clip_start_time": 0.0,
+              "clip_end_time": 5.336666666666666,
+              "event_id": 1,
+              "clip_duration": 5.336666666666666,
+              "original_action_event_ids": [
+                1,
+                2
+              ],
+              "verification": {
+                "status": "supported",
+                "time_coverage": 0.8065521549031855,
+                "longest_observation_gap": 0.6339666666666668,
+                "max_separation": 3.2465827441922674,
+                "longest_separation_seconds": 1.9686333333333335,
+                "observed_near_to_far": true,
+                "minimum_hoop_distance": 0.011607171051084749
+              },
+              "action_partition_ids": [
+                1
+              ],
+              "status": "TP",
+              "matched_shot_id": 1,
+              "fp_type": null
+            },
+            {
+              "source": "both",
+              "peak_time": 9.4094,
+              "geometry_event_id": 2,
+              "closest_timestamp": 9.4094,
+              "closest_frame_id": 282,
+              "minimum_distance": 0.022265135665994095,
+              "action_event_ids": [
+                2
+              ],
+              "action_peak_times": [
+                9.25
+              ],
+              "action_peak_score": 0.7259026169776917,
+              "association_options": [],
+              "clip_start_time": 6.4094,
+              "clip_end_time": 11.4094,
+              "event_id": 2,
+              "clip_duration": 5.0,
+              "original_action_event_ids": [
+                3
+              ],
+              "verification": {
+                "status": "supported",
+                "time_coverage": 0.8541866666666665,
+                "longest_observation_gap": 0.3336666666666659,
+                "max_separation": 2.439547480406602,
+                "longest_separation_seconds": 1.1011000000000006,
+                "observed_near_to_far": true,
+                "minimum_hoop_distance": 0.022265135665994095
+              },
+              "action_partition_ids": [
+                2
+              ],
+              "status": "TP",
+              "matched_shot_id": 2,
+              "fp_type": null
+            },
+            {
+              "source": "both",
+              "peak_time": 14.1141,
+              "geometry_event_id": 3,
+              "closest_timestamp": 14.1141,
+              "closest_frame_id": 423,
+              "minimum_distance": 0.02644986631567476,
+              "action_event_ids": [
+                3
+              ],
+              "action_peak_times": [
+                14.25
+              ],
+              "action_peak_score": 0.6887953281402588,
+              "association_options": [],
+              "clip_start_time": 11.1141,
+              "clip_end_time": 16.1141,
+              "event_id": 3,
+              "clip_duration": 5.0,
+              "original_action_event_ids": [
+                4
+              ],
+              "verification": {
+                "status": "supported",
+                "time_coverage": 0.8541866666666668,
+                "longest_observation_gap": 0.2002000000000006,
+                "max_separation": 0.8977691697668505,
+                "longest_separation_seconds": 2.369033333333334,
+                "observed_near_to_far": true,
+                "minimum_hoop_distance": 0.02644986631567476
+              },
+              "action_partition_ids": [
+                3
+              ],
+              "status": "TP",
+              "matched_shot_id": 3,
+              "fp_type": null
+            },
+            {
+              "source": "both",
+              "peak_time": 24.090733333333333,
+              "geometry_event_id": 4,
+              "closest_timestamp": 24.090733333333333,
+              "closest_frame_id": 722,
+              "minimum_distance": 0.015503243890958118,
+              "action_event_ids": [
+                4
+              ],
+              "action_peak_times": [
+                24.0
+              ],
+              "action_peak_score": 0.7343906164169312,
+              "association_options": [],
+              "clip_start_time": 21.0,
+              "clip_end_time": 26.5,
+              "event_id": 4,
+              "clip_duration": 5.5,
+              "original_action_event_ids": [
+                5,
+                6
+              ],
+              "verification": {
+                "status": "supported",
+                "time_coverage": 0.6066666666666659,
+                "longest_observation_gap": 1.055366666666668,
+                "max_separation": 6.870451319528588,
+                "longest_separation_seconds": 1.2679333333333318,
+                "observed_near_to_far": false,
+                "minimum_hoop_distance": 0.015503243890958118
+              },
+              "action_partition_ids": [
+                4
+              ],
+              "status": "TP",
+              "matched_shot_id": 4,
+              "fp_type": null
+            },
+            {
+              "source": "geometry_only",
+              "peak_time": 37.370666666666665,
+              "geometry_event_id": 5,
+              "closest_timestamp": 37.370666666666665,
+              "closest_frame_id": 1120,
+              "minimum_distance": 0.015383954245299526,
+              "action_event_ids": [],
+              "action_peak_times": [],
+              "action_peak_score": null,
+              "association_options": [],
+              "clip_start_time": 34.370666666666665,
+              "clip_end_time": 39.370666666666665,
+              "event_id": 5,
+              "clip_duration": 5.0,
+              "original_action_event_ids": [],
+              "verification": {
+                "status": "supported",
+                "time_coverage": 0.6272933333333327,
+                "longest_observation_gap": 0.7006999999999977,
+                "max_separation": 0.9425308580047463,
+                "longest_separation_seconds": 0.5005000000000024,
+                "observed_near_to_far": true,
+                "minimum_hoop_distance": 0.015383954245299526
+              },
+              "action_partition_ids": [],
+              "status": "TP",
+              "matched_shot_id": 5,
+              "fp_type": null
+            },
+            {
+              "source": "both",
+              "peak_time": 44.97826666666667,
+              "geometry_event_id": 6,
+              "closest_timestamp": 44.97826666666667,
+              "closest_frame_id": 1348,
+              "minimum_distance": 0.014864742795785075,
+              "action_event_ids": [
+                5
+              ],
+              "action_peak_times": [
+                44.0
+              ],
+              "action_peak_score": 0.7304601073265076,
+              "association_options": [],
+              "clip_start_time": 41.97826666666667,
+              "clip_end_time": 46.97826666666667,
+              "event_id": 6,
+              "clip_duration": 5.0,
+              "original_action_event_ids": [
+                7,
+                8
+              ],
+              "verification": {
+                "status": "supported",
+                "time_coverage": 0.7941266666666678,
+                "longest_observation_gap": 0.4337666666666635,
+                "max_separation": 1.503202829707016,
+                "longest_separation_seconds": 0.8341666666666683,
+                "observed_near_to_far": true,
+                "minimum_hoop_distance": 0.014864742795785075
+              },
+              "action_partition_ids": [
+                5
+              ],
+              "status": "TP",
+              "matched_shot_id": 6,
+              "fp_type": null
+            },
+            {
+              "source": "both",
+              "peak_time": 52.11873333333333,
+              "geometry_event_id": 7,
+              "closest_timestamp": 52.11873333333333,
+              "closest_frame_id": 1562,
+              "minimum_distance": 0.016912052013824428,
+              "action_event_ids": [
+                6
+              ],
+              "action_peak_times": [
+                50.25
+              ],
+              "action_peak_score": 0.835720419883728,
+              "association_options": [],
+              "clip_start_time": 48.75,
+              "clip_end_time": 54.25,
+              "event_id": 7,
+              "clip_duration": 5.5,
+              "original_action_event_ids": [
+                9,
+                10
+              ],
+              "verification": {
+                "status": "supported",
+                "time_coverage": 0.8372000000000022,
+                "longest_observation_gap": 0.23356666666666115,
+                "max_separation": 1.8206526055694798,
+                "longest_separation_seconds": 1.5682333333333318,
+                "observed_near_to_far": true,
+                "minimum_hoop_distance": 0.016912052013824428
+              },
+              "action_partition_ids": [
+                6
+              ],
+              "status": "TP",
+              "matched_shot_id": 7,
+              "fp_type": null
+            }
+          ],
+          "missed_shots": []
+        },
+        "tolerant": {
+          "predicted_count": 7,
+          "ground_truth_count": 7,
+          "count_error": 0,
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "f2": 1.0,
+          "duplicate_fp": 0,
+          "outside_fp": 0,
+          "events": [
+            {
+              "source": "both",
+              "peak_time": 3.3366666666666664,
+              "geometry_event_id": 1,
+              "closest_timestamp": 3.3366666666666664,
+              "closest_frame_id": 100,
+              "minimum_distance": 0.011607171051084749,
+              "action_event_ids": [
+                1
+              ],
+              "action_peak_times": [
+                2.75
+              ],
+              "action_peak_score": 0.7181293368339539,
+              "association_options": [],
+              "clip_start_time": 0.0,
+              "clip_end_time": 5.336666666666666,
+              "event_id": 1,
+              "clip_duration": 5.336666666666666,
+              "original_action_event_ids": [
+                1,
+                2
+              ],
+              "verification": {
+                "status": "supported",
+                "time_coverage": 0.8065521549031855,
+                "longest_observation_gap": 0.6339666666666668,
+                "max_separation": 3.2465827441922674,
+                "longest_separation_seconds": 1.9686333333333335,
+                "observed_near_to_far": true,
+                "minimum_hoop_distance": 0.011607171051084749
+              },
+              "action_partition_ids": [
+                1
+              ],
+              "status": "TP",
+              "matched_shot_id": 1,
+              "fp_type": null
+            },
+            {
+              "source": "both",
+              "peak_time": 9.4094,
+              "geometry_event_id": 2,
+              "closest_timestamp": 9.4094,
+              "closest_frame_id": 282,
+              "minimum_distance": 0.022265135665994095,
+              "action_event_ids": [
+                2
+              ],
+              "action_peak_times": [
+                9.25
+              ],
+              "action_peak_score": 0.7259026169776917,
+              "association_options": [],
+              "clip_start_time": 6.4094,
+              "clip_end_time": 11.4094,
+              "event_id": 2,
+              "clip_duration": 5.0,
+              "original_action_event_ids": [
+                3
+              ],
+              "verification": {
+                "status": "supported",
+                "time_coverage": 0.8541866666666665,
+                "longest_observation_gap": 0.3336666666666659,
+                "max_separation": 2.439547480406602,
+                "longest_separation_seconds": 1.1011000000000006,
+                "observed_near_to_far": true,
+                "minimum_hoop_distance": 0.022265135665994095
+              },
+              "action_partition_ids": [
+                2
+              ],
+              "status": "TP",
+              "matched_shot_id": 2,
+              "fp_type": null
+            },
+            {
+              "source": "both",
+              "peak_time": 14.1141,
+              "geometry_event_id": 3,
+              "closest_timestamp": 14.1141,
+              "closest_frame_id": 423,
+              "minimum_distance": 0.02644986631567476,
+              "action_event_ids": [
+                3
+              ],
+              "action_peak_times": [
+                14.25
+              ],
+              "action_peak_score": 0.6887953281402588,
+              "association_options": [],
+              "clip_start_time": 11.1141,
+              "clip_end_time": 16.1141,
+              "event_id": 3,
+              "clip_duration": 5.0,
+              "original_action_event_ids": [
+                4
+              ],
+              "verification": {
+                "status": "supported",
+                "time_coverage": 0.8541866666666668,
+                "longest_observation_gap": 0.2002000000000006,
+                "max_separation": 0.8977691697668505,
+                "longest_separation_seconds": 2.369033333333334,
+                "observed_near_to_far": true,
+                "minimum_hoop_distance": 0.02644986631567476
+              },
+              "action_partition_ids": [
+                3
+              ],
+              "status": "TP",
+              "matched_shot_id": 3,
+              "fp_type": null
+            },
+            {
+              "source": "both",
+              "peak_time": 24.090733333333333,
+              "geometry_event_id": 4,
+              "closest_timestamp": 24.090733333333333,
+              "closest_frame_id": 722,
+              "minimum_distance": 0.015503243890958118,
+              "action_event_ids": [
+                4
+              ],
+              "action_peak_times": [
+                24.0
+              ],
+              "action_peak_score": 0.7343906164169312,
+              "association_options": [],
+              "clip_start_time": 21.0,
+              "clip_end_time": 26.5,
+              "event_id": 4,
+              "clip_duration": 5.5,
+              "original_action_event_ids": [
+                5,
+                6
+              ],
+              "verification": {
+                "status": "supported",
+                "time_coverage": 0.6066666666666659,
+                "longest_observation_gap": 1.055366666666668,
+                "max_separation": 6.870451319528588,
+                "longest_separation_seconds": 1.2679333333333318,
+                "observed_near_to_far": false,
+                "minimum_hoop_distance": 0.015503243890958118
+              },
+              "action_partition_ids": [
+                4
+              ],
+              "status": "TP",
+              "matched_shot_id": 4,
+              "fp_type": null
+            },
+            {
+              "source": "geometry_only",
+              "peak_time": 37.370666666666665,
+              "geometry_event_id": 5,
+              "closest_timestamp": 37.370666666666665,
+              "closest_frame_id": 1120,
+              "minimum_distance": 0.015383954245299526,
+              "action_event_ids": [],
+              "action_peak_times": [],
+              "action_peak_score": null,
+              "association_options": [],
+              "clip_start_time": 34.370666666666665,
+              "clip_end_time": 39.370666666666665,
+              "event_id": 5,
+              "clip_duration": 5.0,
+              "original_action_event_ids": [],
+              "verification": {
+                "status": "supported",
+                "time_coverage": 0.6272933333333327,
+                "longest_observation_gap": 0.7006999999999977,
+                "max_separation": 0.9425308580047463,
+                "longest_separation_seconds": 0.5005000000000024,
+                "observed_near_to_far": true,
+                "minimum_hoop_distance": 0.015383954245299526
+              },
+              "action_partition_ids": [],
+              "status": "TP",
+              "matched_shot_id": 5,
+              "fp_type": null
+            },
+            {
+              "source": "both",
+              "peak_time": 44.97826666666667,
+              "geometry_event_id": 6,
+              "closest_timestamp": 44.97826666666667,
+              "closest_frame_id": 1348,
+              "minimum_distance": 0.014864742795785075,
+              "action_event_ids": [
+                5
+              ],
+              "action_peak_times": [
+                44.0
+              ],
+              "action_peak_score": 0.7304601073265076,
+              "association_options": [],
+              "clip_start_time": 41.97826666666667,
+              "clip_end_time": 46.97826666666667,
+              "event_id": 6,
+              "clip_duration": 5.0,
+              "original_action_event_ids": [
+                7,
+                8
+              ],
+              "verification": {
+                "status": "supported",
+                "time_coverage": 0.7941266666666678,
+                "longest_observation_gap": 0.4337666666666635,
+                "max_separation": 1.503202829707016,
+                "longest_separation_seconds": 0.8341666666666683,
+                "observed_near_to_far": true,
+                "minimum_hoop_distance": 0.014864742795785075
+              },
+              "action_partition_ids": [
+                5
+              ],
+              "status": "TP",
+              "matched_shot_id": 6,
+              "fp_type": null
+            },
+            {
+              "source": "both",
+              "peak_time": 52.11873333333333,
+              "geometry_event_id": 7,
+              "closest_timestamp": 52.11873333333333,
+              "closest_frame_id": 1562,
+              "minimum_distance": 0.016912052013824428,
+              "action_event_ids": [
+                6
+              ],
+              "action_peak_times": [
+                50.25
+              ],
+              "action_peak_score": 0.835720419883728,
+              "association_options": [],
+              "clip_start_time": 48.75,
+              "clip_end_time": 54.25,
+              "event_id": 7,
+              "clip_duration": 5.5,
+              "original_action_event_ids": [
+                9,
+                10
+              ],
+              "verification": {
+                "status": "supported",
+                "time_coverage": 0.8372000000000022,
+                "longest_observation_gap": 0.23356666666666115,
+                "max_separation": 1.8206526055694798,
+                "longest_separation_seconds": 1.5682333333333318,
+                "observed_near_to_far": true,
+                "minimum_hoop_distance": 0.016912052013824428
+              },
+              "action_partition_ids": [
+                6
+              ],
+              "status": "TP",
+              "matched_shot_id": 7,
+              "fp_type": null
+            }
+          ],
+          "missed_shots": []
+        },
+        "coverage": {
+          "total_shots": 7,
+          "full_coverage": 7,
+          "partial_coverage": 0,
+          "missing": 0,
+          "mean_coverage": 1.0,
+          "shots": [
+            {
+              "shot_id": 1,
+              "start_time": 1.0,
+              "end_time": 4.0,
+              "best_event_id": 1,
+              "coverage": 1.0,
+              "status": "full"
+            },
+            {
+              "shot_id": 2,
+              "start_time": 8.0,
+              "end_time": 11.0,
+              "best_event_id": 2,
+              "coverage": 1.0,
+              "status": "full"
+            },
+            {
+              "shot_id": 3,
+              "start_time": 13.0,
+              "end_time": 15.0,
+              "best_event_id": 3,
+              "coverage": 1.0,
+              "status": "full"
+            },
+            {
+              "shot_id": 4,
+              "start_time": 23.0,
+              "end_time": 25.0,
+              "best_event_id": 4,
+              "coverage": 1.0,
+              "status": "full"
+            },
+            {
+              "shot_id": 5,
+              "start_time": 36.0,
+              "end_time": 39.0,
+              "best_event_id": 5,
+              "coverage": 1.0,
+              "status": "full"
+            },
+            {
+              "shot_id": 6,
+              "start_time": 43.0,
+              "end_time": 46.0,
+              "best_event_id": 6,
+              "coverage": 1.0,
+              "status": "full"
+            },
+            {
+              "shot_id": 7,
+              "start_time": 51.0,
+              "end_time": 54.0,
+              "best_event_id": 7,
+              "coverage": 1.0,
+              "status": "full"
+            }
+          ]
+        },
+        "mean_best_per_shot_tiou": 0.5244627951686041,
+        "multi_shot_clips": 0
+      },
+      "status": "completed"
+    }
+  },
+  "requested_cases": [
+    "original"
+  ],
+  "note": "Generated variants test the same footage, not independent camera views. No parameter tuning.",
+  "device": "mps",
+  "versions": {
+    "python": "3.12.16 (main, Nov 24 2026, 16:50:40) [Clang 23.1.3 ]",
+    "torch": "2.15.0",
+    "av": "19.0.2",
+    "torchvision": "0.29.2",
+    "ultralytics": "8.4.226",
+    "numpy": "2.5.5",
+    "opencv-python": "5.1.0.95",
+    "opencv-python-headless": null,
+    "openpyxl": "3.1.5"
+  },
+  "module_sha256": {
+    "video_processor.py": "60c5b1bc24436cd33d4a47b88122d6317a09bd48e51bb573943b5fb2c0674d9d",
+    "object_detector.py": "4e3d3dd695e3ccaa480079814e0883f15e76e5cf108f12e89ac59c550aa3a866",
+    "object_tracker.py": "478b2474ff9386f6a967c7b127d2d129033047a8507a8aaa01ed01fbc1480bc8",
+    "action_recognizer.py": "dd5a541a8306f550366bd7e51e558d789c523cbca80c43dc50fbcf9f379f5ee8",
+    "shot_detector.py": "f5b0cf1148983868a5a0546fd6eca46d2e491e39e1bf1692e6e9fdd2bcc8d601"
+  },
+  "detector_weights_sha256": {
+    "yolo11m.pt": "d5ffc1a674953a08e11a8d21e022781b1b23a19b730afc309290bd9fb5305b95",
+    "basketball_yolov8.pt": "72c1e7c64cc6054db3dc5429385630f81c2136f5935fed546e6887bfe158d306"
+  },
+  "annotations": "/Users/mengtautsai/Documents/GitHub/basketball_shot_tracker/data/annotations/session_01-2.mp4_log.xlsx",
+  "annotations_sha256": "763aac3f5c13a76afd30981ab8919e5fb982a72920f964fb28a9bb0307f96d36",
+  "ground_truth": [
+    {
+      "shot_id": 1,
+      "start_time": 1.0,
+      "end_time": 4.0,
+      "outcome": "make"
+    },
+    {
+      "shot_id": 2,
+      "start_time": 8.0,
+      "end_time": 11.0,
+      "outcome": "miss"
+    },
+    {
+      "shot_id": 3,
+      "start_time": 13.0,
+      "end_time": 15.0,
+      "outcome": "miss"
+    },
+    {
+      "shot_id": 4,
+      "start_time": 23.0,
+      "end_time": 25.0,
+      "outcome": "miss"
+    },
+    {
+      "shot_id": 5,
+      "start_time": 36.0,
+      "end_time": 39.0,
+      "outcome": "make"
+    },
+    {
+      "shot_id": 6,
+      "start_time": 43.0,
+      "end_time": 46.0,
+      "outcome": "make"
+    },
+    {
+      "shot_id": 7,
+      "start_time": 51.0,
+      "end_time": 54.0,
+      "outcome": "miss"
+    }
+  ],
+  "failed_cases": [],
+  "unrun_cases": [],
+  "regression_cases": [],
+  "all_cases_executed": true
+}

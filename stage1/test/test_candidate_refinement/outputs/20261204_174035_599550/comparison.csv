@@ -1,0 +1,6 @@
+method,normal_tp,normal_fp,normal_fn,normal_full,normal_multi_shot,scenarios,strict_regression_cases,tolerant_regression_cases,coverage_regression_cases,fp_increase_cases,worst_tolerant_tp,rejected_total
+baseline,112,8,0,112,5,728,0,0,0,0,13,0
+split,112,7,0,112,4,728,0,0,0,0,13,0
+split_dedup,112,6,0,112,4,728,0,0,0,0,13,0
+strict_filter,112,6,0,112,4,728,0,0,0,0,13,0
+relaxed_filter,112,0,0,112,4,728,0,0,0,0,13,539

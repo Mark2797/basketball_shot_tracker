@@ -1,0 +1,1040 @@
+{
+  "metadata": {
+    "source_video": "smoke_source.mp4",
+    "width": 1920,
+    "height": 1080,
+    "fps": 29.97002997002997,
+    "total_frames": 150,
+    "duration_seconds": 5.005,
+    "codec": "h264"
+  },
+  "configuration": {
+    "model": "MViTv2-S",
+    "weights": "KINETICS400_V1",
+    "input_mode": "full-rect-160x288",
+    "height": 160,
+    "width": 288,
+    "num_frames": 16,
+    "window_seconds": 2.0,
+    "stride_seconds": 0.25,
+    "letterbox_fill": 128,
+    "batch_size": 1,
+    "device": "mps",
+    "sampling_policy": "midpoint_ceiling_with_in_window_fallback",
+    "selective_inference": false
+  },
+  "summary": {
+    "total_windows": 13,
+    "inferred_windows": 13,
+    "skipped_windows": 0,
+    "unavailable_windows": 0,
+    "repeated_sampling_windows": 0,
+    "decoded_frame_count": 150,
+    "reported_frame_count_matches": true,
+    "action_unavailable_reason": null,
+    "runtime_seconds": 10.038330916999257
+  },
+  "windows": [
+    {
+      "window_id": 1,
+      "start_time": 0.0,
+      "end_time": 2.0,
+      "center_time": 1.0,
+      "frame_ids": [
+        2,
+        6,
+        10,
+        14,
+        17,
+        21,
+        25,
+        29,
+        32,
+        36,
+        40,
+        44,
+        47,
+        51,
+        55,
+        59
+      ],
+      "timestamps": [
+        0.06673333333333334,
+        0.2002,
+        0.33366666666666667,
+        0.46713333333333334,
+        0.5672333333333334,
+        0.7007,
+        0.8341666666666666,
+        0.9676333333333333,
+        1.0677333333333334,
+        1.2012,
+        1.3346666666666667,
+        1.4681333333333333,
+        1.5682333333333334,
+        1.7017,
+        1.8351666666666666,
+        1.9686333333333332
+      ],
+      "sampling_mode": "midpoint_ceiling",
+      "unique_frame_count": 16,
+      "status": "available",
+      "MViTv2-S": {
+        "shooting_score": 0.7760605812072754,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "class_id": 296,
+            "label": "shooting basketball",
+            "score": 0.7760605812072754
+          },
+          {
+            "class_id": 99,
+            "label": "dribbling basketball",
+            "score": 0.09484750777482986
+          },
+          {
+            "class_id": 220,
+            "label": "playing basketball",
+            "score": 0.035236578434705734
+          },
+          {
+            "class_id": 357,
+            "label": "throwing ball",
+            "score": 0.0035956597421318293
+          },
+          {
+            "class_id": 209,
+            "label": "passing American football (not in game)",
+            "score": 0.0032523153349757195
+          }
+        ],
+        "inference_time": 1.7877271249963087
+      }
+    },
+    {
+      "window_id": 2,
+      "start_time": 0.25,
+      "end_time": 2.25,
+      "center_time": 1.25,
+      "frame_ids": [
+        10,
+        14,
+        17,
+        21,
+        25,
+        29,
+        32,
+        36,
+        40,
+        44,
+        47,
+        51,
+        55,
+        59,
+        62,
+        66
+      ],
+      "timestamps": [
+        0.33366666666666667,
+        0.46713333333333334,
+        0.5672333333333334,
+        0.7007,
+        0.8341666666666666,
+        0.9676333333333333,
+        1.0677333333333334,
+        1.2012,
+        1.3346666666666667,
+        1.4681333333333333,
+        1.5682333333333334,
+        1.7017,
+        1.8351666666666666,
+        1.9686333333333332,
+        2.0687333333333333,
+        2.2022
+      ],
+      "sampling_mode": "midpoint_ceiling",
+      "unique_frame_count": 16,
+      "status": "available",
+      "MViTv2-S": {
+        "shooting_score": 0.7705907821655273,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "class_id": 296,
+            "label": "shooting basketball",
+            "score": 0.7705907821655273
+          },
+          {
+            "class_id": 99,
+            "label": "dribbling basketball",
+            "score": 0.09084615111351013
+          },
+          {
+            "class_id": 220,
+            "label": "playing basketball",
+            "score": 0.04043222963809967
+          },
+          {
+            "class_id": 357,
+            "label": "throwing ball",
+            "score": 0.0040610008873045444
+          },
+          {
+            "class_id": 209,
+            "label": "passing American football (not in game)",
+            "score": 0.0033919219858944416
+          }
+        ],
+        "inference_time": 0.5812049160012975
+      }
+    },
+    {
+      "window_id": 3,
+      "start_time": 0.5,
+      "end_time": 2.5,
+      "center_time": 1.5,
+      "frame_ids": [
+        17,
+        21,
+        25,
+        29,
+        32,
+        36,
+        40,
+        44,
+        47,
+        51,
+        55,
+        59,
+        62,
+        66,
+        70,
+        74
+      ],
+      "timestamps": [
+        0.5672333333333334,
+        0.7007,
+        0.8341666666666666,
+        0.9676333333333333,
+        1.0677333333333334,
+        1.2012,
+        1.3346666666666667,
+        1.4681333333333333,
+        1.5682333333333334,
+        1.7017,
+        1.8351666666666666,
+        1.9686333333333332,
+        2.0687333333333333,
+        2.2022,
+        2.3356666666666666,
+        2.469133333333333
+      ],
+      "sampling_mode": "midpoint_ceiling",
+      "unique_frame_count": 16,
+      "status": "available",
+      "MViTv2-S": {
+        "shooting_score": 0.7649156451225281,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "class_id": 296,
+            "label": "shooting basketball",
+            "score": 0.7649156451225281
+          },
+          {
+            "class_id": 99,
+            "label": "dribbling basketball",
+            "score": 0.09997862577438354
+          },
+          {
+            "class_id": 220,
+            "label": "playing basketball",
+            "score": 0.03749929741024971
+          },
+          {
+            "class_id": 357,
+            "label": "throwing ball",
+            "score": 0.004218405578285456
+          },
+          {
+            "class_id": 209,
+            "label": "passing American football (not in game)",
+            "score": 0.0033289645798504353
+          }
+        ],
+        "inference_time": 0.5790160830001696
+      }
+    },
+    {
+      "window_id": 4,
+      "start_time": 0.75,
+      "end_time": 2.75,
+      "center_time": 1.75,
+      "frame_ids": [
+        25,
+        29,
+        32,
+        36,
+        40,
+        44,
+        47,
+        51,
+        55,
+        59,
+        62,
+        66,
+        70,
+        74,
+        77,
+        81
+      ],
+      "timestamps": [
+        0.8341666666666666,
+        0.9676333333333333,
+        1.0677333333333334,
+        1.2012,
+        1.3346666666666667,
+        1.4681333333333333,
+        1.5682333333333334,
+        1.7017,
+        1.8351666666666666,
+        1.9686333333333332,
+        2.0687333333333333,
+        2.2022,
+        2.3356666666666666,
+        2.469133333333333,
+        2.5692333333333335,
+        2.7027
+      ],
+      "sampling_mode": "midpoint_ceiling",
+      "unique_frame_count": 16,
+      "status": "available",
+      "MViTv2-S": {
+        "shooting_score": 0.7289627194404602,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "class_id": 296,
+            "label": "shooting basketball",
+            "score": 0.7289627194404602
+          },
+          {
+            "class_id": 99,
+            "label": "dribbling basketball",
+            "score": 0.11787036061286926
+          },
+          {
+            "class_id": 220,
+            "label": "playing basketball",
+            "score": 0.04384858161211014
+          },
+          {
+            "class_id": 357,
+            "label": "throwing ball",
+            "score": 0.004471282009035349
+          },
+          {
+            "class_id": 209,
+            "label": "passing American football (not in game)",
+            "score": 0.0029181039426475763
+          }
+        ],
+        "inference_time": 0.5779988330032211
+      }
+    },
+    {
+      "window_id": 5,
+      "start_time": 1.0,
+      "end_time": 3.0,
+      "center_time": 2.0,
+      "frame_ids": [
+        32,
+        36,
+        40,
+        44,
+        47,
+        51,
+        55,
+        59,
+        62,
+        66,
+        70,
+        74,
+        77,
+        81,
+        85,
+        89
+      ],
+      "timestamps": [
+        1.0677333333333334,
+        1.2012,
+        1.3346666666666667,
+        1.4681333333333333,
+        1.5682333333333334,
+        1.7017,
+        1.8351666666666666,
+        1.9686333333333332,
+        2.0687333333333333,
+        2.2022,
+        2.3356666666666666,
+        2.469133333333333,
+        2.5692333333333335,
+        2.7027,
+        2.8361666666666667,
+        2.9696333333333333
+      ],
+      "sampling_mode": "midpoint_ceiling",
+      "unique_frame_count": 16,
+      "status": "available",
+      "MViTv2-S": {
+        "shooting_score": 0.6950305700302124,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "class_id": 296,
+            "label": "shooting basketball",
+            "score": 0.6950305700302124
+          },
+          {
+            "class_id": 99,
+            "label": "dribbling basketball",
+            "score": 0.16063006222248077
+          },
+          {
+            "class_id": 220,
+            "label": "playing basketball",
+            "score": 0.03722347319126129
+          },
+          {
+            "class_id": 357,
+            "label": "throwing ball",
+            "score": 0.0034803515300154686
+          },
+          {
+            "class_id": 107,
+            "label": "dunking basketball",
+            "score": 0.0022370973601937294
+          }
+        ],
+        "inference_time": 0.5793417919994681
+      }
+    },
+    {
+      "window_id": 6,
+      "start_time": 1.25,
+      "end_time": 3.25,
+      "center_time": 2.25,
+      "frame_ids": [
+        40,
+        44,
+        47,
+        51,
+        55,
+        59,
+        62,
+        66,
+        70,
+        74,
+        77,
+        81,
+        85,
+        89,
+        92,
+        96
+      ],
+      "timestamps": [
+        1.3346666666666667,
+        1.4681333333333333,
+        1.5682333333333334,
+        1.7017,
+        1.8351666666666666,
+        1.9686333333333332,
+        2.0687333333333333,
+        2.2022,
+        2.3356666666666666,
+        2.469133333333333,
+        2.5692333333333335,
+        2.7027,
+        2.8361666666666667,
+        2.9696333333333333,
+        3.069733333333333,
+        3.2032
+      ],
+      "sampling_mode": "midpoint_ceiling",
+      "unique_frame_count": 16,
+      "status": "available",
+      "MViTv2-S": {
+        "shooting_score": 0.6803189516067505,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "class_id": 296,
+            "label": "shooting basketball",
+            "score": 0.6803189516067505
+          },
+          {
+            "class_id": 99,
+            "label": "dribbling basketball",
+            "score": 0.1889931708574295
+          },
+          {
+            "class_id": 220,
+            "label": "playing basketball",
+            "score": 0.03232695534825325
+          },
+          {
+            "class_id": 357,
+            "label": "throwing ball",
+            "score": 0.0027830114122480154
+          },
+          {
+            "class_id": 107,
+            "label": "dunking basketball",
+            "score": 0.0023205147590488195
+          }
+        ],
+        "inference_time": 0.5787866659957217
+      }
+    },
+    {
+      "window_id": 7,
+      "start_time": 1.5,
+      "end_time": 3.5,
+      "center_time": 2.5,
+      "frame_ids": [
+        47,
+        51,
+        55,
+        59,
+        62,
+        66,
+        70,
+        74,
+        77,
+        81,
+        85,
+        89,
+        92,
+        96,
+        100,
+        104
+      ],
+      "timestamps": [
+        1.5682333333333334,
+        1.7017,
+        1.8351666666666666,
+        1.9686333333333332,
+        2.0687333333333333,
+        2.2022,
+        2.3356666666666666,
+        2.469133333333333,
+        2.5692333333333335,
+        2.7027,
+        2.8361666666666667,
+        2.9696333333333333,
+        3.069733333333333,
+        3.2032,
+        3.3366666666666664,
+        3.4701333333333335
+      ],
+      "sampling_mode": "midpoint_ceiling",
+      "unique_frame_count": 16,
+      "status": "available",
+      "MViTv2-S": {
+        "shooting_score": 0.7025212645530701,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "class_id": 296,
+            "label": "shooting basketball",
+            "score": 0.7025212645530701
+          },
+          {
+            "class_id": 99,
+            "label": "dribbling basketball",
+            "score": 0.16550427675247192
+          },
+          {
+            "class_id": 220,
+            "label": "playing basketball",
+            "score": 0.03489839285612106
+          },
+          {
+            "class_id": 357,
+            "label": "throwing ball",
+            "score": 0.0032315405551344156
+          },
+          {
+            "class_id": 251,
+            "label": "playing volleyball",
+            "score": 0.002582223853096366
+          }
+        ],
+        "inference_time": 0.5782530829965253
+      }
+    },
+    {
+      "window_id": 8,
+      "start_time": 1.75,
+      "end_time": 3.75,
+      "center_time": 2.75,
+      "frame_ids": [
+        55,
+        59,
+        62,
+        66,
+        70,
+        74,
+        77,
+        81,
+        85,
+        89,
+        92,
+        96,
+        100,
+        104,
+        107,
+        111
+      ],
+      "timestamps": [
+        1.8351666666666666,
+        1.9686333333333332,
+        2.0687333333333333,
+        2.2022,
+        2.3356666666666666,
+        2.469133333333333,
+        2.5692333333333335,
+        2.7027,
+        2.8361666666666667,
+        2.9696333333333333,
+        3.069733333333333,
+        3.2032,
+        3.3366666666666664,
+        3.4701333333333335,
+        3.5702333333333334,
+        3.7037
+      ],
+      "sampling_mode": "midpoint_ceiling",
+      "unique_frame_count": 16,
+      "status": "available",
+      "MViTv2-S": {
+        "shooting_score": 0.716279923915863,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "class_id": 296,
+            "label": "shooting basketball",
+            "score": 0.716279923915863
+          },
+          {
+            "class_id": 99,
+            "label": "dribbling basketball",
+            "score": 0.16275674104690552
+          },
+          {
+            "class_id": 220,
+            "label": "playing basketball",
+            "score": 0.02798141911625862
+          },
+          {
+            "class_id": 209,
+            "label": "passing American football (not in game)",
+            "score": 0.0034218812361359596
+          },
+          {
+            "class_id": 357,
+            "label": "throwing ball",
+            "score": 0.0033627182710915804
+          }
+        ],
+        "inference_time": 0.5782289170019794
+      }
+    },
+    {
+      "window_id": 9,
+      "start_time": 2.0,
+      "end_time": 4.0,
+      "center_time": 3.0,
+      "frame_ids": [
+        62,
+        66,
+        70,
+        74,
+        77,
+        81,
+        85,
+        89,
+        92,
+        96,
+        100,
+        104,
+        107,
+        111,
+        115,
+        119
+      ],
+      "timestamps": [
+        2.0687333333333333,
+        2.2022,
+        2.3356666666666666,
+        2.469133333333333,
+        2.5692333333333335,
+        2.7027,
+        2.8361666666666667,
+        2.9696333333333333,
+        3.069733333333333,
+        3.2032,
+        3.3366666666666664,
+        3.4701333333333335,
+        3.5702333333333334,
+        3.7037,
+        3.8371666666666666,
+        3.9706333333333332
+      ],
+      "sampling_mode": "midpoint_ceiling",
+      "unique_frame_count": 16,
+      "status": "available",
+      "MViTv2-S": {
+        "shooting_score": 0.6769575476646423,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "class_id": 296,
+            "label": "shooting basketball",
+            "score": 0.6769575476646423
+          },
+          {
+            "class_id": 99,
+            "label": "dribbling basketball",
+            "score": 0.20630452036857605
+          },
+          {
+            "class_id": 220,
+            "label": "playing basketball",
+            "score": 0.024942858144640923
+          },
+          {
+            "class_id": 357,
+            "label": "throwing ball",
+            "score": 0.003986275289207697
+          },
+          {
+            "class_id": 209,
+            "label": "passing American football (not in game)",
+            "score": 0.0027289248537272215
+          }
+        ],
+        "inference_time": 0.5777804170065792
+      }
+    },
+    {
+      "window_id": 10,
+      "start_time": 2.25,
+      "end_time": 4.25,
+      "center_time": 3.25,
+      "frame_ids": [
+        70,
+        74,
+        77,
+        81,
+        85,
+        89,
+        92,
+        96,
+        100,
+        104,
+        107,
+        111,
+        115,
+        119,
+        122,
+        126
+      ],
+      "timestamps": [
+        2.3356666666666666,
+        2.469133333333333,
+        2.5692333333333335,
+        2.7027,
+        2.8361666666666667,
+        2.9696333333333333,
+        3.069733333333333,
+        3.2032,
+        3.3366666666666664,
+        3.4701333333333335,
+        3.5702333333333334,
+        3.7037,
+        3.8371666666666666,
+        3.9706333333333332,
+        4.070733333333333,
+        4.2042
+      ],
+      "sampling_mode": "midpoint_ceiling",
+      "unique_frame_count": 16,
+      "status": "available",
+      "MViTv2-S": {
+        "shooting_score": 0.7121099233627319,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "class_id": 296,
+            "label": "shooting basketball",
+            "score": 0.7121099233627319
+          },
+          {
+            "class_id": 99,
+            "label": "dribbling basketball",
+            "score": 0.15994100272655487
+          },
+          {
+            "class_id": 220,
+            "label": "playing basketball",
+            "score": 0.029224487021565437
+          },
+          {
+            "class_id": 357,
+            "label": "throwing ball",
+            "score": 0.005076364614069462
+          },
+          {
+            "class_id": 209,
+            "label": "passing American football (not in game)",
+            "score": 0.0033141300082206726
+          }
+        ],
+        "inference_time": 0.5783182919985848
+      }
+    },
+    {
+      "window_id": 11,
+      "start_time": 2.5,
+      "end_time": 4.5,
+      "center_time": 3.5,
+      "frame_ids": [
+        77,
+        81,
+        85,
+        89,
+        92,
+        96,
+        100,
+        104,
+        107,
+        111,
+        115,
+        119,
+        122,
+        126,
+        130,
+        133
+      ],
+      "timestamps": [
+        2.5692333333333335,
+        2.7027,
+        2.8361666666666667,
+        2.9696333333333333,
+        3.069733333333333,
+        3.2032,
+        3.3366666666666664,
+        3.4701333333333335,
+        3.5702333333333334,
+        3.7037,
+        3.8371666666666666,
+        3.9706333333333332,
+        4.070733333333333,
+        4.2042,
+        4.337666666666666,
+        4.437766666666667
+      ],
+      "sampling_mode": "midpoint_ceiling",
+      "unique_frame_count": 16,
+      "status": "available",
+      "MViTv2-S": {
+        "shooting_score": 0.5014312863349915,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "class_id": 296,
+            "label": "shooting basketball",
+            "score": 0.5014312863349915
+          },
+          {
+            "class_id": 99,
+            "label": "dribbling basketball",
+            "score": 0.35139721632003784
+          },
+          {
+            "class_id": 220,
+            "label": "playing basketball",
+            "score": 0.029417090117931366
+          },
+          {
+            "class_id": 357,
+            "label": "throwing ball",
+            "score": 0.0031029582023620605
+          },
+          {
+            "class_id": 107,
+            "label": "dunking basketball",
+            "score": 0.0030352468602359295
+          }
+        ],
+        "inference_time": 0.5781875419997959
+      }
+    },
+    {
+      "window_id": 12,
+      "start_time": 2.75,
+      "end_time": 4.75,
+      "center_time": 3.75,
+      "frame_ids": [
+        85,
+        89,
+        92,
+        96,
+        100,
+        104,
+        107,
+        111,
+        115,
+        119,
+        122,
+        126,
+        130,
+        133,
+        137,
+        141
+      ],
+      "timestamps": [
+        2.8361666666666667,
+        2.9696333333333333,
+        3.069733333333333,
+        3.2032,
+        3.3366666666666664,
+        3.4701333333333335,
+        3.5702333333333334,
+        3.7037,
+        3.8371666666666666,
+        3.9706333333333332,
+        4.070733333333333,
+        4.2042,
+        4.337666666666666,
+        4.437766666666667,
+        4.571233333333334,
+        4.7047
+      ],
+      "sampling_mode": "midpoint_ceiling",
+      "unique_frame_count": 16,
+      "status": "available",
+      "MViTv2-S": {
+        "shooting_score": 0.49520882964134216,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "class_id": 296,
+            "label": "shooting basketball",
+            "score": 0.49520882964134216
+          },
+          {
+            "class_id": 99,
+            "label": "dribbling basketball",
+            "score": 0.362870454788208
+          },
+          {
+            "class_id": 220,
+            "label": "playing basketball",
+            "score": 0.02814790979027748
+          },
+          {
+            "class_id": 357,
+            "label": "throwing ball",
+            "score": 0.003354951972141862
+          },
+          {
+            "class_id": 107,
+            "label": "dunking basketball",
+            "score": 0.002828134223818779
+          }
+        ],
+        "inference_time": 0.5785336659973837
+      }
+    },
+    {
+      "window_id": 13,
+      "start_time": 2.971633333333333,
+      "end_time": 4.971633333333333,
+      "center_time": 3.971633333333333,
+      "frame_ids": [
+        91,
+        95,
+        99,
+        103,
+        106,
+        110,
+        114,
+        118,
+        121,
+        125,
+        129,
+        133,
+        136,
+        140,
+        144,
+        148
+      ],
+      "timestamps": [
+        3.036366666666667,
+        3.1698333333333335,
+        3.3033,
+        3.4367666666666667,
+        3.5368666666666666,
+        3.6703333333333332,
+        3.8038,
+        3.9372666666666665,
+        4.037366666666666,
+        4.170833333333333,
+        4.3043,
+        4.437766666666667,
+        4.537866666666667,
+        4.671333333333333,
+        4.8048,
+        4.938266666666666
+      ],
+      "sampling_mode": "midpoint_ceiling",
+      "unique_frame_count": 16,
+      "status": "available",
+      "MViTv2-S": {
+        "shooting_score": 0.5379301905632019,
+        "shooting_rank": 1,
+        "top_predictions": [
+          {
+            "class_id": 296,
+            "label": "shooting basketball",
+            "score": 0.5379301905632019
+          },
+          {
+            "class_id": 99,
+            "label": "dribbling basketball",
+            "score": 0.30372294783592224
+          },
+          {
+            "class_id": 220,
+            "label": "playing basketball",
+            "score": 0.031217297539114952
+          },
+          {
+            "class_id": 209,
+            "label": "passing American football (not in game)",
+            "score": 0.004883113782852888
+          },
+          {
+            "class_id": 357,
+            "label": "throwing ball",
+            "score": 0.0038186144083738327
+          }
+        ],
+        "inference_time": 0.5756369160008035
+      }
+    }
+  ]
+}

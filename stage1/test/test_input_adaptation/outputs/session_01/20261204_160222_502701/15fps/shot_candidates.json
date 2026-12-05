@@ -1,0 +1,1570 @@
+{
+  "metadata": {
+    "source_video": "session_01__15fps.mp4",
+    "width": 1920,
+    "height": 1080,
+    "fps": 15.0,
+    "total_frames": 1770,
+    "duration_seconds": 118.0,
+    "codec": "h264"
+  },
+  "configuration": {
+    "shooting_threshold": 0.67,
+    "geometry_distance_threshold": 0.03,
+    "geometry_max_gap_seconds": 0.75,
+    "max_action_gap_seconds": 0.75,
+    "max_merged_support_seconds": 6.0,
+    "association_margin": 0.5,
+    "geometry_pre_seconds": 3.0,
+    "geometry_post_seconds": 2.0,
+    "action_padding_seconds": 0.5,
+    "selective_inference": false,
+    "selective_guard_seconds": 0.75
+  },
+  "action_configuration": {
+    "model": "MViTv2-S",
+    "weights": "KINETICS400_V1",
+    "input_mode": "full-rect-160x288",
+    "height": 160,
+    "width": 288,
+    "num_frames": 16,
+    "window_seconds": 2.0,
+    "stride_seconds": 0.25,
+    "letterbox_fill": 128,
+    "batch_size": 1,
+    "device": "mps",
+    "sampling_policy": "midpoint_ceiling_with_in_window_fallback",
+    "selective_inference": false
+  },
+  "summary": {
+    "geometry_events": 14,
+    "action_events": 26,
+    "grouped_action_events": 15,
+    "candidates": 15,
+    "both": 14,
+    "geometry_only": 0,
+    "action_only": 1,
+    "skipped_action_windows": 0,
+    "unavailable_action_windows": 0,
+    "missing_action_windows": 0,
+    "total_clip_seconds": 87.46666666666667
+  },
+  "geometry_events": [
+    {
+      "event_id": 1,
+      "source": "geometry",
+      "first_near_hoop_time": 1.6666666666666667,
+      "last_near_hoop_time": 1.7333333333333334,
+      "closest_frame_id": 25,
+      "closest_timestamp": 1.6666666666666667,
+      "minimum_distance": 0.020088333729785114,
+      "peak_time": 1.6666666666666667,
+      "num_observations": 2
+    },
+    {
+      "event_id": 2,
+      "source": "geometry",
+      "first_near_hoop_time": 7.133333333333334,
+      "last_near_hoop_time": 7.4,
+      "closest_frame_id": 110,
+      "closest_timestamp": 7.333333333333333,
+      "minimum_distance": 0.012332690291065769,
+      "peak_time": 7.333333333333333,
+      "num_observations": 3
+    },
+    {
+      "event_id": 3,
+      "source": "geometry",
+      "first_near_hoop_time": 13.333333333333334,
+      "last_near_hoop_time": 13.4,
+      "closest_frame_id": 201,
+      "closest_timestamp": 13.4,
+      "minimum_distance": 0.022889468590011147,
+      "peak_time": 13.4,
+      "num_observations": 2
+    },
+    {
+      "event_id": 4,
+      "source": "geometry",
+      "first_near_hoop_time": 18.0,
+      "last_near_hoop_time": 18.133333333333333,
+      "closest_frame_id": 271,
+      "closest_timestamp": 18.066666666666666,
+      "minimum_distance": 0.024719208818663494,
+      "peak_time": 18.066666666666666,
+      "num_observations": 3
+    },
+    {
+      "event_id": 5,
+      "source": "geometry",
+      "first_near_hoop_time": 28.0,
+      "last_near_hoop_time": 28.066666666666666,
+      "closest_frame_id": 421,
+      "closest_timestamp": 28.066666666666666,
+      "minimum_distance": 0.021345440952276782,
+      "peak_time": 28.066666666666666,
+      "num_observations": 2
+    },
+    {
+      "event_id": 6,
+      "source": "geometry",
+      "first_near_hoop_time": 40.93333333333333,
+      "last_near_hoop_time": 41.46666666666667,
+      "closest_frame_id": 621,
+      "closest_timestamp": 41.4,
+      "minimum_distance": 0.017521817949058157,
+      "peak_time": 41.4,
+      "num_observations": 4
+    },
+    {
+      "event_id": 7,
+      "source": "geometry",
+      "first_near_hoop_time": 48.46666666666667,
+      "last_near_hoop_time": 49.06666666666667,
+      "closest_frame_id": 734,
+      "closest_timestamp": 48.93333333333333,
+      "minimum_distance": 0.012283948688601646,
+      "peak_time": 48.93333333333333,
+      "num_observations": 4
+    },
+    {
+      "event_id": 8,
+      "source": "geometry",
+      "first_near_hoop_time": 56.0,
+      "last_near_hoop_time": 56.733333333333334,
+      "closest_frame_id": 841,
+      "closest_timestamp": 56.06666666666667,
+      "minimum_distance": 0.015449628294571088,
+      "peak_time": 56.06666666666667,
+      "num_observations": 12
+    },
+    {
+      "event_id": 9,
+      "source": "geometry",
+      "first_near_hoop_time": 66.0,
+      "last_near_hoop_time": 66.0,
+      "closest_frame_id": 990,
+      "closest_timestamp": 66.0,
+      "minimum_distance": 0.018261595143704613,
+      "peak_time": 66.0,
+      "num_observations": 1
+    },
+    {
+      "event_id": 10,
+      "source": "geometry",
+      "first_near_hoop_time": 73.66666666666667,
+      "last_near_hoop_time": 74.53333333333333,
+      "closest_frame_id": 1106,
+      "closest_timestamp": 73.73333333333333,
+      "minimum_distance": 0.02209367747725909,
+      "peak_time": 73.73333333333333,
+      "num_observations": 5
+    },
+    {
+      "event_id": 11,
+      "source": "geometry",
+      "first_near_hoop_time": 79.26666666666667,
+      "last_near_hoop_time": 80.06666666666666,
+      "closest_frame_id": 1200,
+      "closest_timestamp": 80.0,
+      "minimum_distance": 0.018056647944726938,
+      "peak_time": 80.0,
+      "num_observations": 4
+    },
+    {
+      "event_id": 12,
+      "source": "geometry",
+      "first_near_hoop_time": 87.93333333333334,
+      "last_near_hoop_time": 88.93333333333334,
+      "closest_frame_id": 1320,
+      "closest_timestamp": 88.0,
+      "minimum_distance": 0.015860651383901834,
+      "peak_time": 88.0,
+      "num_observations": 6
+    },
+    {
+      "event_id": 13,
+      "source": "geometry",
+      "first_near_hoop_time": 100.73333333333333,
+      "last_near_hoop_time": 100.93333333333334,
+      "closest_frame_id": 1512,
+      "closest_timestamp": 100.8,
+      "minimum_distance": 0.016887103322841077,
+      "peak_time": 100.8,
+      "num_observations": 4
+    },
+    {
+      "event_id": 14,
+      "source": "geometry",
+      "first_near_hoop_time": 113.53333333333333,
+      "last_near_hoop_time": 113.73333333333333,
+      "closest_frame_id": 1705,
+      "closest_timestamp": 113.66666666666667,
+      "minimum_distance": 0.015281916629242784,
+      "peak_time": 113.66666666666667,
+      "num_observations": 3
+    }
+  ],
+  "action_events": [
+    {
+      "event_id": 1,
+      "first_positive_time": 1.0,
+      "last_positive_time": 2.0,
+      "peak_time": 1.0,
+      "peak_score": 0.8009020686149597,
+      "support_start_time": 0.0,
+      "support_end_time": 3.0,
+      "num_windows": 5
+    },
+    {
+      "event_id": 2,
+      "first_positive_time": 2.75,
+      "last_positive_time": 2.75,
+      "peak_time": 2.75,
+      "peak_score": 0.6892265677452087,
+      "support_start_time": 1.75,
+      "support_end_time": 3.75,
+      "num_windows": 1
+    },
+    {
+      "event_id": 3,
+      "first_positive_time": 3.25,
+      "last_positive_time": 3.25,
+      "peak_time": 3.25,
+      "peak_score": 0.6907507181167603,
+      "support_start_time": 2.25,
+      "support_end_time": 4.25,
+      "num_windows": 1
+    },
+    {
+      "event_id": 4,
+      "first_positive_time": 5.25,
+      "last_positive_time": 8.0,
+      "peak_time": 5.5,
+      "peak_score": 0.7917578816413879,
+      "support_start_time": 4.25,
+      "support_end_time": 9.0,
+      "num_windows": 12
+    },
+    {
+      "event_id": 5,
+      "first_positive_time": 11.75,
+      "last_positive_time": 14.5,
+      "peak_time": 13.25,
+      "peak_score": 0.8723542094230652,
+      "support_start_time": 10.75,
+      "support_end_time": 15.5,
+      "num_windows": 12
+    },
+    {
+      "event_id": 6,
+      "first_positive_time": 15.0,
+      "last_positive_time": 16.0,
+      "peak_time": 15.5,
+      "peak_score": 0.7353622317314148,
+      "support_start_time": 14.0,
+      "support_end_time": 17.0,
+      "num_windows": 5
+    },
+    {
+      "event_id": 7,
+      "first_positive_time": 16.5,
+      "last_positive_time": 18.5,
+      "peak_time": 18.25,
+      "peak_score": 0.7942677736282349,
+      "support_start_time": 15.5,
+      "support_end_time": 19.5,
+      "num_windows": 9
+    },
+    {
+      "event_id": 8,
+      "first_positive_time": 26.0,
+      "last_positive_time": 29.5,
+      "peak_time": 27.5,
+      "peak_score": 0.8299939632415771,
+      "support_start_time": 25.0,
+      "support_end_time": 30.5,
+      "num_windows": 15
+    },
+    {
+      "event_id": 9,
+      "first_positive_time": 30.0,
+      "last_positive_time": 30.0,
+      "peak_time": 30.0,
+      "peak_score": 0.6750402450561523,
+      "support_start_time": 29.0,
+      "support_end_time": 31.0,
+      "num_windows": 1
+    },
+    {
+      "event_id": 10,
+      "first_positive_time": 41.0,
+      "last_positive_time": 41.25,
+      "peak_time": 41.25,
+      "peak_score": 0.7470909357070923,
+      "support_start_time": 40.0,
+      "support_end_time": 42.25,
+      "num_windows": 2
+    },
+    {
+      "event_id": 11,
+      "first_positive_time": 42.0,
+      "last_positive_time": 42.0,
+      "peak_time": 42.0,
+      "peak_score": 0.6850077509880066,
+      "support_start_time": 41.0,
+      "support_end_time": 43.0,
+      "num_windows": 1
+    },
+    {
+      "event_id": 12,
+      "first_positive_time": 46.75,
+      "last_positive_time": 49.25,
+      "peak_time": 48.0,
+      "peak_score": 0.8110252618789673,
+      "support_start_time": 45.75,
+      "support_end_time": 50.25,
+      "num_windows": 11
+    },
+    {
+      "event_id": 13,
+      "first_positive_time": 49.75,
+      "last_positive_time": 50.0,
+      "peak_time": 49.75,
+      "peak_score": 0.6910030841827393,
+      "support_start_time": 48.75,
+      "support_end_time": 51.0,
+      "num_windows": 2
+    },
+    {
+      "event_id": 14,
+      "first_positive_time": 54.25,
+      "last_positive_time": 57.25,
+      "peak_time": 56.0,
+      "peak_score": 0.8242018222808838,
+      "support_start_time": 53.25,
+      "support_end_time": 58.25,
+      "num_windows": 13
+    },
+    {
+      "event_id": 15,
+      "first_positive_time": 63.75,
+      "last_positive_time": 68.5,
+      "peak_time": 65.25,
+      "peak_score": 0.8273324966430664,
+      "support_start_time": 62.75,
+      "support_end_time": 69.5,
+      "num_windows": 20
+    },
+    {
+      "event_id": 16,
+      "first_positive_time": 71.75,
+      "last_positive_time": 71.75,
+      "peak_time": 71.75,
+      "peak_score": 0.7222514152526855,
+      "support_start_time": 70.75,
+      "support_end_time": 72.75,
+      "num_windows": 1
+    },
+    {
+      "event_id": 17,
+      "first_positive_time": 72.25,
+      "last_positive_time": 74.0,
+      "peak_time": 73.0,
+      "peak_score": 0.7716730833053589,
+      "support_start_time": 71.25,
+      "support_end_time": 75.0,
+      "num_windows": 8
+    },
+    {
+      "event_id": 18,
+      "first_positive_time": 74.75,
+      "last_positive_time": 75.25,
+      "peak_time": 75.0,
+      "peak_score": 0.6940226554870605,
+      "support_start_time": 73.75,
+      "support_end_time": 76.25,
+      "num_windows": 3
+    },
+    {
+      "event_id": 19,
+      "first_positive_time": 78.25,
+      "last_positive_time": 78.25,
+      "peak_time": 78.25,
+      "peak_score": 0.6896288394927979,
+      "support_start_time": 77.25,
+      "support_end_time": 79.25,
+      "num_windows": 1
+    },
+    {
+      "event_id": 20,
+      "first_positive_time": 78.75,
+      "last_positive_time": 80.5,
+      "peak_time": 79.25,
+      "peak_score": 0.7993963360786438,
+      "support_start_time": 77.75,
+      "support_end_time": 81.5,
+      "num_windows": 8
+    },
+    {
+      "event_id": 21,
+      "first_positive_time": 81.0,
+      "last_positive_time": 81.0,
+      "peak_time": 81.0,
+      "peak_score": 0.6969597935676575,
+      "support_start_time": 80.0,
+      "support_end_time": 82.0,
+      "num_windows": 1
+    },
+    {
+      "event_id": 22,
+      "first_positive_time": 86.25,
+      "last_positive_time": 88.0,
+      "peak_time": 86.5,
+      "peak_score": 0.8054876923561096,
+      "support_start_time": 85.25,
+      "support_end_time": 89.0,
+      "num_windows": 8
+    },
+    {
+      "event_id": 23,
+      "first_positive_time": 88.5,
+      "last_positive_time": 88.5,
+      "peak_time": 88.5,
+      "peak_score": 0.6860749125480652,
+      "support_start_time": 87.5,
+      "support_end_time": 89.5,
+      "num_windows": 1
+    },
+    {
+      "event_id": 24,
+      "first_positive_time": 98.75,
+      "last_positive_time": 100.75,
+      "peak_time": 100.0,
+      "peak_score": 0.8272767066955566,
+      "support_start_time": 97.75,
+      "support_end_time": 101.75,
+      "num_windows": 9
+    },
+    {
+      "event_id": 25,
+      "first_positive_time": 109.5,
+      "last_positive_time": 109.5,
+      "peak_time": 109.5,
+      "peak_score": 0.6733260750770569,
+      "support_start_time": 108.5,
+      "support_end_time": 110.5,
+      "num_windows": 1
+    },
+    {
+      "event_id": 26,
+      "first_positive_time": 111.25,
+      "last_positive_time": 114.75,
+      "peak_time": 113.0,
+      "peak_score": 0.8776918053627014,
+      "support_start_time": 110.25,
+      "support_end_time": 115.75,
+      "num_windows": 15
+    }
+  ],
+  "grouped_action_events": [
+    {
+      "event_id": 1,
+      "first_positive_time": 1.0,
+      "last_positive_time": 3.25,
+      "peak_time": 1.0,
+      "peak_score": 0.8009020686149597,
+      "support_start_time": 0.0,
+      "support_end_time": 4.25,
+      "num_windows": 7,
+      "original_action_ids": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "event_id": 2,
+      "first_positive_time": 5.25,
+      "last_positive_time": 8.0,
+      "peak_time": 5.5,
+      "peak_score": 0.7917578816413879,
+      "support_start_time": 4.25,
+      "support_end_time": 9.0,
+      "num_windows": 12,
+      "original_action_ids": [
+        4
+      ]
+    },
+    {
+      "event_id": 3,
+      "first_positive_time": 11.75,
+      "last_positive_time": 14.5,
+      "peak_time": 13.25,
+      "peak_score": 0.8723542094230652,
+      "support_start_time": 10.75,
+      "support_end_time": 15.5,
+      "num_windows": 12,
+      "original_action_ids": [
+        5
+      ]
+    },
+    {
+      "event_id": 4,
+      "first_positive_time": 15.0,
+      "last_positive_time": 18.5,
+      "peak_time": 18.25,
+      "peak_score": 0.7942677736282349,
+      "support_start_time": 14.0,
+      "support_end_time": 19.5,
+      "num_windows": 14,
+      "original_action_ids": [
+        6,
+        7
+      ]
+    },
+    {
+      "event_id": 5,
+      "first_positive_time": 26.0,
+      "last_positive_time": 30.0,
+      "peak_time": 27.5,
+      "peak_score": 0.8299939632415771,
+      "support_start_time": 25.0,
+      "support_end_time": 31.0,
+      "num_windows": 16,
+      "original_action_ids": [
+        8,
+        9
+      ]
+    },
+    {
+      "event_id": 6,
+      "first_positive_time": 41.0,
+      "last_positive_time": 42.0,
+      "peak_time": 41.25,
+      "peak_score": 0.7470909357070923,
+      "support_start_time": 40.0,
+      "support_end_time": 43.0,
+      "num_windows": 3,
+      "original_action_ids": [
+        10,
+        11
+      ]
+    },
+    {
+      "event_id": 7,
+      "first_positive_time": 46.75,
+      "last_positive_time": 50.0,
+      "peak_time": 48.0,
+      "peak_score": 0.8110252618789673,
+      "support_start_time": 45.75,
+      "support_end_time": 51.0,
+      "num_windows": 13,
+      "original_action_ids": [
+        12,
+        13
+      ]
+    },
+    {
+      "event_id": 8,
+      "first_positive_time": 54.25,
+      "last_positive_time": 57.25,
+      "peak_time": 56.0,
+      "peak_score": 0.8242018222808838,
+      "support_start_time": 53.25,
+      "support_end_time": 58.25,
+      "num_windows": 13,
+      "original_action_ids": [
+        14
+      ]
+    },
+    {
+      "event_id": 9,
+      "first_positive_time": 63.75,
+      "last_positive_time": 68.5,
+      "peak_time": 65.25,
+      "peak_score": 0.8273324966430664,
+      "support_start_time": 62.75,
+      "support_end_time": 69.5,
+      "num_windows": 20,
+      "original_action_ids": [
+        15
+      ]
+    },
+    {
+      "event_id": 10,
+      "first_positive_time": 71.75,
+      "last_positive_time": 75.25,
+      "peak_time": 73.0,
+      "peak_score": 0.7716730833053589,
+      "support_start_time": 70.75,
+      "support_end_time": 76.25,
+      "num_windows": 12,
+      "original_action_ids": [
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "event_id": 11,
+      "first_positive_time": 78.25,
+      "last_positive_time": 81.0,
+      "peak_time": 79.25,
+      "peak_score": 0.7993963360786438,
+      "support_start_time": 77.25,
+      "support_end_time": 82.0,
+      "num_windows": 10,
+      "original_action_ids": [
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "event_id": 12,
+      "first_positive_time": 86.25,
+      "last_positive_time": 88.5,
+      "peak_time": 86.5,
+      "peak_score": 0.8054876923561096,
+      "support_start_time": 85.25,
+      "support_end_time": 89.5,
+      "num_windows": 9,
+      "original_action_ids": [
+        22,
+        23
+      ]
+    },
+    {
+      "event_id": 13,
+      "first_positive_time": 98.75,
+      "last_positive_time": 100.75,
+      "peak_time": 100.0,
+      "peak_score": 0.8272767066955566,
+      "support_start_time": 97.75,
+      "support_end_time": 101.75,
+      "num_windows": 9,
+      "original_action_ids": [
+        24
+      ]
+    },
+    {
+      "event_id": 14,
+      "first_positive_time": 109.5,
+      "last_positive_time": 109.5,
+      "peak_time": 109.5,
+      "peak_score": 0.6733260750770569,
+      "support_start_time": 108.5,
+      "support_end_time": 110.5,
+      "num_windows": 1,
+      "original_action_ids": [
+        25
+      ]
+    },
+    {
+      "event_id": 15,
+      "first_positive_time": 111.25,
+      "last_positive_time": 114.75,
+      "peak_time": 113.0,
+      "peak_score": 0.8776918053627014,
+      "support_start_time": 110.25,
+      "support_end_time": 115.75,
+      "num_windows": 15,
+      "original_action_ids": [
+        26
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "source": "both",
+      "peak_time": 1.6666666666666667,
+      "geometry_event_id": 1,
+      "closest_timestamp": 1.6666666666666667,
+      "closest_frame_id": 25,
+      "minimum_distance": 0.020088333729785114,
+      "action_event_ids": [
+        1
+      ],
+      "action_peak_times": [
+        1.0
+      ],
+      "action_peak_score": 0.8009020686149597,
+      "association_options": [],
+      "clip_start_time": 0.0,
+      "clip_end_time": 4.75,
+      "event_id": 1,
+      "clip_duration": 4.75,
+      "original_action_event_ids": [
+        1,
+        2,
+        3
+      ],
+      "verification": {
+        "status": "geometry_anchored",
+        "person_geometry": {
+          "total_frames": 72,
+          "valid_observations": 62,
+          "observation_coverage": 0.8611111111111112,
+          "minimum_separation": 0.0,
+          "maximum_separation": 3.2002330941622414,
+          "p90_separation": 2.9553276249865785,
+          "longest_near_person_seconds": 0.26666666666666666,
+          "longest_separated_seconds": 2.7333333333333334,
+          "longest_missing_seconds": 0.13333333333333333
+        },
+        "hoop_geometry": {
+          "start_time": 0.0,
+          "end_time": 4.75,
+          "total_frames": 72,
+          "valid_observations": 62,
+          "observation_coverage": 0.8611111111111112,
+          "minimum_distance": 0.020088333729785114,
+          "closest_frame_id": 25,
+          "closest_timestamp": 1.6666666666666667,
+          "approach_magnitude": 0.3347014843154005,
+          "departure_magnitude": 0.3612446959144505
+        },
+        "shared_geometry_events": [
+          {
+            "geometry_event_id": 1,
+            "closest_timestamp": 1.6666666666666667,
+            "shared_observations": 2
+          }
+        ],
+        "sustained_separation": true,
+        "sufficient_observations": false,
+        "keep": true
+      }
+    },
+    {
+      "source": "both",
+      "peak_time": 7.333333333333333,
+      "geometry_event_id": 2,
+      "closest_timestamp": 7.333333333333333,
+      "closest_frame_id": 110,
+      "minimum_distance": 0.012332690291065769,
+      "action_event_ids": [
+        2
+      ],
+      "action_peak_times": [
+        5.5
+      ],
+      "action_peak_score": 0.7917578816413879,
+      "association_options": [],
+      "clip_start_time": 3.75,
+      "clip_end_time": 9.5,
+      "event_id": 2,
+      "clip_duration": 5.75,
+      "original_action_event_ids": [
+        4
+      ],
+      "verification": {
+        "status": "geometry_anchored",
+        "person_geometry": {
+          "total_frames": 86,
+          "valid_observations": 74,
+          "observation_coverage": 0.8604651162790697,
+          "minimum_separation": 0.0,
+          "maximum_separation": 3.311108096138362,
+          "p90_separation": 3.064904125663617,
+          "longest_near_person_seconds": 0.7333333333333334,
+          "longest_separated_seconds": 1.6000000000000005,
+          "longest_missing_seconds": 0.20000000000000018
+        },
+        "hoop_geometry": {
+          "start_time": 3.75,
+          "end_time": 9.5,
+          "total_frames": 86,
+          "valid_observations": 74,
+          "observation_coverage": 0.8604651162790697,
+          "minimum_distance": 0.012332690291065769,
+          "closest_frame_id": 110,
+          "closest_timestamp": 7.333333333333333,
+          "approach_magnitude": 0.3690003393531699,
+          "departure_magnitude": 0.16561218574995779
+        },
+        "shared_geometry_events": [
+          {
+            "geometry_event_id": 2,
+            "closest_timestamp": 7.333333333333333,
+            "shared_observations": 3
+          }
+        ],
+        "sustained_separation": true,
+        "sufficient_observations": false,
+        "keep": true
+      }
+    },
+    {
+      "source": "both",
+      "peak_time": 13.4,
+      "geometry_event_id": 3,
+      "closest_timestamp": 13.4,
+      "closest_frame_id": 201,
+      "minimum_distance": 0.022889468590011147,
+      "action_event_ids": [
+        3
+      ],
+      "action_peak_times": [
+        13.25
+      ],
+      "action_peak_score": 0.8723542094230652,
+      "association_options": [],
+      "clip_start_time": 10.25,
+      "clip_end_time": 16.0,
+      "event_id": 3,
+      "clip_duration": 5.75,
+      "original_action_event_ids": [
+        5
+      ],
+      "verification": {
+        "status": "geometry_anchored",
+        "person_geometry": {
+          "total_frames": 87,
+          "valid_observations": 73,
+          "observation_coverage": 0.8390804597701149,
+          "minimum_separation": 0.0,
+          "maximum_separation": 2.222691857379782,
+          "p90_separation": 2.0303033174491474,
+          "longest_near_person_seconds": 1.6666666666666679,
+          "longest_separated_seconds": 1.5999999999999996,
+          "longest_missing_seconds": 0.40000000000000036
+        },
+        "hoop_geometry": {
+          "start_time": 10.25,
+          "end_time": 16.0,
+          "total_frames": 87,
+          "valid_observations": 73,
+          "observation_coverage": 0.8390804597701149,
+          "minimum_distance": 0.022889468590011147,
+          "closest_frame_id": 201,
+          "closest_timestamp": 13.4,
+          "approach_magnitude": 0.2701111972439336,
+          "departure_magnitude": 0.13347420187535017
+        },
+        "shared_geometry_events": [
+          {
+            "geometry_event_id": 3,
+            "closest_timestamp": 13.4,
+            "shared_observations": 2
+          }
+        ],
+        "sustained_separation": true,
+        "sufficient_observations": false,
+        "keep": true
+      }
+    },
+    {
+      "source": "both",
+      "peak_time": 18.066666666666666,
+      "geometry_event_id": 4,
+      "closest_timestamp": 18.066666666666666,
+      "closest_frame_id": 271,
+      "minimum_distance": 0.024719208818663494,
+      "action_event_ids": [
+        4
+      ],
+      "action_peak_times": [
+        18.25
+      ],
+      "action_peak_score": 0.7942677736282349,
+      "association_options": [],
+      "clip_start_time": 13.5,
+      "clip_end_time": 20.066666666666666,
+      "event_id": 4,
+      "clip_duration": 6.566666666666666,
+      "original_action_event_ids": [
+        6,
+        7
+      ],
+      "verification": {
+        "status": "geometry_anchored",
+        "person_geometry": {
+          "total_frames": 99,
+          "valid_observations": 79,
+          "observation_coverage": 0.797979797979798,
+          "minimum_separation": 0.0,
+          "maximum_separation": 2.222691857379782,
+          "p90_separation": 1.9358051336339206,
+          "longest_near_person_seconds": 0.3333333333333357,
+          "longest_separated_seconds": 2.8000000000000007,
+          "longest_missing_seconds": 0.40000000000000036
+        },
+        "hoop_geometry": {
+          "start_time": 13.5,
+          "end_time": 20.066666666666666,
+          "total_frames": 99,
+          "valid_observations": 79,
+          "observation_coverage": 0.797979797979798,
+          "minimum_distance": 0.024719208818663494,
+          "closest_frame_id": 271,
+          "closest_timestamp": 18.066666666666666,
+          "approach_magnitude": 0.13164446164669782,
+          "departure_magnitude": 0.29837562091215475
+        },
+        "shared_geometry_events": [
+          {
+            "geometry_event_id": 4,
+            "closest_timestamp": 18.066666666666666,
+            "shared_observations": 3
+          }
+        ],
+        "sustained_separation": true,
+        "sufficient_observations": false,
+        "keep": true
+      }
+    },
+    {
+      "source": "both",
+      "peak_time": 28.066666666666666,
+      "geometry_event_id": 5,
+      "closest_timestamp": 28.066666666666666,
+      "closest_frame_id": 421,
+      "minimum_distance": 0.021345440952276782,
+      "action_event_ids": [
+        5
+      ],
+      "action_peak_times": [
+        27.5
+      ],
+      "action_peak_score": 0.8299939632415771,
+      "association_options": [],
+      "clip_start_time": 24.5,
+      "clip_end_time": 31.5,
+      "event_id": 5,
+      "clip_duration": 7.0,
+      "original_action_event_ids": [
+        8,
+        9
+      ],
+      "verification": {
+        "status": "geometry_anchored",
+        "person_geometry": {
+          "total_frames": 105,
+          "valid_observations": 71,
+          "observation_coverage": 0.6761904761904762,
+          "minimum_separation": 0.0,
+          "maximum_separation": 3.3298538040001833,
+          "p90_separation": 3.1508540435180143,
+          "longest_near_person_seconds": 0.3999999999999986,
+          "longest_separated_seconds": 1.2666666666666657,
+          "longest_missing_seconds": 0.6666666666666679
+        },
+        "hoop_geometry": {
+          "start_time": 24.5,
+          "end_time": 31.5,
+          "total_frames": 105,
+          "valid_observations": 71,
+          "observation_coverage": 0.6761904761904762,
+          "minimum_distance": 0.021345440952276782,
+          "closest_frame_id": 421,
+          "closest_timestamp": 28.066666666666666,
+          "approach_magnitude": 0.4272599981903365,
+          "departure_magnitude": 0.4358219611929641
+        },
+        "shared_geometry_events": [
+          {
+            "geometry_event_id": 5,
+            "closest_timestamp": 28.066666666666666,
+            "shared_observations": 2
+          }
+        ],
+        "sustained_separation": true,
+        "sufficient_observations": false,
+        "keep": true
+      }
+    },
+    {
+      "source": "both",
+      "peak_time": 41.4,
+      "geometry_event_id": 6,
+      "closest_timestamp": 41.4,
+      "closest_frame_id": 621,
+      "minimum_distance": 0.017521817949058157,
+      "action_event_ids": [
+        6
+      ],
+      "action_peak_times": [
+        41.25
+      ],
+      "action_peak_score": 0.7470909357070923,
+      "association_options": [],
+      "clip_start_time": 38.4,
+      "clip_end_time": 43.5,
+      "event_id": 6,
+      "clip_duration": 5.100000000000001,
+      "original_action_event_ids": [
+        10,
+        11
+      ],
+      "verification": {
+        "status": "geometry_anchored",
+        "person_geometry": {
+          "total_frames": 77,
+          "valid_observations": 45,
+          "observation_coverage": 0.5844155844155844,
+          "minimum_separation": 0.0,
+          "maximum_separation": 0.8526128174330817,
+          "p90_separation": 0.5813742058943205,
+          "longest_near_person_seconds": 1.4666666666666686,
+          "longest_separated_seconds": 0.46666666666666856,
+          "longest_missing_seconds": 0.8000000000000043
+        },
+        "hoop_geometry": {
+          "start_time": 38.4,
+          "end_time": 43.5,
+          "total_frames": 77,
+          "valid_observations": 45,
+          "observation_coverage": 0.5844155844155844,
+          "minimum_distance": 0.017521817949058157,
+          "closest_frame_id": 621,
+          "closest_timestamp": 41.4,
+          "approach_magnitude": 0.2414823923324591,
+          "departure_magnitude": 0.16708216967811046
+        },
+        "shared_geometry_events": [
+          {
+            "geometry_event_id": 6,
+            "closest_timestamp": 41.4,
+            "shared_observations": 4
+          }
+        ],
+        "sustained_separation": true,
+        "sufficient_observations": false,
+        "keep": true
+      }
+    },
+    {
+      "source": "both",
+      "peak_time": 48.93333333333333,
+      "geometry_event_id": 7,
+      "closest_timestamp": 48.93333333333333,
+      "closest_frame_id": 734,
+      "minimum_distance": 0.012283948688601646,
+      "action_event_ids": [
+        7
+      ],
+      "action_peak_times": [
+        48.0
+      ],
+      "action_peak_score": 0.8110252618789673,
+      "association_options": [],
+      "clip_start_time": 45.25,
+      "clip_end_time": 51.5,
+      "event_id": 7,
+      "clip_duration": 6.25,
+      "original_action_event_ids": [
+        12,
+        13
+      ],
+      "verification": {
+        "status": "geometry_anchored",
+        "person_geometry": {
+          "total_frames": 94,
+          "valid_observations": 63,
+          "observation_coverage": 0.6702127659574468,
+          "minimum_separation": 0.0,
+          "maximum_separation": 1.335649788223447,
+          "p90_separation": 1.0591445204993943,
+          "longest_near_person_seconds": 2.133333333333333,
+          "longest_separated_seconds": 0.8000000000000043,
+          "longest_missing_seconds": 0.8666666666666671
+        },
+        "hoop_geometry": {
+          "start_time": 45.25,
+          "end_time": 51.5,
+          "total_frames": 94,
+          "valid_observations": 63,
+          "observation_coverage": 0.6702127659574468,
+          "minimum_distance": 0.012283948688601646,
+          "closest_frame_id": 734,
+          "closest_timestamp": 48.93333333333333,
+          "approach_magnitude": 0.2863578187226364,
+          "departure_magnitude": 0.16527205829954858
+        },
+        "shared_geometry_events": [
+          {
+            "geometry_event_id": 7,
+            "closest_timestamp": 48.93333333333333,
+            "shared_observations": 4
+          }
+        ],
+        "sustained_separation": true,
+        "sufficient_observations": false,
+        "keep": true
+      }
+    },
+    {
+      "source": "both",
+      "peak_time": 56.06666666666667,
+      "geometry_event_id": 8,
+      "closest_timestamp": 56.06666666666667,
+      "closest_frame_id": 841,
+      "minimum_distance": 0.015449628294571088,
+      "action_event_ids": [
+        8
+      ],
+      "action_peak_times": [
+        56.0
+      ],
+      "action_peak_score": 0.8242018222808838,
+      "association_options": [],
+      "clip_start_time": 52.75,
+      "clip_end_time": 58.75,
+      "event_id": 8,
+      "clip_duration": 6.0,
+      "original_action_event_ids": [
+        14
+      ],
+      "verification": {
+        "status": "geometry_anchored",
+        "person_geometry": {
+          "total_frames": 90,
+          "valid_observations": 70,
+          "observation_coverage": 0.7777777777777778,
+          "minimum_separation": 0.0,
+          "maximum_separation": 2.09592905643527,
+          "p90_separation": 2.0038285025782474,
+          "longest_near_person_seconds": 0.9333333333333371,
+          "longest_separated_seconds": 2.8000000000000043,
+          "longest_missing_seconds": 0.8000000000000043
+        },
+        "hoop_geometry": {
+          "start_time": 52.75,
+          "end_time": 58.75,
+          "total_frames": 90,
+          "valid_observations": 70,
+          "observation_coverage": 0.7777777777777778,
+          "minimum_distance": 0.015449628294571088,
+          "closest_frame_id": 841,
+          "closest_timestamp": 56.06666666666667,
+          "approach_magnitude": 0.2703062568052847,
+          "departure_magnitude": 0.1659033543578234
+        },
+        "shared_geometry_events": [
+          {
+            "geometry_event_id": 8,
+            "closest_timestamp": 56.06666666666667,
+            "shared_observations": 12
+          }
+        ],
+        "sustained_separation": true,
+        "sufficient_observations": false,
+        "keep": true
+      }
+    },
+    {
+      "source": "both",
+      "peak_time": 66.0,
+      "geometry_event_id": 9,
+      "closest_timestamp": 66.0,
+      "closest_frame_id": 990,
+      "minimum_distance": 0.018261595143704613,
+      "action_event_ids": [
+        9
+      ],
+      "action_peak_times": [
+        65.25
+      ],
+      "action_peak_score": 0.8273324966430664,
+      "association_options": [],
+      "clip_start_time": 62.25,
+      "clip_end_time": 70.0,
+      "event_id": 9,
+      "clip_duration": 7.75,
+      "original_action_event_ids": [
+        15
+      ],
+      "verification": {
+        "status": "geometry_anchored",
+        "person_geometry": {
+          "total_frames": 117,
+          "valid_observations": 109,
+          "observation_coverage": 0.9316239316239316,
+          "minimum_separation": 0.0,
+          "maximum_separation": 1.8479792553715846,
+          "p90_separation": 1.7751498644045023,
+          "longest_near_person_seconds": 0.6666666666666643,
+          "longest_separated_seconds": 3.5999999999999943,
+          "longest_missing_seconds": 0.20000000000000284
+        },
+        "hoop_geometry": {
+          "start_time": 62.25,
+          "end_time": 70.0,
+          "total_frames": 117,
+          "valid_observations": 109,
+          "observation_coverage": 0.9316239316239316,
+          "minimum_distance": 0.018261595143704613,
+          "closest_frame_id": 990,
+          "closest_timestamp": 66.0,
+          "approach_magnitude": 0.38773888044111876,
+          "departure_magnitude": 0.1531980654168203
+        },
+        "shared_geometry_events": [
+          {
+            "geometry_event_id": 9,
+            "closest_timestamp": 66.0,
+            "shared_observations": 1
+          }
+        ],
+        "sustained_separation": true,
+        "sufficient_observations": false,
+        "keep": true
+      }
+    },
+    {
+      "source": "both",
+      "peak_time": 73.73333333333333,
+      "geometry_event_id": 10,
+      "closest_timestamp": 73.73333333333333,
+      "closest_frame_id": 1106,
+      "minimum_distance": 0.02209367747725909,
+      "action_event_ids": [
+        10
+      ],
+      "action_peak_times": [
+        73.0
+      ],
+      "action_peak_score": 0.7716730833053589,
+      "association_options": [],
+      "clip_start_time": 70.25,
+      "clip_end_time": 76.75,
+      "event_id": 10,
+      "clip_duration": 6.5,
+      "original_action_event_ids": [
+        16,
+        17,
+        18
+      ],
+      "verification": {
+        "status": "geometry_anchored",
+        "person_geometry": {
+          "total_frames": 98,
+          "valid_observations": 87,
+          "observation_coverage": 0.8877551020408163,
+          "minimum_separation": 0.0,
+          "maximum_separation": 1.2956115801903823,
+          "p90_separation": 1.1927570946199324,
+          "longest_near_person_seconds": 0.7999999999999972,
+          "longest_separated_seconds": 1.7999999999999972,
+          "longest_missing_seconds": 0.3333333333333286
+        },
+        "hoop_geometry": {
+          "start_time": 70.25,
+          "end_time": 76.75,
+          "total_frames": 98,
+          "valid_observations": 87,
+          "observation_coverage": 0.8877551020408163,
+          "minimum_distance": 0.02209367747725909,
+          "closest_frame_id": 1106,
+          "closest_timestamp": 73.73333333333333,
+          "approach_magnitude": 0.15884087443536013,
+          "departure_magnitude": 0.1295803641040875
+        },
+        "shared_geometry_events": [
+          {
+            "geometry_event_id": 10,
+            "closest_timestamp": 73.73333333333333,
+            "shared_observations": 5
+          }
+        ],
+        "sustained_separation": true,
+        "sufficient_observations": false,
+        "keep": true
+      }
+    },
+    {
+      "source": "both",
+      "peak_time": 80.0,
+      "geometry_event_id": 11,
+      "closest_timestamp": 80.0,
+      "closest_frame_id": 1200,
+      "minimum_distance": 0.018056647944726938,
+      "action_event_ids": [
+        11
+      ],
+      "action_peak_times": [
+        79.25
+      ],
+      "action_peak_score": 0.7993963360786438,
+      "association_options": [],
+      "clip_start_time": 76.75,
+      "clip_end_time": 82.5,
+      "event_id": 11,
+      "clip_duration": 5.75,
+      "original_action_event_ids": [
+        19,
+        20,
+        21
+      ],
+      "verification": {
+        "status": "geometry_anchored",
+        "person_geometry": {
+          "total_frames": 86,
+          "valid_observations": 52,
+          "observation_coverage": 0.6046511627906976,
+          "minimum_separation": 0.0,
+          "maximum_separation": 0.7322017093808194,
+          "p90_separation": 0.4868394582006046,
+          "longest_near_person_seconds": 0.5999999999999943,
+          "longest_separated_seconds": 0.46666666666666856,
+          "longest_missing_seconds": 0.4000000000000057
+        },
+        "hoop_geometry": {
+          "start_time": 76.75,
+          "end_time": 82.5,
+          "total_frames": 86,
+          "valid_observations": 52,
+          "observation_coverage": 0.6046511627906976,
+          "minimum_distance": 0.018056647944726938,
+          "closest_frame_id": 1200,
+          "closest_timestamp": 80.0,
+          "approach_magnitude": 0.13816764337987875,
+          "departure_magnitude": 0.15265292372328482
+        },
+        "shared_geometry_events": [
+          {
+            "geometry_event_id": 11,
+            "closest_timestamp": 80.0,
+            "shared_observations": 4
+          }
+        ],
+        "sustained_separation": true,
+        "sufficient_observations": false,
+        "keep": true
+      }
+    },
+    {
+      "source": "both",
+      "peak_time": 88.0,
+      "geometry_event_id": 12,
+      "closest_timestamp": 88.0,
+      "closest_frame_id": 1320,
+      "minimum_distance": 0.015860651383901834,
+      "action_event_ids": [
+        12
+      ],
+      "action_peak_times": [
+        86.5
+      ],
+      "action_peak_score": 0.8054876923561096,
+      "association_options": [],
+      "clip_start_time": 84.75,
+      "clip_end_time": 90.0,
+      "event_id": 12,
+      "clip_duration": 5.25,
+      "original_action_event_ids": [
+        22,
+        23
+      ],
+      "verification": {
+        "status": "geometry_anchored",
+        "person_geometry": {
+          "total_frames": 79,
+          "valid_observations": 64,
+          "observation_coverage": 0.810126582278481,
+          "minimum_separation": 0.0,
+          "maximum_separation": 2.592464875216578,
+          "p90_separation": 2.4630596455872245,
+          "longest_near_person_seconds": 0.6000000000000085,
+          "longest_separated_seconds": 1.4666666666666544,
+          "longest_missing_seconds": 0.20000000000000284
+        },
+        "hoop_geometry": {
+          "start_time": 84.75,
+          "end_time": 90.0,
+          "total_frames": 79,
+          "valid_observations": 64,
+          "observation_coverage": 0.810126582278481,
+          "minimum_distance": 0.015860651383901834,
+          "closest_frame_id": 1320,
+          "closest_timestamp": 88.0,
+          "approach_magnitude": 0.3120248568277181,
+          "departure_magnitude": 0.13366414713945465
+        },
+        "shared_geometry_events": [
+          {
+            "geometry_event_id": 12,
+            "closest_timestamp": 88.0,
+            "shared_observations": 6
+          }
+        ],
+        "sustained_separation": true,
+        "sufficient_observations": false,
+        "keep": true
+      }
+    },
+    {
+      "source": "both",
+      "peak_time": 100.8,
+      "geometry_event_id": 13,
+      "closest_timestamp": 100.8,
+      "closest_frame_id": 1512,
+      "minimum_distance": 0.016887103322841077,
+      "action_event_ids": [
+        13
+      ],
+      "action_peak_times": [
+        100.0
+      ],
+      "action_peak_score": 0.8272767066955566,
+      "association_options": [],
+      "clip_start_time": 97.25,
+      "clip_end_time": 102.8,
+      "event_id": 13,
+      "clip_duration": 5.549999999999997,
+      "original_action_event_ids": [
+        24
+      ],
+      "verification": {
+        "status": "geometry_anchored",
+        "person_geometry": {
+          "total_frames": 84,
+          "valid_observations": 72,
+          "observation_coverage": 0.8571428571428571,
+          "minimum_separation": 0.0,
+          "maximum_separation": 2.364391796961316,
+          "p90_separation": 2.0751827577277524,
+          "longest_near_person_seconds": 1.2666666666666657,
+          "longest_separated_seconds": 1.9333333333333371,
+          "longest_missing_seconds": 0.3999999999999915
+        },
+        "hoop_geometry": {
+          "start_time": 97.25,
+          "end_time": 102.8,
+          "total_frames": 84,
+          "valid_observations": 72,
+          "observation_coverage": 0.8571428571428571,
+          "minimum_distance": 0.016887103322841077,
+          "closest_frame_id": 1512,
+          "closest_timestamp": 100.8,
+          "approach_magnitude": 0.35269790130047585,
+          "departure_magnitude": 0.20184594521973573
+        },
+        "shared_geometry_events": [
+          {
+            "geometry_event_id": 13,
+            "closest_timestamp": 100.8,
+            "shared_observations": 4
+          }
+        ],
+        "sustained_separation": true,
+        "sufficient_observations": false,
+        "keep": true
+      }
+    },
+    {
+      "source": "action_only",
+      "peak_time": 109.5,
+      "geometry_event_id": null,
+      "closest_timestamp": null,
+      "closest_frame_id": null,
+      "minimum_distance": null,
+      "action_event_ids": [
+        14
+      ],
+      "action_peak_times": [
+        109.5
+      ],
+      "action_peak_score": 0.6733260750770569,
+      "association_options": [],
+      "clip_start_time": 108.0,
+      "clip_end_time": 111.0,
+      "event_id": 14,
+      "clip_duration": 3.0,
+      "original_action_event_ids": [
+        25
+      ],
+      "verification": {
+        "status": "insufficient_evidence",
+        "person_geometry": {
+          "total_frames": 46,
+          "valid_observations": 28,
+          "observation_coverage": 0.6086956521739131,
+          "minimum_separation": 0.0,
+          "maximum_separation": 0.0,
+          "p90_separation": 0.0,
+          "longest_near_person_seconds": 0.9333333333333371,
+          "longest_separated_seconds": 0.0,
+          "longest_missing_seconds": 0.4000000000000057
+        },
+        "hoop_geometry": {
+          "start_time": 108.0,
+          "end_time": 111.0,
+          "total_frames": 46,
+          "valid_observations": 28,
+          "observation_coverage": 0.6086956521739131,
+          "minimum_distance": 0.2248029157527471,
+          "closest_frame_id": 1655,
+          "closest_timestamp": 110.33333333333333,
+          "approach_magnitude": 0.1670091917580059,
+          "departure_magnitude": 0.05630913871046647
+        },
+        "shared_geometry_events": [],
+        "sustained_separation": false,
+        "sufficient_observations": false,
+        "keep": true
+      }
+    },
+    {
+      "source": "both",
+      "peak_time": 113.66666666666667,
+      "geometry_event_id": 14,
+      "closest_timestamp": 113.66666666666667,
+      "closest_frame_id": 1705,
+      "minimum_distance": 0.015281916629242784,
+      "action_event_ids": [
+        15
+      ],
+      "action_peak_times": [
+        113.0
+      ],
+      "action_peak_score": 0.8776918053627014,
+      "association_options": [],
+      "clip_start_time": 109.75,
+      "clip_end_time": 116.25,
+      "event_id": 15,
+      "clip_duration": 6.5,
+      "original_action_event_ids": [
+        26
+      ],
+      "verification": {
+        "status": "geometry_anchored",
+        "person_geometry": {
+          "total_frames": 97,
+          "valid_observations": 78,
+          "observation_coverage": 0.8041237113402062,
+          "minimum_separation": 0.0,
+          "maximum_separation": 2.319613333604369,
+          "p90_separation": 1.2125488797687076,
+          "longest_near_person_seconds": 0.9333333333333371,
+          "longest_separated_seconds": 1.4666666666666544,
+          "longest_missing_seconds": 0.2666666666666657
+        },
+        "hoop_geometry": {
+          "start_time": 109.75,
+          "end_time": 116.25,
+          "total_frames": 97,
+          "valid_observations": 82,
+          "observation_coverage": 0.845360824742268,
+          "minimum_distance": 0.015281916629242784,
+          "closest_frame_id": 1705,
+          "closest_timestamp": 113.66666666666667,
+          "approach_magnitude": 0.2658301378339708,
+          "departure_magnitude": 0.2637924246117391
+        },
+        "shared_geometry_events": [
+          {
+            "geometry_event_id": 14,
+            "closest_timestamp": 113.66666666666667,
+            "shared_observations": 3
+          }
+        ],
+        "sustained_separation": true,
+        "sufficient_observations": false,
+        "keep": true
+      }
+    }
+  ]
+}

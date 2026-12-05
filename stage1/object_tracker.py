@@ -20,10 +20,12 @@ import numpy as np
 # Candidate lists are ordered by inference pass, not cross-model confidence.
 BALL_KEYS = ("primary_balls", "fallback_balls", "roi_balls")
 # Hoop timing defaults are expressed in seconds (about five frames at
-# 30 FPS); association distance remains in original-image pixels.
+# 30 FPS). Scale the association gate by the source image diagonal.
 HOOP_SMOOTH_SECONDS = 5 / 30
 HOOP_MAX_MISSING_SECONDS = 5 / 30
-HOOP_MAX_DISTANCE = 60.0
+HOOP_REFERENCE_DIAGONAL = float(np.hypot(1920, 1080))
+HOOP_MAX_DISTANCE = 60.0  # Reference-FHD pixels; retained for legacy callers.
+HOOP_MAX_NORMALIZED_DISTANCE = HOOP_MAX_DISTANCE / HOOP_REFERENCE_DIAGONAL
 # Dimensionless thresholds for within-frame duplicate consolidation.
 BALL_DUPLICATE_IOU = 0.50
 BALL_DUPLICATE_NORMALIZED_DISTANCE = 0.40
@@ -172,8 +174,9 @@ def localize_hoops(
     Reacquisition after expiration selects the highest-confidence candidate;
     there is no persistent identity guarantee when multiple hoops are visible.
     """
-    if smooth_seconds <= 0 or max_missing_seconds < 0:
-        raise ValueError("Invalid hoop time thresholds")
+    if (not np.isfinite([smooth_seconds, max_missing_seconds, max_distance]).all()
+            or smooth_seconds <= 0 or max_missing_seconds < 0 or max_distance < 0):
+        raise ValueError("Invalid hoop association thresholds")
 
     # Store timestamped raw observations, not recursively smoothed boxes.
     history = deque()
@@ -687,7 +690,7 @@ class ObjectTracker:
         self,
         hoop_smooth_seconds=HOOP_SMOOTH_SECONDS,
         hoop_max_missing_seconds=HOOP_MAX_MISSING_SECONDS,
-        hoop_max_distance=HOOP_MAX_DISTANCE,
+        hoop_max_distance=None,
         ball_duplicate_iou=BALL_DUPLICATE_IOU,
         ball_duplicate_normalized_distance=BALL_DUPLICATE_NORMALIZED_DISTANCE,
         ball_duplicate_size_similarity=BALL_DUPLICATE_SIZE_SIMILARITY,
@@ -696,13 +699,19 @@ class ObjectTracker:
         ball_initial_velocity_std=BALL_INITIAL_VELOCITY_STD,
         ball_gate_d2=BALL_GATE_D2,
         ball_max_missing_seconds=BALL_MAX_MISSING_SECONDS,
+        *,
+        hoop_max_normalized_distance=None,
     ):
         """Store configurable tracking thresholds and model parameters.
 
         Args:
             hoop_smooth_seconds: Trailing hoop median window in seconds.
             hoop_max_missing_seconds: Hoop observation timeout in seconds.
-            hoop_max_distance: Hoop association distance in pixels.
+            hoop_max_distance: Optional legacy gate in reference-FHD pixels.
+                Scales with source diagonal; not a fixed source-pixel gate.
+            hoop_max_normalized_distance: Maximum center distance divided by
+                the source diagonal. Defaults to 60 / hypot(1920, 1080).
+                Specify at most one of the two gate parameters.
             ball_duplicate_iou: Minimum duplicate IoU.
             ball_duplicate_normalized_distance: Maximum scale-relative distance.
             ball_duplicate_size_similarity: Minimum ratio of box scales.
@@ -715,10 +724,23 @@ class ObjectTracker:
         Values are stored for reproducibility; tracking routines perform their
         own applicable input checks when processing the cache.
         """
+        if hoop_max_distance is not None and hoop_max_normalized_distance is not None:
+            raise ValueError("Specify only one hoop distance parameter")
+        if hoop_max_normalized_distance is None:
+            reference_pixels = HOOP_MAX_DISTANCE if hoop_max_distance is None else float(hoop_max_distance)
+            hoop_max_normalized_distance = reference_pixels / HOOP_REFERENCE_DIAGONAL
+        else:
+            hoop_max_normalized_distance = float(hoop_max_normalized_distance)
+            reference_pixels = hoop_max_normalized_distance * HOOP_REFERENCE_DIAGONAL
+        if not np.isfinite(hoop_max_normalized_distance) or hoop_max_normalized_distance < 0:
+            raise ValueError("Invalid normalized hoop distance")
         self.configuration = {
             "hoop_smooth_seconds": hoop_smooth_seconds,
             "hoop_max_missing_seconds": hoop_max_missing_seconds,
-            "hoop_max_distance": hoop_max_distance,
+            "hoop_max_distance": reference_pixels,  # Reference-FHD pixels.
+            "hoop_max_normalized_distance": hoop_max_normalized_distance,
+            "hoop_distance_reference_diagonal": HOOP_REFERENCE_DIAGONAL,
+            "hoop_distance_normalization": "image_diagonal",
             "ball_duplicate_iou": ball_duplicate_iou,
             "ball_duplicate_normalized_distance": ball_duplicate_normalized_distance,
             "ball_duplicate_size_similarity": ball_duplicate_size_similarity,
@@ -762,12 +784,14 @@ class ObjectTracker:
         # Normalize by the image diagonal to keep the Kalman noise model
         # comparable across image resolutions at the same aspect ratio.
         image_scale = float(np.hypot(width, height))
+        # Convert the dimensionless gate to this source's pixels.
+        hoop_gate_pixels = cfg["hoop_max_normalized_distance"] * image_scale
         persons = [select_person(frame["persons"]) for frame in frames]
         hoops = localize_hoops(
             frames,
             smooth_seconds=cfg["hoop_smooth_seconds"],
             max_missing_seconds=cfg["hoop_max_missing_seconds"],
-            max_distance=cfg["hoop_max_distance"],
+            max_distance=hoop_gate_pixels,
         )
         candidates = [
             merge_ball_candidates(
@@ -795,7 +819,7 @@ class ObjectTracker:
             "start_time": payload["start_time"],
             "end_time": payload["end_time"],
             "detection_configuration": deepcopy(payload["configuration"]),
-            "configuration": dict(cfg),
+            "configuration": {**cfg, "hoop_max_distance_pixels": hoop_gate_pixels},
             "frames": [
                 {
                     "frame_id": frame["frame_id"],
