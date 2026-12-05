@@ -1,0 +1,62 @@
+{
+  "source_video": "session_01.mp4",
+  "pose_cache": "stage1/test/test_phase5/outputs/keyframe_models/20261204_203637_590027/development/pose_cache.json",
+  "pose_cache_sha256": "fe6b64cf8f1c20531b56b5d08e660333bacf4126f2ba7e3817d6f33eb6119efa",
+  "script_hashes": {
+    "test_shot_keyframe_models.py": "c068d8a815abf36e284815a258fa36e3151a75673c2c7a7cc49707dfc6bda2d5",
+    "test_keyframe_refinement.py": "c42cb80636c1a3d1bb1eca0dcb19fbf14b1c1a5776fa69ac9e4cc98b9408ec79",
+    "test_bic_selection.py": "156fe659d1314acf63c8941044e1680d98e666230ae6c30b84f636d3bb188687",
+    "test_bic_generalization.py": "e558ecc253befdd15d137783a980335e0c7cda99653d8ae1fdf8234658d7d7f5",
+    "test_full_clip_fitting.py": "a224d712fe00514fe3067e0f3b46b4ef82c469e27bfe9db55aa2ee7249048d10",
+    "test_gap_aware_fitting.py": "1813c08286a3c3e96392eb65699a4ae31a1d54375cfaf802bcb9f90bcfe5ad2e",
+    "test_direct_pretakeoff.py": "5f65846e01f345ad3c18beea737012035b76d6e44a4d3d83588049d3905dde33",
+    "test_jump_cycle.py": "a4be0852e01a970d8018bb52b1b432a3c7422554f2edcabf2ec944487675462c"
+  },
+  "experiment_script_sha256": "d71e21751343d717c027e524c4c2fc31fca63c09fa12f4fa5895bf7eefbb6fc8",
+  "methods": [
+    "current_local",
+    "full_multiple",
+    "mixed_full_release_local_takeoff",
+    "shot_aware_sliding",
+    "shot_aware_jump_cycle"
+  ],
+  "normal_only": false,
+  "shooting_threshold_from_phase4": 0.67,
+  "base_config": {
+    "pose_imgsz": 640,
+    "pose_conf": 0.25,
+    "keypoint_conf": 0.3,
+    "person_iou": 0.3,
+    "crop_margin": 0.25,
+    "lookback": 2.5,
+    "before_anchor": 0.2,
+    "transition_window": 0.18,
+    "min_samples": 2,
+    "bbox_near": 0.1,
+    "bbox_far": 0.15,
+    "wrist_near": 0.18,
+    "wrist_far": 0.22,
+    "location_lookback": 0.2,
+    "edge_margin_px": 2.0
+  },
+  "refinement_config": {
+    "release_before": 0.4,
+    "release_after": 0.2,
+    "release_search_after": 0.05,
+    "takeoff_before": 0.65,
+    "takeoff_after": 0.12,
+    "max_gap": 0.12,
+    "min_samples": 3,
+    "min_span": 0.06,
+    "fit_gain": 0.2,
+    "min_release_slope": 0.2,
+    "min_release_rise": 0.035,
+    "min_takeoff_slope": 0.1,
+    "min_takeoff_rise": 0.018,
+    "action_search_radius": 1.5,
+    "transition_delay_baseline": 0.1001,
+    "pose_keypoint_conf": 0.3
+  },
+  "ranking": "Hard BIC; geometry interval, ball proximity (near > unknown > far), positive action window coverage, combined > bbox > ankle, delta BIC, earliest tie. Complete linear cycles use best delta per start; no duration constraint. Gaps diagnostic only in D/E. No release estimate or annotation offsets in D/E.",
+  "scope": "Development cache only. A/B/C reuse calibration fallback from development labels. Synthetic perturbations of same 14 shots, not independent test videos. No inference or PNG export. Weak/standing proxies not real footage. Phase 4 evidence retained except explicitly masked."
+}

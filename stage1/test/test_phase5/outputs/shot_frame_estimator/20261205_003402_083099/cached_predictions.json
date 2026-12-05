@@ -1,0 +1,464 @@
+{
+  "1": {
+    "release": {
+      "clip_frame_id": 18,
+      "clip_timestamp": 0.6006,
+      "source_frame_id": 18,
+      "source_timestamp": 0.6006
+    },
+    "nominal_keyframe": {
+      "clip_frame_id": 11,
+      "clip_timestamp": 0.367033,
+      "source_frame_id": 11,
+      "source_timestamp": 0.3670333333333333
+    },
+    "keyframe": {
+      "clip_frame_id": 11,
+      "clip_timestamp": 0.367033,
+      "source_frame_id": 11,
+      "source_timestamp": 0.3670333333333333
+    },
+    "ground_contact_point": [
+      142.04321670532227,
+      712.065673828125
+    ],
+    "release_method": "bbox_change_point",
+    "keyframe_method": "combined_change_point",
+    "point_method": "ankle_x_bbox_y",
+    "release_reliability": "supported",
+    "keyframe_reliability": "supported",
+    "localization_status": "estimated",
+    "raw_release_fit": true,
+    "raw_takeoff_fit": true,
+    "person_observation_gap_s": 0.2335666666666667
+  },
+  "2": {
+    "release": {
+      "clip_frame_id": 85,
+      "clip_timestamp": 2.836167,
+      "source_frame_id": 183,
+      "source_timestamp": 6.1061
+    },
+    "nominal_keyframe": {
+      "clip_frame_id": 79,
+      "clip_timestamp": 2.635967,
+      "source_frame_id": 177,
+      "source_timestamp": 5.9059
+    },
+    "keyframe": {
+      "clip_frame_id": 79,
+      "clip_timestamp": 2.635967,
+      "source_frame_id": 177,
+      "source_timestamp": 5.9059
+    },
+    "ground_contact_point": [
+      126.34992218017578,
+      714.4068603515625
+    ],
+    "release_method": "bbox_change_point",
+    "keyframe_method": "combined_change_point",
+    "point_method": "ankle_x_bbox_y",
+    "release_reliability": "supported",
+    "keyframe_reliability": "supported",
+    "localization_status": "estimated",
+    "raw_release_fit": true,
+    "raw_takeoff_fit": true,
+    "person_observation_gap_s": 0.2001999999999997
+  },
+  "3": {
+    "release": {
+      "clip_frame_id": 63,
+      "clip_timestamp": 2.1021,
+      "source_frame_id": 371,
+      "source_timestamp": 12.379033333333334
+    },
+    "nominal_keyframe": {
+      "clip_frame_id": 56,
+      "clip_timestamp": 1.868533,
+      "source_frame_id": 364,
+      "source_timestamp": 12.145466666666668
+    },
+    "keyframe": {
+      "clip_frame_id": 56,
+      "clip_timestamp": 1.868533,
+      "source_frame_id": 364,
+      "source_timestamp": 12.145466666666668
+    },
+    "ground_contact_point": [
+      390.53260040283203,
+      747.9889526367188
+    ],
+    "release_method": "bbox_change_point",
+    "keyframe_method": "combined_change_point",
+    "point_method": "ankle_x_bbox_y",
+    "release_reliability": "supported",
+    "keyframe_reliability": "supported",
+    "localization_status": "estimated",
+    "raw_release_fit": true,
+    "raw_takeoff_fit": true,
+    "person_observation_gap_s": 0.23356666666666648
+  },
+  "4": {
+    "release": {
+      "clip_frame_id": 95,
+      "clip_timestamp": 3.169833,
+      "source_frame_id": 515,
+      "source_timestamp": 17.183833333333332
+    },
+    "nominal_keyframe": {
+      "clip_frame_id": 84,
+      "clip_timestamp": 2.8028,
+      "source_frame_id": 504,
+      "source_timestamp": 16.8168
+    },
+    "keyframe": {
+      "clip_frame_id": 84,
+      "clip_timestamp": 2.8028,
+      "source_frame_id": 504,
+      "source_timestamp": 16.8168
+    },
+    "ground_contact_point": [
+      1084.8903770446777,
+      791.0039672851562
+    ],
+    "release_method": "bbox_change_point",
+    "keyframe_method": "combined_change_point",
+    "point_method": "ankle_x_bbox_y",
+    "release_reliability": "supported",
+    "keyframe_reliability": "supported",
+    "localization_status": "estimated",
+    "raw_release_fit": true,
+    "raw_takeoff_fit": true,
+    "person_observation_gap_s": 0.36703333333333177
+  },
+  "5": {
+    "release": {
+      "clip_frame_id": 73,
+      "clip_timestamp": 2.435767,
+      "source_frame_id": 808,
+      "source_timestamp": 26.960266666666666
+    },
+    "nominal_keyframe": {
+      "clip_frame_id": 68,
+      "clip_timestamp": 2.268933,
+      "source_frame_id": 803,
+      "source_timestamp": 26.793433333333333
+    },
+    "keyframe": {
+      "clip_frame_id": 68,
+      "clip_timestamp": 2.268933,
+      "source_frame_id": 803,
+      "source_timestamp": 26.793433333333333
+    },
+    "ground_contact_point": [
+      184.24476623535156,
+      821.5098266601562
+    ],
+    "release_method": "bbox_change_point",
+    "keyframe_method": "combined_change_point",
+    "point_method": "ankle_x_bbox_y",
+    "release_reliability": "supported",
+    "keyframe_reliability": "supported",
+    "localization_status": "estimated",
+    "raw_release_fit": true,
+    "raw_takeoff_fit": true,
+    "person_observation_gap_s": 0.16683333333333294
+  },
+  "6": {
+    "release": {
+      "clip_frame_id": 69,
+      "clip_timestamp": 2.3023,
+      "source_frame_id": 1210,
+      "source_timestamp": 40.373666666666665
+    },
+    "nominal_keyframe": {
+      "clip_frame_id": 65,
+      "clip_timestamp": 2.168833,
+      "source_frame_id": 1206,
+      "source_timestamp": 40.2402
+    },
+    "keyframe": {
+      "clip_frame_id": 65,
+      "clip_timestamp": 2.168833,
+      "source_frame_id": 1206,
+      "source_timestamp": 40.2402
+    },
+    "ground_contact_point": [
+      1042.9387512207031,
+      740.8160400390625
+    ],
+    "release_method": "bbox_change_point",
+    "keyframe_method": "combined_change_point",
+    "point_method": "ankle_x_bbox_y",
+    "release_reliability": "supported",
+    "keyframe_reliability": "supported",
+    "localization_status": "estimated",
+    "raw_release_fit": true,
+    "raw_takeoff_fit": true,
+    "person_observation_gap_s": 0.1334666666666635
+  },
+  "7": {
+    "release": {
+      "clip_frame_id": 69,
+      "clip_timestamp": 2.3023,
+      "source_frame_id": 1426,
+      "source_timestamp": 47.580866666666665
+    },
+    "nominal_keyframe": {
+      "clip_frame_id": 55,
+      "clip_timestamp": 1.835167,
+      "source_frame_id": 1412,
+      "source_timestamp": 47.113733333333336
+    },
+    "keyframe": {
+      "clip_frame_id": 55,
+      "clip_timestamp": 1.835167,
+      "source_frame_id": 1412,
+      "source_timestamp": 47.113733333333336
+    },
+    "ground_contact_point": [
+      448.0289306640625,
+      752.34765625
+    ],
+    "release_method": "bbox_change_point",
+    "keyframe_method": "combined_change_point",
+    "point_method": "ankle_x_bbox_y",
+    "release_reliability": "supported",
+    "keyframe_reliability": "supported",
+    "localization_status": "estimated",
+    "raw_release_fit": true,
+    "raw_takeoff_fit": true,
+    "person_observation_gap_s": 0.4671333333333294
+  },
+  "8": {
+    "release": {
+      "clip_frame_id": 74,
+      "clip_timestamp": 2.469133,
+      "source_frame_id": 1655,
+      "source_timestamp": 55.221833333333336
+    },
+    "nominal_keyframe": {
+      "clip_frame_id": 65,
+      "clip_timestamp": 2.168833,
+      "source_frame_id": 1646,
+      "source_timestamp": 54.921533333333336
+    },
+    "keyframe": {
+      "clip_frame_id": 65,
+      "clip_timestamp": 2.168833,
+      "source_frame_id": 1646,
+      "source_timestamp": 54.921533333333336
+    },
+    "ground_contact_point": [
+      1499.1091079711914,
+      787.3518676757812
+    ],
+    "release_method": "bbox_change_point",
+    "keyframe_method": "combined_change_point",
+    "point_method": "ankle_x_bbox_y",
+    "release_reliability": "supported",
+    "keyframe_reliability": "supported",
+    "localization_status": "estimated",
+    "raw_release_fit": true,
+    "raw_takeoff_fit": true,
+    "person_observation_gap_s": 0.3003
+  },
+  "9": {
+    "release": {
+      "clip_frame_id": 70,
+      "clip_timestamp": 2.335667,
+      "source_frame_id": 1944,
+      "source_timestamp": 64.8648
+    },
+    "nominal_keyframe": {
+      "clip_frame_id": 64,
+      "clip_timestamp": 2.135467,
+      "source_frame_id": 1938,
+      "source_timestamp": 64.6646
+    },
+    "keyframe": {
+      "clip_frame_id": 64,
+      "clip_timestamp": 2.135467,
+      "source_frame_id": 1938,
+      "source_timestamp": 64.6646
+    },
+    "ground_contact_point": [
+      180.7751235961914,
+      803.9026489257812
+    ],
+    "release_method": "bbox_change_point",
+    "keyframe_method": "combined_change_point",
+    "point_method": "ankle_x_bbox_y",
+    "release_reliability": "supported",
+    "keyframe_reliability": "supported",
+    "localization_status": "estimated",
+    "raw_release_fit": true,
+    "raw_takeoff_fit": true,
+    "person_observation_gap_s": 0.20020000000000948
+  },
+  "10": {
+    "release": {
+      "clip_frame_id": 74,
+      "clip_timestamp": 2.469133,
+      "source_frame_id": 2180,
+      "source_timestamp": 72.73933333333333
+    },
+    "nominal_keyframe": {
+      "clip_frame_id": 69,
+      "clip_timestamp": 2.3023,
+      "source_frame_id": 2175,
+      "source_timestamp": 72.5725
+    },
+    "keyframe": {
+      "clip_frame_id": 69,
+      "clip_timestamp": 2.3023,
+      "source_frame_id": 2175,
+      "source_timestamp": 72.5725
+    },
+    "ground_contact_point": [
+      526.6715850830078,
+      788.466796875
+    ],
+    "release_method": "bbox_change_point",
+    "keyframe_method": "combined_change_point",
+    "point_method": "ankle_x_bbox_y",
+    "release_reliability": "supported",
+    "keyframe_reliability": "supported",
+    "localization_status": "estimated",
+    "raw_release_fit": true,
+    "raw_takeoff_fit": true,
+    "person_observation_gap_s": 0.1668333333333294
+  },
+  "11": {
+    "release": {
+      "clip_frame_id": 70,
+      "clip_timestamp": 2.335667,
+      "source_frame_id": 2360,
+      "source_timestamp": 78.74533333333333
+    },
+    "nominal_keyframe": {
+      "clip_frame_id": 63,
+      "clip_timestamp": 2.1021,
+      "source_frame_id": 2353,
+      "source_timestamp": 78.51176666666667
+    },
+    "keyframe": {
+      "clip_frame_id": 63,
+      "clip_timestamp": 2.1021,
+      "source_frame_id": 2353,
+      "source_timestamp": 78.51176666666667
+    },
+    "ground_contact_point": [
+      730.4895057678223,
+      753.7410278320312
+    ],
+    "release_method": "bbox_change_point",
+    "keyframe_method": "combined_change_point",
+    "point_method": "ankle_x_bbox_y",
+    "release_reliability": "supported",
+    "keyframe_reliability": "supported",
+    "localization_status": "estimated",
+    "raw_release_fit": true,
+    "raw_takeoff_fit": true,
+    "person_observation_gap_s": 0.23356666666666115
+  },
+  "12": {
+    "release": {
+      "clip_frame_id": 72,
+      "clip_timestamp": 2.4024,
+      "source_frame_id": 2612,
+      "source_timestamp": 87.15373333333334
+    },
+    "nominal_keyframe": {
+      "clip_frame_id": 63,
+      "clip_timestamp": 2.1021,
+      "source_frame_id": 2603,
+      "source_timestamp": 86.85343333333333
+    },
+    "keyframe": {
+      "clip_frame_id": 63,
+      "clip_timestamp": 2.1021,
+      "source_frame_id": 2603,
+      "source_timestamp": 86.85343333333333
+    },
+    "ground_contact_point": [
+      1525.785758972168,
+      792.9276733398438
+    ],
+    "release_method": "bbox_change_point",
+    "keyframe_method": "combined_change_point",
+    "point_method": "ankle_x_bbox_y",
+    "release_reliability": "supported",
+    "keyframe_reliability": "supported",
+    "localization_status": "estimated",
+    "raw_release_fit": true,
+    "raw_takeoff_fit": true,
+    "person_observation_gap_s": 0.3003000000000071
+  },
+  "13": {
+    "release": {
+      "clip_frame_id": 75,
+      "clip_timestamp": 2.5025,
+      "source_frame_id": 2990,
+      "source_timestamp": 99.76633333333334
+    },
+    "nominal_keyframe": {
+      "clip_frame_id": 69,
+      "clip_timestamp": 2.3023,
+      "source_frame_id": 2984,
+      "source_timestamp": 99.56613333333334
+    },
+    "keyframe": {
+      "clip_frame_id": 69,
+      "clip_timestamp": 2.3023,
+      "source_frame_id": 2984,
+      "source_timestamp": 99.56613333333334
+    },
+    "ground_contact_point": [
+      325.6191711425781,
+      730.2507934570312
+    ],
+    "release_method": "bbox_change_point",
+    "keyframe_method": "combined_change_point",
+    "point_method": "ankle_x_bbox_y",
+    "release_reliability": "supported",
+    "keyframe_reliability": "supported",
+    "localization_status": "estimated",
+    "raw_release_fit": true,
+    "raw_takeoff_fit": true,
+    "person_observation_gap_s": 0.20019999999999527
+  },
+  "14": {
+    "release": {
+      "clip_frame_id": 79,
+      "clip_timestamp": 2.635967,
+      "source_frame_id": 3369,
+      "source_timestamp": 112.4123
+    },
+    "nominal_keyframe": {
+      "clip_frame_id": 74,
+      "clip_timestamp": 2.469133,
+      "source_frame_id": 3364,
+      "source_timestamp": 112.24546666666667
+    },
+    "keyframe": {
+      "clip_frame_id": 74,
+      "clip_timestamp": 2.469133,
+      "source_frame_id": 3364,
+      "source_timestamp": 112.24546666666667
+    },
+    "ground_contact_point": [
+      396.1370506286621,
+      838.390869140625
+    ],
+    "release_method": "bbox_change_point",
+    "keyframe_method": "combined_change_point",
+    "point_method": "ankle_x_bbox_y",
+    "release_reliability": "supported",
+    "keyframe_reliability": "supported",
+    "localization_status": "estimated",
+    "raw_release_fit": true,
+    "raw_takeoff_fit": true,
+    "person_observation_gap_s": 0.1668333333333294
+  }
+}

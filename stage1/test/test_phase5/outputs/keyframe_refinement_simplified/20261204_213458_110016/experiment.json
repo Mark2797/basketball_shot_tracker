@@ -1,0 +1,6 @@
+{
+  "pose_cache": "stage1/test/test_phase5/outputs/keyframe_models/20261204_203637_590027/development/pose_cache.json",
+  "pose_cache_sha256": "fe6b64cf8f1c20531b56b5d08e660333bacf4126f2ba7e3817d6f33eb6119efa",
+  "source_video": "session_01.mp4",
+  "inference": "none; cached observations only"
+}

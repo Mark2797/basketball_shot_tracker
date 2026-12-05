@@ -1,0 +1,83 @@
+{
+  "source_video": "session_01.mp4",
+  "methods": [
+    "current_local",
+    "clip",
+    "qwen4b",
+    "qwen8b",
+    "contactvision",
+    "rempe",
+    "vit_lstm",
+    "jes"
+  ],
+  "metadata": {
+    "source_video": "session_01.mp4",
+    "width": 1920,
+    "height": 1080,
+    "fps": 29.97850565723869,
+    "total_frames": 3537,
+    "duration_seconds": 117.98453333333333,
+    "codec": "h264"
+  },
+  "annotation_sha256": "29c91b9fcd797c06e5133d7d77beb0a61da96c2912765b5a9b863f5320ae8b18",
+  "pose_cache_sha256": "fe6b64cf8f1c20531b56b5d08e660333bacf4126f2ba7e3817d6f33eb6119efa",
+  "provenance": {
+    "extraction_summary_sha256": "48fa6d338fbab75339c9ddd5713f5f98246eacad4298a4ab1d20ddc2eefb03a7",
+    "sidecar_sha256": {
+      "1": "ca5fdde583f08556e7a68fab28bb19ac66bb875fa9dee5d1692607744f49f76e",
+      "2": "597bb58766fccdc9d8a1d595a01e9da6d7ff1bd699ae306a23b94fc257d606bc",
+      "3": "9fa62942587bbb1da01e868c354e5805df33a163190744e2bdb2a11592813ecf",
+      "4": "34246c3e5b97c7da8f9304431c22b70d06fab5f3e673fb1e6878f020483ca2e2",
+      "5": "12e4f06e8a3ac21cb96f1dc1217404c64f8ad84385a335396c27602ffdfbde89",
+      "6": "61c8ba8998de3742d588349dbd3a6772accf266db4671c1b4918584c7eda9a35",
+      "7": "b3ad479582cf4b680494224429b06ae4f8a293a0bedd74acb577bcad80dd7036",
+      "8": "94cf6ffafcdc5fd24e57718528a5fb89c6edb39b3826ce4541911c9e02871960",
+      "9": "6d4a99e3d7ef591f03b46697fdd3d4bca75c2e0fb854dd83d056305467cd7906",
+      "10": "35e06cb84b0206ea1066bc264f7df04336ab0463d7d31b50f55e09d31d34ccfb",
+      "11": "fe3b1401cc82871577d92515a498187c20efe8d6301d770464930ef462716589",
+      "12": "d4ce734da248843e55ffe9a77cdbc7c9e41342de77b8636474150c31d3c2d641",
+      "13": "1aeec3a7cc6403de3b3f0d50c3bf05d5e0fcaebec280011f23ce3bc9e22580e0",
+      "14": "e6e9bc1834cd3122618b367122d8357202458d8d0b4683dfcd724f1a1bb246b9"
+    }
+  },
+  "script_hashes": {
+    "test_shot_keyframe_models.py": "c068d8a815abf36e284815a258fa36e3151a75673c2c7a7cc49707dfc6bda2d5",
+    "test_keyframe_refinement.py": "c42cb80636c1a3d1bb1eca0dcb19fbf14b1c1a5776fa69ac9e4cc98b9408ec79",
+    "test_bic_generalization.py": "e558ecc253befdd15d137783a980335e0c7cda99653d8ae1fdf8234658d7d7f5",
+    "test_bic_selection.py": "156fe659d1314acf63c8941044e1680d98e666230ae6c30b84f636d3bb188687"
+  },
+  "experiment_script_sha256": "409ed5ceea9f2b53e5500d1fc3243c3a78d0e4e035c39ce1676db079f7e92dee",
+  "packages": {
+    "torch": "2.15.0",
+    "transformers": "5.26.0",
+    "mlx-vlm": "0.8.3",
+    "rtmlib": "0.0.16",
+    "onnxruntime": "1.32.0",
+    "av": "19.0.2",
+    "Pillow": "13.0.0",
+    "numpy": "2.5.5"
+  },
+  "repos": {
+    "contactvision": {
+      "path": "/Users/mengtautsai/Documents/GitHub/basketball_shot_tracker/stage1/models/experimental_repos/ContactVision",
+      "git_commit": "2b27a18842cf02b8ec8086691b24eac72cdc6329"
+    },
+    "rempe": {
+      "path": "/Users/mengtautsai/Documents/GitHub/basketball_shot_tracker/stage1/models/experimental_repos/contact-human-dynamics",
+      "git_commit": "4018d85bfaec62c667d31155776d499e04336f31"
+    }
+  },
+  "clip_model": "openai/clip-vit-large-patch14",
+  "clip_prompts": [
+    "A basketball player preparing to shoot, feet on the basketball court.",
+    "A basketball player about to jump for a shot, toes still touching the court.",
+    "A basketball player airborne during a jump shot, both feet off the court.",
+    "A basketball player landing on the court after a jump shot."
+  ],
+  "qwen_models": {
+    "qwen4b": "mlx-community/Qwen3-VL-4B-Instruct-4bit",
+    "qwen8b": "mlx-community/Qwen3-VL-8B-Instruct-4bit"
+  },
+  "vlm_prompt": "The images show one basketball shooting attempt in chronological order. Each panel has its actual clip frame ID above it. Find the last frame with at least one of the shooter's feet touching the court immediately before the shooting jump, not a step, a landing, or the ball release. If there is no jump, select a grounded frame during the shooting action. If you cannot tell, return unknown. Return only a JSON object {\"frame_id\": integer or null, \"event\": \"jump\" or \"standing\" or \"unknown\"}.",
+  "scope": "Normal development only; no release used by pretrained methods; unknowns not imputed. RTMWholeBody->BODY25 is a domain adaptation, not native OpenPose. External labels are unverified third-party outputs."
+}

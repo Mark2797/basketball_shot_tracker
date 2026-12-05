@@ -1,0 +1,29 @@
+{
+  "source_video": "session_01.mp4",
+  "pose_cache": "stage1/test/test_phase5/outputs/keyframe_models/20261204_203637_590027/development/pose_cache.json",
+  "pose_cache_sha256": "fe6b64cf8f1c20531b56b5d08e660333bacf4126f2ba7e3817d6f33eb6119efa",
+  "script_hashes": {
+    "test_shot_keyframe_models.py": "c068d8a815abf36e284815a258fa36e3151a75673c2c7a7cc49707dfc6bda2d5",
+    "test_keyframe_refinement.py": "c42cb80636c1a3d1bb1eca0dcb19fbf14b1c1a5776fa69ac9e4cc98b9408ec79",
+    "test_bic_selection.py": "156fe659d1314acf63c8941044e1680d98e666230ae6c30b84f636d3bb188687",
+    "test_bic_generalization.py": "e558ecc253befdd15d137783a980335e0c7cda99653d8ae1fdf8234658d7d7f5"
+  },
+  "experiment_script_sha256": "5f65846e01f345ad3c18beea737012035b76d6e44a4d3d83588049d3905dde33",
+  "methods": [
+    "current_local",
+    "direct_soft_bic",
+    "direct_hard_bic"
+  ],
+  "window_seconds": 0.77,
+  "half_window_seconds": 0.385,
+  "min_observations_each_side": 3,
+  "feature_priority": [
+    "combined",
+    "bbox",
+    "ankle"
+  ],
+  "ranking": "maximum delta BIC within first eligible signal; earliest on tie",
+  "gap_diagnostic_seconds": 0.12,
+  "fallback": "nearest visible person frame to clip midpoint if no accepted hinge; no release reference",
+  "scope": "Development cache only. Direct methods use neither release nor ball/anchor/action evidence. Baseline uses prior release-first calibration; no release output for direct methods. Weak/standing signals synthetic. Direct timing shared, baseline timing includes four prior policies; not a fair speed benchmark. No inference or PNG export."
+}

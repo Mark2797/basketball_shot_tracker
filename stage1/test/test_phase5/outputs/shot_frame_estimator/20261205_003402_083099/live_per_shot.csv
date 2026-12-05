@@ -1,0 +1,15 @@
+shot_id,method,release_error_s,release_error_frames,nominal_keyframe_error_s,nominal_keyframe_error_frames,keyframe_error_s,keyframe_error_frames,ground_error_px,release_matches_cached,keyframe_matches_cached,ground_matches_cached,localization_status
+1,fresh_hard_hard,0.033366666666666656,1,0.06673333333333337,2,0.06673333333333337,2,6.3241940100826515,True,True,True,estimated
+2,fresh_hard_hard,0.0,0,0.03336666666666677,1,0.03336666666666677,1,9.123650016520028,True,True,True,estimated
+3,fresh_hard_hard,0.033366666666667655,1,0.06673333333333176,2,0.06673333333333176,2,17.867621134568545,True,True,True,estimated
+4,fresh_hard_hard,0.03336666666666588,1,0.06673333333333176,2,0.06673333333333176,2,4.932131437425002,True,True,True,estimated
+5,fresh_hard_hard,0.0,0,0.0,0,0.0,0,16.664128426695843,True,True,True,estimated
+6,fresh_hard_hard,0.0,0,0.13346666666667062,4,0.13346666666667062,4,2.6820112695910225,True,True,True,estimated
+7,fresh_hard_hard,0.03336666666666588,1,0.20019999999999527,6,0.20019999999999527,6,35.031031833061775,True,True,True,estimated
+8,fresh_hard_hard,0.06673333333333886,2,0.0,0,0.0,0,11.041483422150046,True,True,True,estimated
+9,fresh_hard_hard,0.03336666666666588,1,0.03336666666666588,1,0.03336666666666588,1,10.090639604403481,True,True,True,estimated
+10,fresh_hard_hard,0.0,0,0.03336666666666588,1,0.03336666666666588,1,7.463964604597826,True,True,True,estimated
+11,fresh_hard_hard,0.03336666666666588,1,0.0,0,0.0,0,3.602091913127564,True,True,True,estimated
+12,fresh_hard_hard,0.06673333333333176,2,0.03336666666666588,1,0.03336666666666588,1,9.533465647411443,True,True,True,estimated
+13,fresh_hard_hard,0.0,0,0.0,0,0.0,0,10.041443847216081,True,True,True,estimated
+14,fresh_hard_hard,0.0,0,0.20020000000000948,6,0.20020000000000948,6,12.945458463505926,True,True,True,estimated

@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "mode": "phase5_cache_replay",
+  "status": "completed",
+  "metadata": {
+    "source_video": "session_01.mp4",
+    "width": 1920,
+    "height": 1080,
+    "fps": 29.97850565723869,
+    "total_frames": 3537,
+    "duration_seconds": 117.98453333333333,
+    "codec": "h264"
+  },
+  "source_sha256": "1f3bd6c8bf2448b0146c4e0267435a8e0e14e443ee27ca71462cc1e718447322",
+  "reference_frame_id": 0,
+  "phase4_cache_sha256": {
+    "raw_detections.json": "d49c0b97980f295324fb022ea55c419ebc5cc742e4d89775919adac715c108bb",
+    "tracked_detections.json": "a99e43acb4c9ef866847d2bf12dd2d78c564c288274295c64d565dc2c704a4fa",
+    "shot_candidates.json": "8fbd982c1c197e30a317bb5a797e29be46224cb6c4743fabf9b6737c9e5df797",
+    "action_timeline.json": "de2cb891c9b272e407ca4efda79fe6a5c6d5ec04d1c0fced98c38200ee7a235b"
+  },
+  "stages": {
+    "phase4_cache_reuse": {
+      "status": "completed"
+    },
+    "shot_extraction": {
+      "status": "completed",
+      "elapsed_seconds": 36.835340666992124
+    },
+    "keyframe_estimation": {
+      "status": "completed",
+      "elapsed_seconds": 79.90649395900255
+    },
+    "stage1_export": {
+      "status": "completed",
+      "elapsed_seconds": 0.8586052500031656
+    }
+  },
+  "stage1_manifest": "stage1_output/stage1_manifest.json",
+  "elapsed_seconds": 119.59454666700913,
+  "summary": {
+    "shots": 14,
+    "localized": 14,
+    "uncertain": 0,
+    "unavailable": 0
+  }
+}

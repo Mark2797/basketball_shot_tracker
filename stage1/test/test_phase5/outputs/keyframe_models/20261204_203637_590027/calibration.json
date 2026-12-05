@@ -1,0 +1,10 @@
+{
+  "anchor_to_release": 1.0343666666666689,
+  "anchor_to_keyframe": 1.217883333333333,
+  "action_to_release": 0.5637166666666662,
+  "release_to_keyframe": 0.20020000000000238,
+  "source_video": "session_01.mp4",
+  "n_release": 14,
+  "n_action": 14,
+  "n_keyframe": 14
+}

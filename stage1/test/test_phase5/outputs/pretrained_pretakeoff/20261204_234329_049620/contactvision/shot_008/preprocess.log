@@ -1,0 +1,3 @@
+output_npy shape: (173, 25, 3)
+lower_joints_shape: (173, 13, 3)
+lower_joints_processed Done: (173, 13, 3)

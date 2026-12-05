@@ -1,0 +1,151 @@
+{
+  "annotation_sha256": "29c91b9fcd797c06e5133d7d77beb0a61da96c2912765b5a9b863f5320ae8b18",
+  "shots": 14,
+  "annotated": 14,
+  "metrics": {
+    "release_error_frames": {
+      "n": 14,
+      "mean": 0.7142857142857143,
+      "median": 1.0,
+      "max": 2
+    },
+    "release_error_s": {
+      "n": 14,
+      "mean": 0.02383333333333346,
+      "median": 0.03336666666666588,
+      "max": 0.06673333333333886
+    },
+    "keyframe_error_frames": {
+      "n": 14,
+      "mean": 1.8571428571428572,
+      "median": 1.0,
+      "max": 6
+    },
+    "keyframe_error_s": {
+      "n": 14,
+      "mean": 0.0619666666666669,
+      "median": 0.03336666666666632,
+      "max": 0.20020000000000948
+    },
+    "ground_error_px": {
+      "n": 14,
+      "mean": 11.238808259311229,
+      "median": 9.787454747313763,
+      "max": 35.031031833061775
+    }
+  },
+  "rows": [
+    {
+      "shot_id": 1,
+      "release_error_frames": 1,
+      "release_error_s": 0.033366666666666656,
+      "keyframe_error_frames": 2,
+      "keyframe_error_s": 0.06673333333333337,
+      "ground_error_px": 6.3241940100826515
+    },
+    {
+      "shot_id": 2,
+      "release_error_frames": 0,
+      "release_error_s": 0.0,
+      "keyframe_error_frames": 1,
+      "keyframe_error_s": 0.03336666666666677,
+      "ground_error_px": 9.123650016520028
+    },
+    {
+      "shot_id": 3,
+      "release_error_frames": 1,
+      "release_error_s": 0.033366666666667655,
+      "keyframe_error_frames": 2,
+      "keyframe_error_s": 0.06673333333333176,
+      "ground_error_px": 17.867621134568545
+    },
+    {
+      "shot_id": 4,
+      "release_error_frames": 1,
+      "release_error_s": 0.03336666666666588,
+      "keyframe_error_frames": 2,
+      "keyframe_error_s": 0.06673333333333176,
+      "ground_error_px": 4.932131437425002
+    },
+    {
+      "shot_id": 5,
+      "release_error_frames": 0,
+      "release_error_s": 0.0,
+      "keyframe_error_frames": 0,
+      "keyframe_error_s": 0.0,
+      "ground_error_px": 16.664128426695843
+    },
+    {
+      "shot_id": 6,
+      "release_error_frames": 0,
+      "release_error_s": 0.0,
+      "keyframe_error_frames": 4,
+      "keyframe_error_s": 0.13346666666667062,
+      "ground_error_px": 2.6820112695910225
+    },
+    {
+      "shot_id": 7,
+      "release_error_frames": 1,
+      "release_error_s": 0.03336666666666588,
+      "keyframe_error_frames": 6,
+      "keyframe_error_s": 0.20019999999999527,
+      "ground_error_px": 35.031031833061775
+    },
+    {
+      "shot_id": 8,
+      "release_error_frames": 2,
+      "release_error_s": 0.06673333333333886,
+      "keyframe_error_frames": 0,
+      "keyframe_error_s": 0.0,
+      "ground_error_px": 11.041483422150046
+    },
+    {
+      "shot_id": 9,
+      "release_error_frames": 1,
+      "release_error_s": 0.03336666666666588,
+      "keyframe_error_frames": 1,
+      "keyframe_error_s": 0.03336666666666588,
+      "ground_error_px": 10.090639604403481
+    },
+    {
+      "shot_id": 10,
+      "release_error_frames": 0,
+      "release_error_s": 0.0,
+      "keyframe_error_frames": 1,
+      "keyframe_error_s": 0.03336666666666588,
+      "ground_error_px": 7.463964604597826
+    },
+    {
+      "shot_id": 11,
+      "release_error_frames": 1,
+      "release_error_s": 0.03336666666666588,
+      "keyframe_error_frames": 0,
+      "keyframe_error_s": 0.0,
+      "ground_error_px": 3.602091913127564
+    },
+    {
+      "shot_id": 12,
+      "release_error_frames": 2,
+      "release_error_s": 0.06673333333333176,
+      "keyframe_error_frames": 1,
+      "keyframe_error_s": 0.03336666666666588,
+      "ground_error_px": 9.533465647411443
+    },
+    {
+      "shot_id": 13,
+      "release_error_frames": 0,
+      "release_error_s": 0.0,
+      "keyframe_error_frames": 0,
+      "keyframe_error_s": 0.0,
+      "ground_error_px": 10.041443847216081
+    },
+    {
+      "shot_id": 14,
+      "release_error_frames": 0,
+      "release_error_s": 0.0,
+      "keyframe_error_frames": 6,
+      "keyframe_error_s": 0.20020000000000948,
+      "ground_error_px": 12.945458463505926
+    }
+  ]
+}
