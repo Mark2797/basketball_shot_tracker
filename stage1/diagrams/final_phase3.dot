@@ -1,0 +1,19 @@
+digraph G {
+ graph [bgcolor="transparent", rankdir=TB, nodesep=.22, ranksep=.30, pad=.12];
+ node [shape=box, style="rounded,filled", fillcolor="#eff5fb", color="#7190b1", fontcolor="#18334b", fontname="DejaVu Sans", fontsize=12, margin=".13,.10"];
+ edge [color="#718096", fontcolor="#64748b", fontname="DejaVu Sans", fontsize=10, arrowsize=.7];
+
+ a [label="Raw detections"];
+ p [label="Person\nHighest confidence"]; h [label="Hoop\nGated association + median\nShort fallback"];
+ b [label="Ball\nComplete-link duplicate merging"];
+ q [shape=diamond,label="Active track\nwithin timeout?"];
+ k [label="Predict using actual dt\nKalman F and Q"];
+ g [shape=diamond,label="Any observation\ninside Mahalanobis gate?"];
+ r [label="Rank by source count,\nthen Mahalanobis distance"];
+ u [label="Update filter\nExport observed box"];
+ n [label="Export null box\nKeep prediction internally"];
+ i [label="Initialize / reacquire\nSource count, shooter proximity"];
+ o [label="Tracked frame record",fillcolor="#e1f3e9",color="#54916e"];
+ a->p;a->h;a->b;b->q;q->k[label="Yes"];q->i[label="No"];k->g;g->r[label="Yes"];g->n[label="No"];r->u;u->o;n->o;i->o;p->o;h->o;{rank=same;p;h;b;}
+
+}

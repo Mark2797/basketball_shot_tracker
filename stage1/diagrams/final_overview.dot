@@ -1,0 +1,18 @@
+digraph G {
+ graph [bgcolor="transparent", rankdir=TB, nodesep=.25, ranksep=.34, pad=.15];
+ node [shape=box, style="rounded,filled", fillcolor="#eff5fb", color="#7190b1", fontcolor="#18334b", fontname="DejaVu Sans", fontsize=12, margin=".18,.10"];
+ edge [color="#718096", arrowsize=.7];
+ v [label="Input practice video", fillcolor="#e3ecf6"];
+ p [label="1 · Decode frames and source timestamps"];
+ d [label="2 · YOLO: person, ball, hoop"];
+ t [label="3 · Merge observations and track"];
+ g [label="4 · Geometry\nBall near hoop"];
+ a [label="4 · Action recognition\nMViTv2-S shooting windows"];
+ f [label="Group and fuse shot candidates", fillcolor="#dbeafe"];
+ x [label="5A · Extract original-resolution clips"];
+ k [label="5B · Release, pre-takeoff and ground point"];
+ n [label="5C · Dual-anchor temporal NMS"];
+ e [label="5D · Validate and export"];
+ o [label="Stage 2 handoff\nManifest + clips + image-space locations", fillcolor="#e1f3e9", color="#54916e"];
+ v->p->d->t->g->f->x->k->n->e->o; p->a->f; {rank=same; g;a;}
+}

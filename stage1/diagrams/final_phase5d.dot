@@ -1,0 +1,13 @@
+digraph G {
+ graph [bgcolor="transparent", rankdir=TB, nodesep=.22, ranksep=.30, pad=.12];
+ node [shape=box, style="rounded,filled", fillcolor="#eff5fb", color="#7190b1", fontcolor="#18334b", fontname="DejaVu Sans", fontsize=12, margin=".13,.10"];
+ edge [color="#718096", fontcolor="#64748b", fontname="DejaVu Sans", fontsize=10, arrowsize=.7];
+
+ k [label="Retained IDs + extraction / keyframe records"]; v [label="Source video"];
+ c [label="Validate provenance; copy selected assets"]; r [label="Decode reference frame (default: 0)"];
+ m [label="Rebase paths; build schema 1.0 manifest\nInclude NMS lineage and asset hashes"];
+ q [label="Validate IDs, paths, dimensions, hashes"];
+ o [label="Publish stage1_output/\nPortable Stage 2 input",fillcolor="#e1f3e9",color="#54916e"];
+ k->c;v->r;c->m;r->m;m->q;q->o;{rank=same;k;v;}
+
+}

@@ -1,0 +1,13 @@
+digraph G {
+ graph [bgcolor="transparent", rankdir=TB, nodesep=.22, ranksep=.30, pad=.12];
+ node [shape=box, style="rounded,filled", fillcolor="#eff5fb", color="#7190b1", fontcolor="#18334b", fontname="DejaVu Sans", fontsize=12, margin=".13,.10"];
+ edge [color="#718096", fontcolor="#64748b", fontname="DejaVu Sans", fontsize=10, arrowsize=.7];
+
+ c [label="Candidate intervals + tracked timeline"]; v [label="Original source video"];
+ a [label="Validate IDs and map half-open intervals\nto source frames"]; b [label="Decode source; write all active clips"];
+ f [label="H.264 MP4 + frames.json\nOriginal resolution, source-time mapping"];
+ q [label="Re-decode: dimensions, count, timestamps"];
+ o [label="Extraction summary + verified clips",fillcolor="#e1f3e9",color="#54916e"];
+ c->a;a->b;v->b;b->f;f->q;q->o;{rank=same;c;v;}
+
+}

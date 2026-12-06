@@ -1,0 +1,13 @@
+digraph G {
+ graph [bgcolor="transparent", rankdir=TB, nodesep=.22, ranksep=.30, pad=.12];
+ node [shape=box, style="rounded,filled", fillcolor="#eff5fb", color="#7190b1", fontcolor="#18334b", fontname="DejaVu Sans", fontsize=12, margin=".13,.10"];
+ edge [color="#718096", fontcolor="#64748b", fontname="DejaVu Sans", fontsize=10, arrowsize=.7];
+
+ v [label="Original source frame"]; y [label="YOLO11m\n640 px"]; h [label="Basketball YOLOv8\n1920 px"];
+ p [label="Highest-confidence person"]; r [shape=diamond,label="Valid ROI?"];
+ i [label="YOLO11m ROI\n640 px; ball candidates"]; t [label="Restore original coordinates"];
+ b [label="Retain full-frame person / ball"]; c [label="Retain basketball / hoop"];
+ o [label="Raw detections: five source lists",fillcolor="#e1f3e9",color="#54916e"];
+ v->y;v->h;y->p;y->b;h->c;p->r;r->i[label="Yes"];r->o[label="No: skip ROI only"];i->t;t->o;b->o;c->o;{rank=same;y;h;} {rank=same;p;b;c;}
+
+}

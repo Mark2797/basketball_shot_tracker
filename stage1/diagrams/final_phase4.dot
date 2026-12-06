@@ -1,0 +1,14 @@
+digraph G {
+ graph [bgcolor="transparent", rankdir=TB, nodesep=.3, ranksep=.33, pad=.12];
+ node [shape=box, style="rounded,filled", fillcolor="#eff5fb", color="#7190b1", fontcolor="#18334b", fontname="DejaVu Sans", fontsize=12, margin=".15,.10"];
+ edge [color="#718096", arrowsize=.7];
+ g [label="Tracked ball + hoop"]; a [label="Source video + timestamps"];
+ gd [label="Distance / image diagonal\n≤ 0.030"]; ad [label="2 s windows, 0.25 s stride\nMViTv2-S score ≥ 0.67"];
+ gg [label="Group observations\nGap ≤ 1.00 s"]; ag [label="Group positive windows\nFragment gap ≤ 0.75 s"];
+ ga [label="Minimum-distance anchor\nClip: −3 s / +2 s"]; aa [label="Action peak + full support"];
+ f [label="Partition and associate evidence\nMargin: 0.75 s",fillcolor="#dbeafe"];
+ c [label="both | geometry_only | action_only"];
+ e [label="Annotate geometry / separation support\nRetain uncertain candidates",fillcolor="#e1f3e9",color="#54916e"];
+ g->gd->gg->ga->f; a->ad->ag->aa->f; f->c->e;
+ {rank=same;g;a;} {rank=same;gd;ad;} {rank=same;gg;ag;} {rank=same;ga;aa;}
+}

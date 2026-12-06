@@ -2,6 +2,8 @@
 
 **CSCI 5561 — Basketball Shot Tracker | Stage 2 Handoff | December 5, 2026**
 
+[Production quick start](stage1_pipeline/README.md) · [Technical design and schema](stage1/README.md) · [Final validation notebook](stage1/notebooks/06_final_validation.ipynb)
+
 ## 1. Overview
 
 Stage 1 detects basketball shot attempts, extracts their video clips, estimates release and pre-takeoff frames, and localizes the shooter's ground contact point in the original image. The final pipeline uses geometry and action recognition for candidate detection, local least-squares change-point estimation with BIC-based acceptance for keyframes, and dual-anchor temporal NMS for duplicate removal.
@@ -33,7 +35,7 @@ All six videos were processed from the original MP4 files using the finalized pr
 - NMS removed four duplicate candidates, with no loss of matched attempts.
 - Full clip coverage requires the extracted clip to contain the entire annotated interval. Distinct full coverage also reached 85/88.
 - The pipeline exported 88 candidates, but this does **not** mean all 88 are true shots: one false positive and one missed attempt offset each other in the total count.
-- The held-out result is the more relevant estimate of generalization, but it covers only two videos (41 attempts).
+- The held-out result is the more relevant estimate of generalization, but it covers only two videos (41 attempts). Their annotations were excluded from final parameter selection; earlier unlabeled outputs had been inspected. The six-video overall score includes development data.
 
 ## 3. Keyframe and Shooting Location Results
 
@@ -47,7 +49,9 @@ All six videos were processed from the original MP4 files using the finalized pr
 | session_03-2 | 7 | 3 | 0 |
 | **Total** | **77** | **11** | **0** |
 
-All 88 exported candidates have a release frame, a pre-takeoff frame (or proxy), and an image-space ground contact point. Localization availability is 100%; 87.50% are marked `estimated` and 12.50% are marked `uncertain`. These flags describe heuristic reliability, not verified correctness. Counts include the false-positive candidate.
+![Localization status per session from the final validation notebook](stage1/diagrams/final_localization_status.png)
+
+All 88 exported candidates have a release frame, a pre-takeoff frame (or proxy), and an image-space ground contact point. Localization availability is 100%; 87.50% are marked `estimated` and 12.50% are marked `uncertain`. These flags describe heuristic reliability, not verified correctness. Release is supported for 84/88 candidates; pre-takeoff is supported for 77/88. Counts include the false-positive candidate.
 
 ### Manual keyframe evaluation
 
@@ -71,6 +75,10 @@ Combined values are weighted by the number of annotations. Errors are measured i
 | session_03-2 | Manual attempt 10; 70–73 s | Missed attempt (ground-truth outcome: Miss). No exported clip corresponds to this attempt. |
 | session_03-2 | Exported shot 5; manual interval 27–31 s | Clip ends at 30.695 s, approximately 0.305 s before the annotated end. |
 | session_03-2 | Exported shot 7; manual interval 42–46 s | Clip starts at 42.412 s, approximately 0.412 s after the annotated start. |
+
+![Actual held-out detection timeline for session 03-2](stage1/diagrams/final_session03_2_timeline.png)
+
+*Final Notebook 06 timeline. Event anchors and annotated time intervals are different quantities.*
 
 The missed attempt and false positive are identified against manual intervals. Their underlying visual causes have not been confirmed. In `session_03-2`, no action window reached the shooting threshold of 0.67; all ten exported candidates came from geometry detection. This is a limitation of the action branch on this video, not an inference execution failure reported by the pipeline.
 
@@ -120,9 +128,13 @@ outputs/<session>/stage1_output/
 | `ground_contact_point` | Estimated `[x, y]` ground location in original image pixels; may be null in general. |
 | `localization_status`, `release_reliability`, `keyframe_reliability` | Reliability information for review and downstream handling. |
 
+![Actual reference image and estimated shooting locations](stage1/diagrams/final_session01_locations.png)
+
+*Example from final Notebook 06. The plotted locations are original-image pixels, not court coordinates.*
+
 For court projection, calibrate each session using its reference frame and transform `ground_contact_point` into court coordinates. Confirm that the camera viewpoint remains stable. Use source timestamps and frame IDs when aligning data with the original video; clip-local IDs and final shot IDs are not interchangeable with source or manual annotation IDs.
 
-For outcome classification, use `clip.mp4` and the aligned tracking metadata. Check the known false positive, missed attempt and partial clips when comparing the final shot chart with the manual chart. Report Stage 2 performance separately from Stage 1 detection and localization performance.
+For outcome classification, use `clip.mp4` and the aligned tracking metadata. A shot with an uncertain or missing location can still have a classifiable outcome. Keep attempt validity, Make/Miss and location reliability separate; do not automatically label an uncertain candidate as a miss. Check the known false positive, missed attempt and partial clips when comparing the final shot chart with the manual chart. Report Stage 2 performance separately from Stage 1 detection and localization performance.
 
 ## 6. Validation Reference
 
@@ -130,6 +142,9 @@ For outcome classification, use `clip.mp4` and the aligned tracking metadata. Ch
 - Validation report: `stage1/outputs/final_validation_notebook/final_production/20261205_160500_465269/`.
 - Manual shot intervals and keyframe annotations: `data/annotations/`.
 - Final configuration: Fixed Moderate (1.0 s geometry grouping gap, 0.75 s association margin, 0.03 image-diagonal distance threshold), Hard–Hard BIC keyframe estimation, and dual-anchor NMS with a 1.0 s temporal threshold.
-- Total recorded production runtime: approximately 78.46 minutes across all six videos.
+- Total recorded production runtime: approximately 78.46 minutes across all six videos (MPS). This is recorded elapsed time, not a hardware-independent throughput guarantee.
+- The local notebook reported all six sessions validated and all 446 referenced assets present and hash-verified. Detection and keyframe accuracy use separate manual annotations; structural validation alone cannot establish accuracy.
+
+For a concise integration example and run commands, see the [production README](stage1_pipeline/README.md). For the complete field inventory and algorithms, see the [technical README](stage1/README.md#8-output-contract-and-schemas).
 
 Stage 1 is frozen. The known limitations above are retained as part of the final evaluation rather than tuning the pipeline using the held-out labels.

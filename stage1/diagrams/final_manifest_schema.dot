@@ -1,0 +1,15 @@
+digraph G {
+ graph [bgcolor="transparent", rankdir=TB, nodesep=.30, ranksep=.35, pad=.16];
+ node [shape=box, style="rounded,filled", fillcolor="#eff5fb", color="#7190b1", fontcolor="#18334b", fontname="DejaVu Sans", fontsize=12, margin=".20,.12"];
+ edge [color="#718096", arrowsize=.7];
+ m [label="stage1_manifest.json\nSchema 1.0",fillcolor="#dbeafe"];
+ session [label="Session-level fields\nmetadata + source_sha256\nreference_frame + coordinate_system\nconfiguration + deduplication\nsummary + artifact_sha256 + path_base"];
+ shots [label="shots[]\nOne record per retained candidate",fillcolor="#e1f3e9",color="#54916e"];
+ ids [label="Identity and clip bounds\nshot_id / original_shot_id / candidate_id\nsource / peak_time / clip times"];
+ frames [label="Frame references and location\nrelease / keyframe\nground_contact_point / methods / reliability"];
+ assets [label="Five relative asset paths\nMP4 / frames.json / release PNG\nshot PNG / keyframes.json"];
+ m->session;m->shots; shots->ids; shots->frames; shots->assets;
+ {rank=same;session;shots;}
+ {rank=same;ids;frames;}
+ frames->assets [style=invis];
+}

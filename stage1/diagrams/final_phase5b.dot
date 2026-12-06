@@ -1,0 +1,15 @@
+digraph G {
+ graph [bgcolor="transparent", rankdir=TB, nodesep=.22, ranksep=.30, pad=.12];
+ node [shape=box, style="rounded,filled", fillcolor="#eff5fb", color="#7190b1", fontcolor="#18334b", fontname="DejaVu Sans", fontsize=12, margin=".13,.10"];
+ edge [color="#718096", fontcolor="#64748b", fontname="DejaVu Sans", fontsize=10, arrowsize=.7];
+
+ c [label="Extracted clip + tracked observations"]; a [label="Geometry anchor / action peaks"];
+ p [label="YOLO11m-Pose on person ROIs"]; s [label="Ball-to-box and wrist distances"]; e [label="Coarse near-to-far transition\nRequire upward ball motion"];
+ l [label="Local release hinge LS + Hard BIC"]; r [shape=diamond,label="Accepted fit?"]; f [label="Transition peak or\nreference fallback"]; rr [label="Release frame + reliability",fillcolor="#dbeafe"];
+ h [label="Combined / BBox / ankle\nelevation signals"]; t [label="Local takeoff hinge LS + Hard BIC\nBreakpoint no later than release"];
+ q [shape=diamond,label="Accepted fit +\nvisible person?"]; x [label="Earlier visible-person\nor release proxy"]; y [label="Selected pre-takeoff frame"];
+ g [label="Ankle midpoint x + box bottom y\nFallback: box bottom center or null"];
+ o [label="Two PNGs + keyframes.json\nGround point, methods, reliability",fillcolor="#e1f3e9",color="#54916e"];
+ c->p;c->s;p->s;a->e;s->e;e->l;l->r;r->rr[label="Yes"];r->f[label="No"];f->rr;p->h;h->t;rr->t;t->q;q->y[label="Yes"];q->x[label="No"];x->y;y->g;g->o;rr->o;
+
+}

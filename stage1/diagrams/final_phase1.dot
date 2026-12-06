@@ -1,0 +1,12 @@
+digraph G {
+ graph [bgcolor="transparent", rankdir=TB, nodesep=.22, ranksep=.30, pad=.12];
+ node [shape=box, style="rounded,filled", fillcolor="#eff5fb", color="#7190b1", fontcolor="#18334b", fontname="DejaVu Sans", fontsize=12, margin=".13,.10"];
+ edge [color="#718096", fontcolor="#64748b", fontname="DejaVu Sans", fontsize=10, arrowsize=.7];
+
+ v [label="Source MP4"]; a [label="PyAV: decode in presentation order"];
+ b [label="PTS × time base\nSubtract first timestamp"]; c [label="Original-resolution BGR frame"];
+ o [label="Frame ID + source timestamp + image",fillcolor="#e1f3e9",color="#54916e"];
+ m [label="Video metadata"];
+ v->a; a->b; a->c; b->o; c->o; v->m; {rank=same;b;c;}
+
+}
