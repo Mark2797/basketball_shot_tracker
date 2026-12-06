@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 335" width="1000" height="335" role="img" aria-labelledby="title desc">
+<title id="title">Temporal identity example</title><desc id="desc">An actual retained shot has a pre-takeoff time before release, and a later geometry event anchor. Clip and source frame times are not interchangeable in general.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4.5 L0 9 Z" fill="#607D94"/></marker></defs>
+<rect x="1" y="1" width="998" height="333" rx="16" fill="#F7F9FC" stroke="#D1DDE7"/>
+<text x="30" y="39" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#172D42">Three timestamps describe different events</text>
+<text x="30" y="65" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#496477">Actual production record: session_01 / shot_001. Times are relative to the source video.</text>
+<rect x="80" y="165" width="840" height="45" rx="7" fill="#E7F1FB" stroke="#9AB0C2" stroke-width="1.4"/>
+<text x="640" y="193" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#496477">Exported clip · 143 frames</text>
+<path d="M144.91 165 V130 H55" stroke="#16775C" stroke-width="1.6" fill="none"/>
+<circle cx="144.91" cy="165" r="6" fill="#16775C"/>
+<text x="55" y="95" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#16775C">Pre-takeoff</text>
+<text x="55" y="117" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#496477">0.367 s</text>
+<path d="M186.21 210 V258 H245" stroke="#9A5B10" stroke-width="1.6" fill="none"/>
+<circle cx="186.21" cy="210" r="6" fill="#9A5B10"/>
+<text x="245" y="278" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#9A5B10">Release</text>
+<text x="245" y="299" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#496477">0.601 s</text>
+<path d="M380.93 165 V130 H435" stroke="#1769AA" stroke-width="1.6" fill="none"/>
+<circle cx="380.93" cy="165" r="6" fill="#1769AA"/>
+<text x="435" y="95" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#1769AA">Geometry anchor</text>
+<text x="435" y="117" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#496477">1.702 s</text>
+<text x="80" y="232" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#496477">0.00 s</text>
+<text x="920" y="232" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="end" fill="#496477">4.75 s</text>
+<text x="920" y="299" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="end" fill="#172D42">Event anchor ≠ release ≠ pre-takeoff</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 565" width="1000" height="565" role="img" aria-labelledby="title desc">
+<title id="title">Two output directories</title><desc id="desc">A session directory branches into intermediate working data and the portable final Stage 2 handoff.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4.5 L0 9 Z" fill="#607D94"/></marker></defs>
+<rect x="1" y="1" width="998" height="563" rx="16" fill="#F7F9FC" stroke="#D1DDE7"/>
+<text x="30" y="39" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#172D42">One session, two output directories</text>
+<text x="30" y="65" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#496477">Stage 2 starts with the final output; intermediate data is optional for refinement.</text>
+<rect x="310" y="91" width="380" height="53" rx="12" fill="#FFFFFF" stroke="#9AB0C2" stroke-width="1.4"/>
+<text x="500" y="124" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="700" text-anchor="middle" fill="#172D42">outputs/&lt;session&gt;/</text>
+<path d="M500 144 V163 H263 V184" stroke="#607D94" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M500 144 V163 H737 V184" stroke="#607D94" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="30" y="184" width="466" height="329" rx="12" fill="#FFFFFF" stroke="#9AB0C2" stroke-width="1.4"/>
+<rect x="504" y="184" width="466" height="329" rx="12" fill="#FFFFFF" stroke="#16775C" stroke-width="1.4"/>
+<rect x="30" y="184" width="466" height="78" rx="12" fill="#E7F1FB" stroke="#1769AA" stroke-width="1.4"/>
+<rect x="504" y="184" width="466" height="78" rx="12" fill="#E8F5EF" stroke="#16775C" stroke-width="1.4"/>
+<text x="50" y="215" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="700" text-anchor="start" fill="#1769AA">stage1_intermediate/</text>
+<text x="50" y="240" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#496477">Full-session evidence and working artifacts</text>
+<text x="524" y="215" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="700" text-anchor="start" fill="#16775C">stage1_output/</text>
+<text x="524" y="240" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#496477">Portable Stage 2 input · required</text>
+<text x="50" y="285" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" text-anchor="start" fill="#172D42">raw_detections.json</text>
+<text x="50" y="301" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#496477">All retained detection candidates</text>
+<text x="50" y="322" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" text-anchor="start" fill="#172D42">tracked_detections.json</text>
+<text x="50" y="338" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#496477">Whole-video selected observations</text>
+<text x="50" y="359" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" text-anchor="start" fill="#172D42">action_timeline.json</text>
+<text x="50" y="375" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#496477">All action windows and scores</text>
+<text x="50" y="396" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" text-anchor="start" fill="#172D42">shot_candidates.json</text>
+<text x="50" y="412" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#496477">Geometry, action and fusion records</text>
+<text x="50" y="433" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" text-anchor="start" fill="#172D42">extraction/ + keyframes/</text>
+<text x="50" y="449" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#496477">Pre-NMS clips and estimates</text>
+<text x="50" y="470" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" text-anchor="start" fill="#172D42">run.json + deduplication_summary.json</text>
+<text x="50" y="486" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#496477">Provenance, runtime and NMS decisions</text>
+<text x="524" y="285" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" text-anchor="start" fill="#172D42">stage1_manifest.json</text>
+<text x="524" y="301" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#496477">Entry point, paths, IDs and metadata</text>
+<text x="524" y="322" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" text-anchor="start" fill="#172D42">reference_frame.png</text>
+<text x="524" y="338" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#496477">Session calibration image</text>
+<text x="524" y="359" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" text-anchor="start" fill="#172D42">shots/shot_NNN/clip.mp4</text>
+<text x="524" y="375" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#496477">Retained video clip</text>
+<text x="524" y="396" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" text-anchor="start" fill="#172D42">frames.json</text>
+<text x="524" y="412" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#496477">Aligned person, ball and hoop records</text>
+<text x="524" y="433" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" text-anchor="start" fill="#172D42">release_frame.png + shot_frame.png</text>
+<text x="524" y="449" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#496477">Release and pre-takeoff images</text>
+<text x="524" y="470" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" text-anchor="start" fill="#172D42">keyframes.json</text>
+<text x="524" y="486" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#496477">Frame references, point and fit diagnostics</text>
+<text x="500" y="544" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#16775C">Final assets do not depend on intermediate files or model weights.</text>
+</svg>

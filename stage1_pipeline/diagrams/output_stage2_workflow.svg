@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 516" width="1000" height="516" role="img" aria-labelledby="title desc">
+<title id="title">Reuse-first Stage 2 workflow</title><desc id="desc">The final manifest feeds court calibration and outcome analysis; intermediate caches or new inference are used only when needed.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4.5 L0 9 Z" fill="#607D94"/></marker></defs>
+<rect x="1" y="1" width="998" height="514" rx="16" fill="#F7F9FC" stroke="#D1DDE7"/>
+<text x="30" y="39" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#172D42">Stage 2: reuse first, refine when necessary</text>
+<text x="30" y="65" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#496477">A proposed consumer workflow, not an implemented Stage 2 classifier.</text>
+<rect x="305" y="89" width="390" height="57" rx="12" fill="#FFFFFF" stroke="#16775C" stroke-width="1.4"/>
+<text x="500" y="114" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#16775C">Load stage1_manifest.json</text>
+<text x="500" y="134" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#496477">Resolve relative asset paths</text>
+<path d="M500 146 V165 H250 V186" stroke="#607D94" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M500 146 V165 H750 V186" stroke="#607D94" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="30" y="186" width="440" height="140" rx="12" fill="#FFFFFF" stroke="#1769AA" stroke-width="1.4"/>
+<text x="50" y="215" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#1769AA">Court localization</text>
+<text x="50" y="243" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#496477">reference_frame.png → court calibration</text>
+<text x="50" y="267" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#496477">ground_contact_point → image-to-court mapping</text>
+<text x="50" y="291" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#496477">Check localization status; keep missing points null.</text>
+<rect x="530" y="186" width="440" height="140" rx="12" fill="#FFFFFF" stroke="#1769AA" stroke-width="1.4"/>
+<text x="550" y="215" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#1769AA">Outcome analysis</text>
+<text x="550" y="243" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#496477">clip.mp4 + frames.json → local ball/hoop evidence</text>
+<text x="550" y="267" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#496477">Use release time and observed trajectory.</text>
+<text x="550" y="291" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#496477">Classify Make / Miss / Uncertain.</text>
+<path d="M250 326 V348 H500 V369" stroke="#607D94" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M750 326 V348 H500 V369" stroke="#607D94" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="305" y="369" width="390" height="59" rx="12" fill="#E8F5EF" stroke="#16775C" stroke-width="1.4"/>
+<text x="500" y="394" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#16775C">2D shot chart + outcome counts</text>
+<text x="500" y="414" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#496477">Separate outcome and location uncertainty.</text>
+<rect x="30" y="455" width="940" height="40" rx="8" fill="#FFF3E1" stroke="#9A5B10" stroke-width="1.4"/>
+<text x="500" y="480" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#9A5B10">If evidence is insufficient: inspect caches → refine locally → targeted new inference if needed.</text>
+</svg>

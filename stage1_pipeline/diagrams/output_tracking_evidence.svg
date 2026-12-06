@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500" role="img" aria-labelledby="title desc">
+<title id="title">Tracking evidence and missing observations</title><desc id="desc">Three ball detector sources feed association. Selected observed box or null is exported; a prediction is not an observation.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4.5 L0 9 Z" fill="#607D94"/></marker></defs>
+<rect x="1" y="1" width="998" height="498" rx="16" fill="#F7F9FC" stroke="#D1DDE7"/>
+<text x="30" y="39" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#172D42">From multiple detections to one tracked observation</text>
+<text x="30" y="65" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#496477">Use the selected box first. The raw cache preserves alternative candidates.</text>
+<rect x="30" y="90" width="300" height="70" rx="12" fill="#FFFFFF" stroke="#1769AA" stroke-width="1.4"/>
+<text x="180" y="119" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#1769AA">YOLO11m</text>
+<text x="180" y="141" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#496477">Full-frame ball candidates</text>
+<path d="M180 160 V179 H500 V196" stroke="#607D94" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="350" y="90" width="300" height="70" rx="12" fill="#FFFFFF" stroke="#1769AA" stroke-width="1.4"/>
+<text x="500" y="119" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#1769AA">Basketball YOLOv8</text>
+<text x="500" y="141" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#496477">Full-frame ball candidates</text>
+<path d="M500 160 V179 H500 V196" stroke="#607D94" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="670" y="90" width="300" height="70" rx="12" fill="#FFFFFF" stroke="#1769AA" stroke-width="1.4"/>
+<text x="820" y="119" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#1769AA">YOLO11m ROI</text>
+<text x="820" y="141" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#496477">Person-centered ball candidates</text>
+<path d="M820 160 V179 H500 V196" stroke="#607D94" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="280" y="196" width="440" height="57" rx="12" fill="#E7F1FB" stroke="#1769AA" stroke-width="1.4"/>
+<text x="500" y="221" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#1769AA">raw_detections.json</text>
+<text x="500" y="241" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#496477">Filtered candidates, source and confidence</text>
+<path d="M500 253 V274" stroke="#607D94" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="280" y="274" width="440" height="55" rx="12" fill="#FFFFFF" stroke="#9AB0C2" stroke-width="1.4"/>
+<text x="500" y="298" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#172D42">Merge + Kalman association</text>
+<text x="500" y="318" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#496477">Choose an observed merged box, or no box</text>
+<path d="M500 329 V344 H255 V364" stroke="#607D94" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M500 329 V344 H745 V364" stroke="#607D94" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="30" y="364" width="450" height="96" rx="12" fill="#E8F5EF" stroke="#16775C" stroke-width="1.4"/>
+<text x="50" y="390" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#16775C">Observed ball</text>
+<text x="50" y="415" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="400" text-anchor="start" fill="#172D42">ball.bbox = [x1, y1, x2, y2]</text>
+<text x="50" y="439" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#496477">Use box center for measured image-space trajectory.</text>
+<rect x="520" y="364" width="450" height="96" rx="12" fill="#FFF3E1" stroke="#9A5B10" stroke-width="1.4"/>
+<text x="540" y="390" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#9A5B10">Missing or rejected ball</text>
+<text x="540" y="415" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="400" text-anchor="start" fill="#172D42">ball.bbox = null</text>
+<text x="540" y="439" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#496477">predicted_center is diagnostic, not a detection.</text>
+<text x="500" y="483" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#496477">Both cases are retained in frames.json; use source timestamps for alignment.</text>
+</svg>

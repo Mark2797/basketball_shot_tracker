@@ -4,7 +4,7 @@
 
 Stage 1 is a recall-oriented, coarse-to-fine shot detection and localization system for continuous single-shooter basketball practice footage. It delivers original-resolution shot clips and approximate image-space shooting locations to Stage 2. The latter handles Make/Miss, court calibration, homography and the final shot chart.
 
-[Run the production pipeline](../stage1_pipeline/README.md) · [Final results and review cases](../STAGE1_RESULTS.md) · [Final validation notebook](notebooks/06_final_validation.ipynb)
+[Run the production pipeline and consume its outputs](../stage1_pipeline/README.md) · [Final results and review cases](../STAGE1_RESULTS.md) · [Final validation notebook](notebooks/06_final_validation.ipynb)
 
 ## Contents
 
@@ -90,7 +90,13 @@ The measurement matrix is `H = [I₂ 0]`, with `R = σz² I₂`. Initialize with
 | Acceleration noise | 1.0 |
 | Initial velocity standard deviation | 0.8 |
 
-**Important:** the exported ball box is the selected observed box, not a Kalman prediction. A missing or rejected ball has a null box. Predictions are diagnostic only, so Phase 4 does not mistake fabricated motion for shot evidence.
+### Observation preservation and downstream refinement
+
+![Raw ball candidates, temporal association and observed versus missing output](../stage1_pipeline/diagrams/output_tracking_evidence.svg)
+
+**Important:** the exported ball box is the selected observed merged box, not a Kalman prediction. A missing or rejected ball has a null box. Predictions are diagnostic only, so Phase 4 does not mistake fabricated motion for shot evidence. Likewise, a hoop fallback is a recently retained smoothed box, not a new detection.
+
+Phase 3 deliberately reduces multiple detector candidates to one selected observation per object and frame. It does not overwrite the Phase 2 raw cache. This separates detection evidence from association decisions: a downstream method can revisit the alternative **retained** ball boxes when the selected track is ambiguous, without repeating the three detector passes. It cannot recover a ball that none of the passes retained. The raw boxes have already been filtered by the detectors; they are not unfiltered neural-network predictions. Source agreement is not independent voting or a calibrated probability.
 
 ## 5. Phase 4 — Hybrid shot detection
 
@@ -262,9 +268,13 @@ See [STAGE1_RESULTS.md](../STAGE1_RESULTS.md) for session-level results, uncerta
 
 ## 8. Output contract and schemas
 
-The portable schema below is implemented in production. The [quick-start README](../stage1_pipeline/README.md) provides the shorter usage guide.
+The portable schema below is implemented in production. The [production README](../stage1_pipeline/README.md) provides the quick start and practical output/reuse guide.
 
 ### 8.1 Directory layout and coordinate conventions
+
+![Session output branches into full intermediate evidence and the portable Stage 2 handoff](../stage1_pipeline/diagrams/output_split.svg)
+
+The two-directory architecture is intentional. `stage1_intermediate/` preserves working evidence, pre-NMS artifacts and execution provenance; `stage1_output/` publishes a self-contained contract for the retained candidates. The latter can be copied independently of the source video, models and intermediate files. This allows Stage 2 to begin immediately without coupling its implementation to the internals of Stage 1.
 
 ```text
 <output>/
@@ -301,7 +311,23 @@ The portable schema below is implemented in production. The [quick-start README]
 
 ### 8.2 Intermediate schemas
 
-Stage 2 does not need these caches. They are retained for debugging and reproduction.
+Intermediate caches are **optional for normal Stage 2 consumption, but valuable for refinement**. They preserve evidence that is not included in the compact final handoff. This supports reproducibility, traceability, local correction and computational reuse without requiring a downstream consumer to depend on the entire processing history.
+
+| Evidence / artifact | Intermediate | Final handoff |
+| --- | :---: | :---: |
+| Filtered raw detection candidates over the entire video | Yes | No |
+| Full-video selected person, ball and hoop tracking | Yes | No |
+| Tracking within retained clips | Yes | Yes (`frames.json`) |
+| Full MViTv2-S action timeline | Yes | No |
+| Complete geometry/action events, partitions and fusion records | Yes | No |
+| Phase 4 verification for retained shots | Yes | Yes |
+| Pre-NMS clips and keyframes, including suppressed candidates | Yes | Retained only |
+| Selected release/pre-takeoff estimates, ground points and fit diagnostics | Yes | Retained only |
+| NMS retained/suppressed decisions | Yes | Yes |
+| Full run timings and model/module provenance | Yes | Partial configuration only |
+| Full per-frame pose keypoint arrays | Not saved | Not saved |
+
+**Design rationale.** Preserve expensive model outputs before reducing them to selected tracks and retained shot candidates, rather than require a downstream user to rerun the entire pipeline. `raw_detections.json` supports local reassociation; `tracked_detections.json` supplies context beyond clip boundaries; `action_timeline.json` supplies shooting-action evidence, not Make/Miss probabilities; `shot_candidates.json` and the pre-NMS assets explain the origins of each retained or suppressed candidate. Extending an analysis window beyond the exported clip requires the original MP4 for additional image pixels. Full pose trajectories require new pose inference because only selected estimates and fit diagnostics are persisted. The intermediate schemas below document these interfaces; the [production reuse guide](../stage1_pipeline/README.md#6-intermediate-data-and-reuse-opportunities) gives practical use cases.
 
 <details>
 <summary>Intermediate cache and diagnostic record schemas</summary>
@@ -456,6 +482,14 @@ for shot in manifest["shots"]:
 ```
 
 For a stable camera, estimate one image-to-court homography per session from the reference frame; apply it to the original-image ground point (homogeneous coordinates `[x, y, 1]`, followed by division by the third component). If the calibration uses a resized image, transform the point into that coordinate system first, or use the corresponding original-resolution homography. Do not treat `supported`/`estimated` as ground truth. Preserve attempts with missing points for outcome counting, flag uncertain estimates, and never use the hoop anchor or release image as a substitute for the estimated shooting location. Candidate validity and Make/Miss remain Stage 2 responsibilities.
+
+#### Reuse and refinement policy
+
+![Four levels of downstream reuse and refinement](../stage1_pipeline/diagrams/output_refinement.svg)
+
+Stage 1 and Stage 2 have different objectives. Stage 1 identifies attempts and approximate image-space locations; Stage 2 verifies attempts, classifies outcomes and projects locations into the court plane. Existing tracking was optimized for the former task, so it is a useful starting point rather than a guarantee of precise rim-crossing evidence for the latter. Ball-to-hoop overlap in 2D does not establish a made basket.
+
+Start with the portable handoff. If a result is ambiguous, inspect the intermediate evidence and refine association or analysis locally using source frame IDs and timestamps. Run additional inference only if the necessary evidence or features are absent (for example, a missed ball near the rim, a finer rim boundary or a full wrist trajectory). Repeating identical inference does not inherently improve accuracy; a different detector, effective resolution or task-specific algorithm must be evaluated. Store downstream refinements separately and retain the frozen Stage 1 baseline. See the [production guide](../stage1_pipeline/README.md#8-when-to-rerun-inference) for task-specific recommendations.
 
 After moving or copying the output directory, validate it without loading models:
 
