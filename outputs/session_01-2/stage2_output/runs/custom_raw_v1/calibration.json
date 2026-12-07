@@ -1,0 +1,76 @@
+{
+  "session": "session_01-2",
+  "source_image_size": [
+    1920,
+    1080
+  ],
+  "plane_size": [
+    1000,
+    1000
+  ],
+  "model": "custom_reference_half_court_v1",
+  "court_units": "relative_court_width",
+  "model_assumption": "Custom sketch proportions; actual court dimensions unverified",
+  "pairs": [
+    {
+      "role": "fit",
+      "landmark": "1",
+      "image": [
+        808.0,
+        429.3333333333333
+      ],
+      "plane": [
+        395,
+        100
+      ]
+    },
+    {
+      "role": "fit",
+      "landmark": "2",
+      "image": [
+        1098.6666666666667,
+        477.3333333333333
+      ],
+      "plane": [
+        605,
+        100
+      ]
+    },
+    {
+      "role": "fit",
+      "landmark": "3",
+      "image": [
+        296.0,
+        480.0
+      ],
+      "plane": [
+        395,
+        454
+      ]
+    },
+    {
+      "role": "fit",
+      "landmark": "4",
+      "image": [
+        602.6666666666666,
+        562.6666666666666
+      ],
+      "plane": [
+        605,
+        454
+      ]
+    },
+    {
+      "role": "check",
+      "landmark": "6",
+      "image": [
+        189.33333333333334,
+        552.0
+      ],
+      "plane": [
+        500,
+        559
+      ]
+    }
+  ]
+}

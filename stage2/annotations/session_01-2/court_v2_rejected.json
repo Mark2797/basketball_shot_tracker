@@ -1,0 +1,124 @@
+{
+  "session": "session_01-2",
+  "source_image_size": [
+    1920,
+    1080
+  ],
+  "plane_size": [
+    1000,
+    1000
+  ],
+  "model": "custom_reference_half_court_v1",
+  "court_units": "relative_court_width",
+  "model_assumption": "Custom sketch proportions; actual court dimensions unverified",
+  "pairs": [
+    {
+      "role": "fit",
+      "landmark": "1",
+      "image": [
+        805.3333333333334,
+        426.6666666666667
+      ],
+      "plane": [
+        395,
+        100
+      ]
+    },
+    {
+      "role": "fit",
+      "landmark": "2",
+      "image": [
+        1090.6666666666667,
+        477.3333333333333
+      ],
+      "plane": [
+        605,
+        100
+      ]
+    },
+    {
+      "role": "fit",
+      "landmark": "3",
+      "image": [
+        293.3333333333333,
+        480.0
+      ],
+      "plane": [
+        395,
+        454
+      ]
+    },
+    {
+      "role": "fit",
+      "landmark": "4",
+      "image": [
+        600.0,
+        565.3333333333334
+      ],
+      "plane": [
+        605,
+        454
+      ]
+    },
+    {
+      "role": "fit",
+      "landmark": "6",
+      "image": [
+        200.0,
+        557.3333333333334
+      ],
+      "plane": [
+        500,
+        559
+      ]
+    },
+    {
+      "role": "fit",
+      "landmark": "7",
+      "image": [
+        544.0,
+        381.3333333333333
+      ],
+      "plane": [
+        79,
+        100
+      ]
+    },
+    {
+      "role": "fit",
+      "landmark": "8",
+      "image": [
+        1576.0,
+        552.0
+      ],
+      "plane": [
+        921,
+        100
+      ]
+    },
+    {
+      "role": "check",
+      "landmark": "9",
+      "image": [
+        472.0,
+        362.6666666666667
+      ],
+      "plane": [
+        50,
+        100
+      ]
+    },
+    {
+      "role": "check",
+      "landmark": "10",
+      "image": [
+        1826.6666666666667,
+        594.6666666666666
+      ],
+      "plane": [
+        950,
+        100
+      ]
+    }
+  ]
+}

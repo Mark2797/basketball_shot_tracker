@@ -1,0 +1,161 @@
+{
+  "status": "rejected",
+  "annotation": "stage2/annotations/session_01-2_custom_court_v2.json",
+  "threshold_court_px": 30,
+  "points": [
+    {
+      "landmark": "1",
+      "role": "fit",
+      "error_court_px": 15.735651018259032,
+      "image": [
+        805.3333333333334,
+        426.6666666666667
+      ],
+      "plane": [
+        395,
+        100
+      ],
+      "predicted_plane": [
+        379.36895960035355,
+        101.81143285634798
+      ]
+    },
+    {
+      "landmark": "2",
+      "role": "fit",
+      "error_court_px": 22.379824542569644,
+      "image": [
+        1090.6666666666667,
+        477.3333333333333
+      ],
+      "plane": [
+        605,
+        100
+      ],
+      "predicted_plane": [
+        624.2465452932669,
+        111.42046587624293
+      ]
+    },
+    {
+      "landmark": "3",
+      "role": "fit",
+      "error_court_px": 8.281356150792455,
+      "image": [
+        293.3333333333333,
+        480.0
+      ],
+      "plane": [
+        395,
+        454
+      ],
+      "predicted_plane": [
+        386.8486156769433,
+        455.4614353609017
+      ]
+    },
+    {
+      "landmark": "4",
+      "role": "fit",
+      "error_court_px": 8.043046279770852,
+      "image": [
+        600.0,
+        565.3333333333334
+      ],
+      "plane": [
+        605,
+        454
+      ],
+      "predicted_plane": [
+        605.1838423678472,
+        462.04094493466533
+      ]
+    },
+    {
+      "landmark": "6",
+      "role": "fit",
+      "error_court_px": 9.996206259918772,
+      "image": [
+        200.0,
+        557.3333333333334
+      ],
+      "plane": [
+        500,
+        559
+      ],
+      "predicted_plane": [
+        505.7691524129377,
+        550.8366048713091
+      ]
+    },
+    {
+      "landmark": "7",
+      "role": "fit",
+      "error_court_px": 7.567542801840244,
+      "image": [
+        544.0,
+        381.3333333333333
+      ],
+      "plane": [
+        79,
+        100
+      ],
+      "predicted_plane": [
+        84.62527796899494,
+        94.93798934915934
+      ]
+    },
+    {
+      "landmark": "8",
+      "role": "fit",
+      "error_court_px": 11.832787094477531,
+      "image": [
+        1576.0,
+        552.0
+      ],
+      "plane": [
+        921,
+        100
+      ],
+      "predicted_plane": [
+        913.9575856952417,
+        90.49109621547414
+      ]
+    },
+    {
+      "landmark": "9",
+      "role": "check",
+      "error_court_px": 115.49936395531536,
+      "image": [
+        472.0,
+        362.6666666666667
+      ],
+      "plane": [
+        50,
+        100
+      ],
+      "predicted_plane": [
+        -58.93872893156491,
+        61.6274002332729
+      ]
+    },
+    {
+      "landmark": "10",
+      "role": "check",
+      "error_court_px": 82.82377110333782,
+      "image": [
+        1826.6666666666667,
+        594.6666666666666
+      ],
+      "plane": [
+        950,
+        100
+      ],
+      "predicted_plane": [
+        1032.5392550666463,
+        93.14081398260717
+      ]
+    }
+  ],
+  "warning": "Diagnostic candidate only; no usable H exported. Coordinates and proportions need review."
+}

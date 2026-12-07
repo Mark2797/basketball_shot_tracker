@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "session": "session_02",
+  "source_manifest_sha256": "aa182764026fe468ae7cb75223e24d3bdd75cc3d3bb617757b086ebca780b05b",
+  "source_manifest_path": "../../../stage1_output/stage1_manifest.json",
+  "variant": "raw",
+  "calibration_status": "reused_h_unvalidated",
+  "shot_count": 14,
+  "artifacts": {
+    "projection": "court_projection.json",
+    "coordinates": "shot_locations.csv",
+    "chart": "court_chart.png",
+    "source_overlay": "source_overlay.png",
+    "floor_overlay": "court_lines_overlay.png",
+    "calibration": "calibration.json",
+    "outcomes": "../../shot_outcomes.json"
+  }
+}

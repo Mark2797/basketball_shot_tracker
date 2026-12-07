@@ -1,0 +1,90 @@
+{
+  "session": "session_01",
+  "source_image_size": [
+    1920,
+    1080
+  ],
+  "plane_size": [
+    1000,
+    1000
+  ],
+  "model": "custom_reference_half_court_v1",
+  "court_units": "relative_court_width",
+  "model_assumption": "Custom sketch proportions; actual court dimensions unverified",
+  "recovered_from": "stage2/annotations/session_01_custom_court_v1.json",
+  "recovery_note": "Original path is now absent. Exact pairs recovered from the earlier file inspection in this chat; fit/check roles unchanged.",
+  "pairs": [
+    {
+      "landmark": "1",
+      "role": "fit",
+      "image": [
+        824.0,
+        698.6666666666666
+      ],
+      "plane": [
+        395,
+        100
+      ]
+    },
+    {
+      "landmark": "2",
+      "role": "fit",
+      "image": [
+        1165.3333333333333,
+        728.0
+      ],
+      "plane": [
+        605,
+        100
+      ]
+    },
+    {
+      "landmark": "3",
+      "role": "fit",
+      "image": [
+        360.0,
+        749.3333333333334
+      ],
+      "plane": [
+        395,
+        454
+      ]
+    },
+    {
+      "landmark": "4",
+      "role": "fit",
+      "image": [
+        770.6666666666666,
+        805.3333333333334
+      ],
+      "plane": [
+        605,
+        454
+      ]
+    },
+    {
+      "landmark": "6",
+      "role": "check",
+      "image": [
+        341.3333333333333,
+        813.3333333333334
+      ],
+      "plane": [
+        500,
+        559
+      ]
+    },
+    {
+      "landmark": "8",
+      "role": "check",
+      "image": [
+        1685.3333333333333,
+        773.3333333333334
+      ],
+      "plane": [
+        921,
+        100
+      ]
+    }
+  ]
+}
