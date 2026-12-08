@@ -1,0 +1,44 @@
+{
+  "video": "/Users/tomtsun/Desktop/computer vision/basketball_shot_tracker/outputs/session_02/demo_two_shots/session_02_two_shots.mp4",
+  "source_video": "/Users/tomtsun/Downloads/session_02.mp4",
+  "source_sha256_verified": true,
+  "projection_manifest_verified": true,
+  "source_range_s": [
+    2.0,
+    16.0
+  ],
+  "frame_count": 420,
+  "duration_s": 14,
+  "fps": 30,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "audio": false,
+  "maximum_source_frame_age_s": 0.031366666666666765,
+  "calibration_status": "reused_h_unvalidated",
+  "shots": [
+    {
+      "shot_id": 1,
+      "source_release_s": 4.2042,
+      "demo_trigger_s": 2.2333333333333334,
+      "output_frame": 67,
+      "trigger_error_s": 0.029133333333333233,
+      "canvas_marker_xy": [
+        1678.580477000051,
+        500.0133789359009
+      ]
+    },
+    {
+      "shot_id": 2,
+      "source_release_s": 11.8118,
+      "demo_trigger_s": 9.833333333333334,
+      "output_frame": 295,
+      "trigger_error_s": 0.02153333333333407,
+      "canvas_marker_xy": [
+        1449.7359162435866,
+        453.66094011981113
+      ]
+    }
+  ]
+}
