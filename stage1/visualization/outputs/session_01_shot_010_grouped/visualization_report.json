@@ -1,0 +1,121 @@
+{
+  "session": "session_01",
+  "shot_id": 10,
+  "source_sha256": "1f3bd6c8bf2448b0146c4e0267435a8e0e14e443ee27ca71462cc1e718447322",
+  "original_shot_id": 10,
+  "candidate_id": 10,
+  "pose_replayed": true,
+  "pose_replay_comparison": {
+    "release": {
+      "saved": {
+        "clip_frame_id": 74,
+        "clip_timestamp": 2.469133,
+        "source_frame_id": 2180,
+        "source_timestamp": 72.73933333333333
+      },
+      "replayed": {
+        "clip_frame_id": 74,
+        "clip_timestamp": 2.469133,
+        "source_frame_id": 2180,
+        "source_timestamp": 72.73933333333333
+      }
+    },
+    "keyframe": {
+      "saved": {
+        "clip_frame_id": 69,
+        "clip_timestamp": 2.3023,
+        "source_frame_id": 2175,
+        "source_timestamp": 72.5725
+      },
+      "replayed": {
+        "clip_frame_id": 69,
+        "clip_timestamp": 2.3023,
+        "source_frame_id": 2175,
+        "source_timestamp": 72.5725
+      }
+    },
+    "ground_contact_point": {
+      "saved": [
+        526.6715850830078,
+        788.466796875
+      ],
+      "replayed": [
+        526.6715850830078,
+        788.466796875
+      ]
+    },
+    "localization_status": {
+      "saved": "estimated",
+      "replayed": "estimated"
+    }
+  },
+  "matched_pose_frames": 180,
+  "render_fps": 30,
+  "requested_playback_speed": null,
+  "shot_selection": {
+    "shot_id": 10,
+    "source": "both",
+    "localization": "estimated",
+    "preferred": true,
+    "active_coverage": 1.0,
+    "flight_coverage": 1.0,
+    "full_coverage": 0.8833333333333333,
+    "person_coverage": 1.0,
+    "max_gap_seconds": 0.0,
+    "score": 0.9452226320902505,
+    "active_start": 72.3225,
+    "active_end": 74.24033333333334
+  },
+  "focus_bounds": [
+    165,
+    133,
+    1228,
+    866
+  ],
+  "views": {
+    "00_demo_input.mp4": {
+      "source_start": 72.1721,
+      "source_end": 74.30756666666667,
+      "playback_speed": 0.9224822695035464,
+      "duration": 2.5,
+      "frames": 75
+    },
+    "01_detection_and_merge.mp4": {
+      "source_start": 72.1721,
+      "source_end": 74.30756666666667,
+      "playback_speed": 0.7606432748538015,
+      "duration": 3.0,
+      "frames": 90
+    },
+    "02_tracking_and_kalman.mp4": {
+      "source_start": 72.1721,
+      "source_end": 74.30756666666667,
+      "playback_speed": 0.7606432748538015,
+      "duration": 3.0,
+      "frames": 90
+    },
+    "03_geometry_action_fusion.mp4": {
+      "source_start": 72.1721,
+      "source_end": 74.30756666666667,
+      "playback_speed": 0.7606432748538015,
+      "duration": 3.0,
+      "frames": 90
+    },
+    "04_pose_and_keyframes.mp4": {
+      "source_start": 72.00526666666667,
+      "source_end": 73.40666666666667,
+      "playback_speed": 0.49122807017543557,
+      "duration": 3.0,
+      "frames": 90
+    },
+    "05_final_result.mp4": {
+      "source_start": 72.20546666666667,
+      "source_end": 74.4744,
+      "playback_speed": 0.7957309941520451,
+      "duration": 3.5,
+      "frames": 105
+    }
+  },
+  "status": "completed",
+  "total_rendered_seconds": 18.0
+}
