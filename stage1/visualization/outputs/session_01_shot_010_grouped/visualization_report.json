@@ -50,6 +50,7 @@
     }
   },
   "matched_pose_frames": 180,
+  "detail_level": "presentation",
   "render_fps": 30,
   "requested_playback_speed": null,
   "shot_selection": {
@@ -71,6 +72,12 @@
     133,
     1228,
     866
+  ],
+  "pose_focus_bounds": [
+    314,
+    321,
+    775,
+    863
   ],
   "views": {
     "00_demo_input.mp4": {

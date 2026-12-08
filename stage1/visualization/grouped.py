@@ -98,24 +98,82 @@ def focus_bounds(d):
     return x0,y0,min(w,x0+math.ceil(cw)),min(h,y0+math.ceil(ch))
 
 
+def pose_focus_bounds(d):
+    """Stable padded shooter crop across the pose presentation interval."""
+    lo,hi=presentation_interval(d,'pose_keyframes')
+    first=max(0,int(np.searchsorted(d['times'],lo,side='right')-1))
+    last=int(np.searchsorted(d['times'],hi,side='right'))
+    boxes=[r['person']['bbox'] for r in d['records'][first:last]
+           if r.get('person') and r['person'].get('bbox') is not None]
+    w,h=d['meta']['width'],d['meta']['height']
+    if not boxes: return d['focus_bounds']
+    b=np.asarray(boxes,float); x0,y0=b[:,:2].min(axis=0); x1,y1=b[:,2:].max(axis=0)
+    ph=max(1.,float(np.median(b[:,3]-b[:,1])))
+    cw=max(x1-x0+.65*ph,.85*(y1-y0+.45*ph))
+    ch=max(y1-y0+.45*ph,cw/.85)
+    cw=min(w,int(math.ceil(cw))); ch=min(h,int(math.ceil(ch)))
+    x=int(np.clip((x0+x1-cw)/2,0,w-cw)); y=int(np.clip((y0+y1-ch)/2,0,h-ch))
+    return x,y,x+cw,y+ch
+
+
+# Sequential presentation steps, not production phase identifiers.
+HEADINGS = {
+    'input': ('01 / Video Input', '', 'Short excerpt; labels show source time'),
+    'detection_merge': ('02 / Detection & Merging', 'Multi-source YOLO + duplicate box merging', 'Complete-link clustering merges duplicate ball boxes'),
+    'tracking_filter': ('03 / Object Tracking', 'Kalman association: predict, gate, select', 'Kalman association: gate, then prefer source agreement'),
+    'hybrid': ('04 / Hybrid Shot Detection', 'Hoop geometry + MViTv2-S action recognition', 'Near-hoop geometry + MViTv2-S (2 s windows)'),
+    'pose_keyframes': ('05 / Pose & Keyframe Estimation', 'Local hinge least squares + BIC model selection', 'Hinge least squares + BIC (straight line vs. hinge)'),
+    'result': ('06 / Final Stage 1 Output', '', 'NMS removes duplicate shot candidates'),
+}
+
+
+def legend_layout(items,rect,scale=.76,gap=36):
+    """Center each legend independently using actual text widths."""
+    def measure():
+        return [cv2.getTextSize(label,cv2.FONT_HERSHEY_SIMPLEX,scale,2)[0][0] for label,_ in items]
+    widths=measure()
+    while sum(widths)+gap*(len(items)-1)>rect[2]-24 and scale>.2:
+        scale*=.95; gap=max(4,round(gap*.95)); widths=measure()
+    total=sum(widths)+gap*(len(items)-1)
+    x=rect[0]+(rect[2]-total)//2
+    result=[]
+    for (label,color),width in zip(items,widths):
+        result.append((label,color,x,scale)); x+=width+gap
+    return result
+
+
 def render_group(d,i,frame,view,v):
     """Use shared drawing functions from visualize_shot; v is the parent module."""
     r=d['records'][i]; b=r['ball']; s=d['shot']; key=d['key']; ts=d['times']; now=r['source_timestamp']; cfg=d['configuration']
     bc=v.center(b['bbox']) if b['bbox'] is not None else None; pred=b['predicted_center']; hb=r['hoop']['bbox']; hc=v.center(hb) if hb is not None else None
-    sub=f'{d["session"]} | Shot {s["shot_id"]:03d} | source {now:.3f} s | frame {r["source_frame_id"]}'
-    titles={'input':'Input / Original shot footage','detection_merge':'02-03 / Detect and merge ball candidates','tracking_filter':'03 / Tracking and Kalman association','hybrid':'04 / Geometry + action recognition','pose_keyframes':'05B / Pose, release and pre-takeoff','result':'05D / Final Stage 1 output'}
-    c=v.base(titles[view],sub); x0,y0,x1,y1=d['focus_bounds']
-    def t(msg,x,y,scale=.78,color=v.WHITE):v.text(c,msg,(x,y),scale,color)
+    technical=d.get('detail_level','presentation')=='technical'
+    sub=f'{now:.2f} s'
+    title,short,explained=HEADINGS[view]
+    method=explained if technical else short
+    c=v.base(title,''); x0,y0,x1,y1=d['focus_bounds']
+    # Method left; source metadata right, sharing a baseline.
+    sw=cv2.getTextSize(sub,cv2.FONT_HERSHEY_SIMPLEX,.75,2)[0][0]
+    sx=1878-sw
+    ms=min(.79,(sx-44-42)/max(1,cv2.getTextSize(method,cv2.FONT_HERSHEY_SIMPLEX,1.,2)[0][0]))
+    v.text(c,method,(44,100),ms,v.WHITE)
+    v.text(c,sub,(sx,100),.75,v.MUTED)
+    def t(msg,x,y,scale=.78,color=v.WHITE,max_width=None):
+        available=min(1878-x,max_width if max_width is not None else 1878-x)
+        while cv2.getTextSize(msg,cv2.FONT_HERSHEY_SIMPLEX,scale,2)[0][0]>available and scale>.15:
+            scale*=.96
+        v.text(c,msg,(x,y),scale,color)
     def put(im,x,y,w,h,crop=True):return v.place(c,im[y0:y1,x0:x1] if crop else im,x,y,w,h)
-    def title_at(msg,rect,scale=.87):t(msg,rect[0],rect[1]-15,scale)
+    def title_at(msg,rect,scale=.87):t(msg,rect[0],rect[1]-15,scale,max_width=rect[2])
     def center_text(msg,rect,y,scale=.74,color=v.WHITE):
-        tw=v.cv2.getTextSize(msg,v.cv2.FONT_HERSHEY_SIMPLEX,scale,2)[0][0]
+        while cv2.getTextSize(msg,cv2.FONT_HERSHEY_SIMPLEX,scale,2)[0][0]>rect[2]-12 and scale>.15:
+            scale*=.96
+        tw=cv2.getTextSize(msg,cv2.FONT_HERSHEY_SIMPLEX,scale,2)[0][0]
         t(msg,rect[0]+(rect[2]-tw)//2,y,scale,color)
-    def tracked(im,trail_points=None):return v.tracking(im,r,trail_points,bounds=(x0,y0,x1,y1))
+    def tracked(im,trail_points=None):return v.tracking(im,r,trail_points,bounds=(x0,y0,x1,y1),show_status=False)
     def foot(msg):t(msg,44,1041,.73,v.MUTED)
     def trail():return [v.center(q['ball']['bbox']) if q['ball']['bbox'] is not None else None for q in d['records'][max(0,i-20):i+1]]
     if view=='input':
-        put(frame,40,136,1840,866,False); foot('Original production clip | No overlays or inference changes'); return c
+        put(frame,40,136,1840,910,False); return c
     if view=='detection_merge':
         raw=d['raw'][i]; clusters=d['merged'][i]; a=v.raw_boxes(frame.copy(),raw,True,False); z=frame.copy()
         # Person and hoop are context, not part of ball candidate counts.
@@ -123,85 +181,86 @@ def render_group(d,i,frame,view,v):
             v.box(a,obj['bbox'],v.MUTED);v.box(z,obj['bbox'],v.MUTED)
         v.cluster_colors(z,clusters,b)
         ra=put(a,40,212,900,455); rz=put(z,980,212,900,455)
-        title_at('Raw ball candidates',ra,.94);title_at('Merged clusters + association',rz,.94)
+        title_at('Raw ball detections',ra,.94);title_at('Merged candidates',rz,.94)
         nr=len(v.combine_ball_candidates(raw)); nc=len(clusters); na=int(b['bbox'] is not None)
-        t(f'{nr} raw detections  ->  {nc} clusters  ->  {na} accepted observation'+('s' if na!=1 else ''),44,156,.97,v.WHITE)
+        center_text(f'{nr} raw -> {nc} merged -> {na} accepted',(40,0,1840,0),156,.97)
         focus=bc if bc is not None else (v.center(clusters[0]['bbox']) if clusters else pred)
         if focus is not None:
             # Same source region on both sides; no labels can obscure the ball.
             la=v.place(c,v.crop_focus(a,[focus],extent=140),40,710,900,245)
             lz=v.place(c,v.crop_focus(z,[focus],extent=140),980,710,900,245)
-            title_at('Same ball-region detail',la,.72);title_at('Same ball-region detail',lz,.72)
         else:
             center_text('No ball candidate / prediction',ra,835,.85,v.MUTED)
             center_text('No merged candidate',rz,835,.85,v.MUTED)
-        # Align legends to actual video left edges, not the containing cells.
-        t('YOLOv8',ra[0],990,.74,v.GOLD);t('YOLO11m',ra[0]+170,990,.74,v.BLUE);t('Person ROI',ra[0]+355,990,.74,v.PINK)
-        t('Accepted',rz[0],990,.76,v.GREEN);t('Unselected',rz[0]+220,990,.76,v.RED)
-        foot('Merge spatial duplicates first; tracking selects at most one ball. Gray = person/hoop context.')
+        # Main image and inset share the same center on each side.
+        for items,rect in [([('YOLOv8',v.GOLD),('YOLO11m',v.BLUE),('YOLO11m ROI',v.PINK)],ra),
+                           ([('Accepted',v.GREEN),('Unselected',v.RED)],rz)]:
+            for label,color,x,scale in legend_layout(items,rect):
+                t(label,x,990,scale,color)
+        if technical: foot('Gray: person/hoop | Red: not selected (not necessarily false)')
     elif view=='tracking_filter':
         img=tracked(frame.copy(),trail()); v.marker(img,pred,v.PINK,14);v.marker(img,bc,v.GREEN,8)
         if pred is not None and bc is not None:cv2.line(img,v.pt(pred),v.pt(bc),v.GOLD,3,cv2.LINE_AA)
-        main_rect=put(img,40,190,1170,740);title_at('Tracked observations',main_rect,.88)
-        t('Kalman association',1240,178,1.0);t('Pink: prior prediction',1240,230,.79,v.PINK);t('Green: accepted observation',1240,270,.79,v.GREEN);t('Gold: innovation',1240,310,.79,v.GOLD)
+        main_rect=put(img,40,150,1170,800)
+        side_x,side_w=1305,470
+        def side(msg,y,scale=.79,color=v.WHITE):t(msg,side_x,y,scale,color,max_width=side_w)
+        side('Prediction',190,.88,v.PINK);side('Accepted observation',234,.88,v.GREEN);side('Innovation (difference)',278,.88,v.GOLD)
         inset=frame.copy();v.box(inset,b['bbox'],v.GREEN);v.marker(inset,pred,v.PINK,13);v.marker(inset,bc,v.GREEN,8)
         if pred is not None and bc is not None:cv2.line(inset,v.pt(pred),v.pt(bc),v.GOLD,3,cv2.LINE_AA)
         q=v.crop_focus(inset,[pred,bc],extent=180)
         if q is not None:
-            qr=v.place(c,q,1240,365,600,470);title_at('Prediction / observation detail',qr,.72)
-        else:t('No observation or prediction',1240,550,.8,v.MUTED)
-        ds=b['mahalanobis_sq'];t(f'Ball: {b["status"]} | Sources: {b["source_count"]}',1240,905,.77)
-        t(f'Mahalanobis d^2: {ds:.2f} / {d["tracking_config"]["ball_gate_d2"]:.2f}' if ds is not None else 'No accepted innovation',1240,945,.77,v.MUTED)
-        foot('Observation trail breaks at missing frames | Predictions are diagnostics, not detections')
+            qr=v.place(c,q,side_x,325,side_w,470)
+        else:side('No observation or prediction',550,.8,v.MUTED)
+        ds=b['mahalanobis_sq']; gate=d['tracking_config']['ball_gate_d2']
+        if ds is not None:
+            side(f'd^2 = {ds:.2f} <= {gate:.2f}',858,.85,v.GREEN)
+            side('Mahalanobis gate',898,.76,v.MUTED)
+        else:
+            side('No accepted residual' if bc is not None else 'No accepted observation',858,.78,v.MUTED)
+        if technical: foot('Predictions guide selection; only observed boxes are exported.')
     elif view=='hybrid':
         im=tracked(frame.copy())
         if hc is not None:cv2.circle(im,v.pt(hc),round(cfg['geometry_distance_threshold']*math.hypot(d['meta']['width'],d['meta']['height'])),v.GOLD,3,cv2.LINE_AA)
         if bc is not None and hc is not None:cv2.line(im,v.pt(bc),v.pt(hc),v.GREEN,3,cv2.LINE_AA)
-        main_rect=put(im,40,190,1170,690);title_at('Ball-to-hoop geometry',main_rect,.88)
-        val=d['hoop'][i]; t(f'Ball-hoop distance: {val:.4f}' if np.isfinite(val) else 'Ball-hoop distance unavailable',main_rect[0],main_rect[1]+main_rect[3]+38,.9,v.GREEN)
-        t(f'Candidate: {s["source"]} | Anchor: {s["peak_time"]:.2f} s',main_rect[0],main_rect[1]+main_rect[3]+76,.85)
+        main_rect=put(im,40,150,1170,745)
+        evidence={'both':'Geometry + action','geometry_only':'Geometry only','action_only':'Action only'}.get(s['source'],s['source'])
+        t(f'Evidence: {evidence}',main_rect[0],main_rect[1]+main_rect[3]+44,.95,v.GREEN,max_width=main_rect[2])
         lo,hi=presentation_interval(d,'hybrid');mask=(ts>=lo)&(ts<=hi)
-        v.plot(c,(1230,155,650,360),ts[mask],d['hoop'][mask],'Geometry / normalized distance',now,cfg['geometry_distance_threshold'],[(s['peak_time'],v.BLUE)] if d['candidate']['geometry_event_id'] is not None else [])
+        v.plot(c,(1230,155,650,360),ts[mask],d['hoop'][mask],'Ball-to-hoop distance (normalized)',now,cfg['geometry_distance_threshold'],[(s['peak_time'],v.BLUE)] if technical and d['candidate']['geometry_event_id'] is not None else [])
         wx,wy=v.score_data(d); wm=(wx>=lo-.4)&(wx<=hi+.4)
-        v.plot(c,(1230,535,650,360),wx[wm],wy[wm],'MViTv2-S / shooting score',now,cfg['shooting_threshold'],ylim=(0,1))
-        if len(wx):
-            j=int(np.argmin(abs(wx-now))); sc=wy[j]; t(f'Nearest shooting score: {sc:.2f}' if np.isfinite(sc) else 'Window unavailable',1240,930,.80,v.GREEN)
-            model=d['windows'][j]['MViTv2-S']
-            if model and model['top_predictions']:
-                top=model['top_predictions'][0];t(f'Top class: {top["label"][:29]} ({top["score"]:.2f})',1240,970,.66,v.MUTED)
-        foot('Geometry + window-level action evidence | Gold = thresholds | White = current source time')
+        v.plot(c,(1230,535,650,360),wx[wm],wy[wm],'Shooting score (2 s windows)',now,cfg['shooting_threshold'],ylim=(0,1))
+        foot(f'Gold: distance <= {cfg["geometry_distance_threshold"]:.3f}, score >= {cfg["shooting_threshold"]:.2f} | White: time' + (' | Blue: closest approach' if d['candidate']['geometry_event_id'] is not None else '') if technical else 'Gold: thresholds | White: current time')
     elif view=='pose_keyframes':
         im=frame.copy(); p=r['person'];kp=d['pose'][i];v.draw_skeleton(im,kp)
         point=d['pose_points'][i] if d['pose_points'][i] is not None else d['bbox_points'][i]
         if p:v.box(im,p['bbox'],v.BLUE)
         v.marker(im,point,v.GREEN,12)
-        if p:
-            x,y,xx,yy=map(int,p['bbox']); padx=max(25,int((xx-x)*.35));pady=max(30,int((yy-y)*.2)); crop=im[max(0,y-pady):min(im.shape[0],yy+pady),max(0,x-padx):min(im.shape[1],xx+padx)]
-            if crop.size:pr=v.place(c,crop,48,190,1050,700)
-            else:pr=put(im,48,190,1050,700)
-        else:pr=put(im,48,190,1050,700)
-        title_at('YOLO11m-Pose replay' if d.get('pose_enabled') else 'Pose replay disabled',pr,.84)
-        t('Pink: ankles | Green: current foot proxy' if d.get('pose_enabled') else 'Green: bbox foot proxy (no pose replay)',max(48,pr[0]-100),940,.77,v.MUTED)
+        px0,py0,px1,py1=d['pose_focus_bounds']
+        pr=v.place(c,im[py0:py1,px0:px1],48,190,1050,700)
+        title_at('YOLO11m-Pose' if d.get('pose_enabled') else 'Pose unavailable (skipped)',pr,.84)
+        center_text('Pink: ankles | Green: foot estimate' if d.get('pose_enabled') else 'Green: box-based foot estimate',pr,940,.77,v.MUTED)
         diag=key['diagnostics']; rm=key['release_method'];km=key['keyframe_method']; release=s['release']['source_timestamp'];takeoff=s['keyframe']['source_timestamp']; name=km.removesuffix('_change_point')
         rf=diag.get('wrist_release') if rm=='wrist_change_point' else diag.get('bbox_release') if rm=='bbox_change_point' else None;tf=diag['takeoff'].get(name) if km.endswith('_change_point') else None
         def local(rect,y,label,anchor,col,fit):
             mask=np.abs(ts-anchor)<=.65
             if fit is not None:
-                a,z=fit['support'];mask[a:z+1]=True;label+=f' | BIC +{fit["delta_bic"]:.1f}'
-            if not np.isfinite(y[mask]).any():label+=' (fit only)'
+                a,z=fit['support'];mask[a:z+1]=True
+            else: label+=' (fallback)'
+            if not np.isfinite(y[mask]).any() and fit is not None:label+=' (saved fit only)'
             v.plot(c,rect,ts[mask],y[mask],label,now,anchors=[(anchor,col)],fit=v.hinge(d,fit))
-        local((1120,155,760,395),d['wrist'] if rm=='wrist_change_point' else d['bbox_dist'],'Release separation',release,v.PINK,rf)
-        local((1120,570,760,395),d['foot_signals'].get(name,d['foot_signals']['bbox']),'Pre-takeoff signal',takeoff,v.BLUE,tf)
-        foot('Saved production fits (gold) | Release (pink) | Pre-takeoff (blue) | Replay signals when available')
+        local((1120,155,760,395),d['wrist'] if rm=='wrist_change_point' else d['bbox_dist'],('Release: ball-to-wrist distance' if rm=='wrist_change_point' else 'Release: ball-to-person distance'),release,v.PINK,rf)
+        local((1120,570,760,395),d['foot_signals'].get(name,d['foot_signals']['bbox']),({'combined':'Pre-takeoff: box + ankle motion','bbox':'Pre-takeoff: box motion','ankle':'Pre-takeoff: ankle motion'}.get(name,'Pre-takeoff: box motion') if technical else 'Pre-takeoff: upward motion'),takeoff,v.BLUE,tf)
+        foot('Gold: LS fit | Pink: release | Blue: pre-takeoff' if not technical else 'Gold: saved LS fit | Pink: release | Blue: pre-takeoff')
     elif view=='result':
         im=tracked(frame.copy()); main_rect=put(im,40,184,1100,705)
-        title_at('Final extracted shot',main_rect,.88)
+        title_at('Extracted shot',main_rect,.88)
         gp=s['ground_contact_point']
         # Actual exported keyframes, aligned labels to the fitted rectangles.
         ar=put(d['final_images'][0],1180,190,700,330);br=put(d['final_images'][1],1180,595,700,330)
-        title_at('Pre-takeoff / ground point',ar,.83);title_at('Release frame',br,.83)
-        t(f'Location: ({gp[0]:.1f}, {gp[1]:.1f}) px' if gp is not None else 'Location unavailable',main_rect[0],main_rect[1]+main_rect[3]+38,.95,v.GREEN)
-        t(f'{s["localization_status"]} | release {s["release"]["source_timestamp"]:.2f}s | pre-takeoff {s["keyframe"]["source_timestamp"]:.2f}s',main_rect[0],main_rect[1]+main_rect[3]+76,.77)
-        foot('Saved clip and keyframes (zoomed for display) | Make/Miss and court projection remain Stage 2')
+        title_at('Pre-takeoff / ground point',ar,.83);title_at('Release',br,.83)
+        status=s['localization_status']; col=v.GREEN if status=='estimated' else v.GOLD
+        t(f'Shot location: ({gp[0]:.1f}, {gp[1]:.1f}) px' if gp is not None else 'Shot location unavailable',main_rect[0],main_rect[1]+main_rect[3]+38,.95,col,max_width=main_rect[2])
+        t(('Image-space estimate' if status=='estimated' else f'Image-space estimate ({status})') if gp is not None else 'No image-space estimate',main_rect[0],main_rect[1]+main_rect[3]+76,.77,v.MUTED,max_width=main_rect[2])
+        foot('Stage 2: Make/Miss & court projection')
 
     return c

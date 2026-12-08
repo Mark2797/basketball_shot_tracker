@@ -45,13 +45,29 @@ python -m stage1.visualization.visualize_shot \
 
 ## 3. Grouped assets — 18-second edit
 
+`--detail-level presentation` is the default. It uses short headings, essential color legends, source time and core results. NMS is omitted from the final screen because duplicate suppression is not separately animated.
+
+`--detail-level technical` uses the same six views and timing. It replaces short method labels with compact explanations (e.g., NMS removes duplicate shot candidates; BIC compares a straight line with a hinge), retains geometry/action threshold values, and identifies keyframe signals. It does not restore long debug metadata or duplicate statistics. Full identifiers, scores and fit diagnostics remain in production outputs. The separate `--layout detailed` option retains individual diagnostic videos, independent of the grouped text-density setting.
+
+```bash
+python -m stage1.visualization.visualize_shot \
+    --input outputs/session_01 --shot-id 10 \
+    --output stage1/visualization/outputs/shot_010_technical \
+    --device mps --detail-level technical
+```
+
+The original command requires no changes to generate the concise presentation version. Both modes retain 18 seconds at 30 FPS. Use distinct output directories when comparing modes.
+
+
+The on-screen headings use **01–06**, indicating presentation order rather than production phase numbers. Step 02 combines Phase 2 detection and Phase 3 merging; Step 03 covers Phase 3 association; Step 04 covers Phase 4; Step 05 covers Phase 5B; Step 06 summarizes the final output after Phase 5A–5D. Clip extraction and dual-anchor NMS are not separately animated. Filenames and durations are unchanged.
+
 | File | Duration at 30 FPS | Contents |
 |---|---:|---|
 | `00_demo_input.mp4` | 2.5 s | Original shot footage, full view, no boxes. |
 | `01_detection_and_merge.mp4` | 3.0 s | Raw ball candidates from three sources, person/hoop boxes, complete-link merged clusters, accepted/unselected tracking candidates, and identical ball-region insets. |
 | `02_tracking_and_kalman.mp4` | 3.0 s | Selected observations, observation trail, prior predicted center, innovation and Mahalanobis distance. |
-| `03_geometry_action_fusion.mp4` | 3.0 s | Ball-hoop gate and observed distance, normalized geometry plot, shooting scores, top action label and fused candidate. |
-| `04_pose_and_keyframes.mp4` | 3.0 s | Magnified pose skeleton and instantaneous foot proxy, release and pre-takeoff plots with saved local hinge fits and BIC gains. |
+| `03_geometry_action_fusion.mp4` | 3.0 s | Ball-hoop gate and observed distance, normalized geometry plot, shooting scores, thresholds and fused evidence source. |
+| `04_pose_and_keyframes.mp4` | 3.0 s | Magnified pose skeleton and instantaneous foot proxy, release and pre-takeoff plots with saved local hinge least-squares fits and selected keyframes. |
 | `05_final_result.mp4` | 3.5 s | Tracked shot and both exported keyframe images (zoomed for display), saved image-space ground point and reliability. |
 | **Total** | **18.0 s** | Import these six clips in order into the video editor. |
 
@@ -63,7 +79,11 @@ The presentation interval centers on the actual estimated takeoff, release and e
 
 The top counter shows **raw ball detections → merged clusters → accepted ball observations**. Merging removes spatially redundant candidates; it does not force all detections into one cluster. The tracker may select at most one merged observation. Green identifies the cluster matching the saved accepted box and sources; red identifies other (unselected) clusters, which are not necessarily false positives. Gray boxes show person/hoop context and are excluded from the ball count. Raw colors remain gold (basketball YOLOv8), blue (YOLO11m full frame), and pink (person ROI). Both insets use the same source region. If no observation is accepted, the count is zero, not a fabricated prediction. For example, session_01 final shot 10 at source frame 2227 has 2 raw ball detections, 2 distinct clusters, and 1 accepted observation.
 
-Grouped panel headings use the fitted image bounds rather than the surrounding layout cells. Tracking labels are placed without overlapping other labels or object boxes where feasible (omitted if no free placement is available). Plot text is enlarged and the Mahalanobis gate is shown next to the recorded squared distance. The original assets, model outputs, tracking choices, and saved keyframes are unchanged.
+Grouped panel headings use the fitted image bounds rather than the surrounding layout cells. The Kalman detail column aligns to the actual inset edge; graph tick labels align to the plot axes. The pose view uses a fixed padded crop covering the shooter across the presentation interval (rather than changing zoom and title position frame by frame). Dynamic text is fitted within its assigned panel. The pose crop is recorded in `visualization_report.json` as `pose_focus_bounds`. The raw-source and accepted/unselected legends are independently centered using measured text widths; each group aligns with the center of its own video and inset. Tracking labels are placed without overlapping other labels or object boxes where feasible (omitted if no free placement is available). Plot text is enlarged and the Mahalanobis gate is shown next to the recorded squared distance. The original assets, model outputs, tracking choices, and saved keyframes are unchanged.
+
+### Reading the keyframe estimation view
+
+The subtitle names the production method: **local hinge least squares + BIC model selection**. Pose and bounding-box signals provide local measurements; least squares fits a continuous piecewise-linear hinge and searches for its breakpoint subject to physical direction and sample-support constraints. BIC compares the hinge with a single straight line on the same observations. A positive BIC gain (`BIC_linear - BIC_hinge > 0`) favors the hinge; production acceptance requires this and the other fit checks. Both release and pre-takeoff use this rule (called `hard_hard` in the estimator configuration). BIC gain is not a probability or accuracy score. Unsupported fits use production fallbacks. Gold curves are saved production fits, not newly optimized curves; pose signals are replayed when enabled. The demo uses the general BIC terminology rather than the internal experiment label “Hard BIC”.
 
 ## 4. Detailed assets (previous layout)
 

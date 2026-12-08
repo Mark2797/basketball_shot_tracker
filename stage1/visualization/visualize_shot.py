@@ -169,9 +169,9 @@ def base(title,subtitle):
     im=np.full((H,W,3),BG,dtype=np.uint8); text(im,title,(42,58),1.30,WHITE,3); text(im,subtitle,(44,100),.75,MUTED); cv2.line(im,(42,120),(1878,120),PANEL,3); return im
 
 
-def tracking(im,r,trail=None,bounds=None):
+def tracking(im,r,trail=None,bounds=None,show_status=True):
     p=r['person']; h=r['hoop']; b=r['ball']
-    items=[((p or {}).get('bbox'),BLUE,'person'),(h['bbox'],GOLD,'hoop: '+h['status']),(b['bbox'],GREEN,'ball: '+b['status'])]
+    items=[((p or {}).get('bbox'),BLUE,'person'),(h['bbox'],GOLD,'hoop: '+h['status'] if show_status else 'hoop'),(b['bbox'],GREEN,'ball: '+b['status'] if show_status else 'ball')]
     if trail:
         for j in range(1,len(trail)):
             a,c=trail[j-1],trail[j]
@@ -212,7 +212,11 @@ def plot(canvas,rect,x,y,title,now=None,threshold=None,anchors=(),ylim=None,colo
     else: ymin,ymax=ylim
     def xy(a,v): return (round(l+(a-xmin)/(xmax-xmin)*(r-l)),round(b-(v-ymin)/max(ymax-ymin,1e-9)*(b-t)))
     for j in range(3):
-        v=ymin+(ymax-ymin)*j/2; yy=xy(xmin,v)[1]; cv2.line(canvas,(l,yy),(r,yy),(75,68,62),1); text(canvas,f'{v:.2f}',(X+5,yy+6),.60,MUTED,1)
+        v=ymin+(ymax-ymin)*j/2; yy=xy(xmin,v)[1]; cv2.line(canvas,(l,yy),(r,yy),(75,68,62),1); 
+        label=f'{v:.2f}'; scale=.60
+        while cv2.getTextSize(label,cv2.FONT_HERSHEY_SIMPLEX,scale,1)[0][0]>l-X-14 and scale>.15: scale*=.95
+        tw=cv2.getTextSize(label,cv2.FONT_HERSHEY_SIMPLEX,scale,1)[0][0]
+        text(canvas,label,(l-10-tw,yy+6),scale,MUTED,1)
     if threshold is not None and ymin<=threshold<=ymax: cv2.line(canvas,xy(xmin,threshold),xy(xmax,threshold),GOLD,2,cv2.LINE_AA)
     for j in range(len(x)):
         if not finite[j]: continue
@@ -224,7 +228,9 @@ def plot(canvas,rect,x,y,title,now=None,threshold=None,anchors=(),ylim=None,colo
     for at,ac in anchors:
         if xmin<=at<=xmax: cv2.line(canvas,xy(at,ymin),xy(at,ymax),ac,2,cv2.LINE_AA)
     if now is not None and xmin<=now<=xmax: cv2.line(canvas,xy(now,ymin),xy(now,ymax),WHITE,2,cv2.LINE_AA)
-    text(canvas,f'{xmin:.2f}s',(l,b+28),.60,MUTED,1); text(canvas,f'{xmax:.2f}s',(r-90,b+28),.60,MUTED,1)
+    text(canvas,f'{xmin:.2f}s',(l,b+28),.60,MUTED,1); 
+    label=f'{xmax:.2f}s'; tw=cv2.getTextSize(label,cv2.FONT_HERSHEY_SIMPLEX,.60,1)[0][0]
+    text(canvas,label,(r-tw,b+28),.60,MUTED,1)
 
 
 def score_data(d):
@@ -244,7 +250,7 @@ def crop_focus(im,points,extent=190):
 
 def render(d,i,frame,view):
     r=d['records'][i]; raw=d['raw'][i]; b=r['ball']; s=d['shot']; key=d['key']; now=r['source_timestamp']; ts=d['times']; cfg=d['configuration']; subtitle=f'{d["session"]}  |  Final shot {s["shot_id"]:03d}  |  source frame {r["source_frame_id"]:05d}  |  {now:.3f} s'
-    title={'detection':'02 / Multi-source object detection','merge':'03 / Complete-link bounding box merging','tracking':'03 / Selected observations and tracking','kalman':'03 / Kalman prediction and association','geometry':'04 / Ball-to-hoop geometry','action':'04 / MViTv2-S action recognition','fusion':'04 / Hybrid event fusion','pose':'05 / Pose and ground-point evidence','keyframes':'05 / Local change-point estimation','final':'05 / Final Stage 1 result'}[view]
+    title={'detection':'02 / Multi-source object detection','merge':'03 / Complete-link bounding box merging','tracking':'03 / Selected observations and tracking','kalman':'03 / Kalman prediction and association','geometry':'04 / Ball-to-hoop geometry','action':'04 / MViTv2-S action recognition','fusion':'04 / Hybrid event fusion','pose':'05 / Pose and ground-point evidence','keyframes':'05B / Local hinge least-squares fitting + BIC model selection','final':'05 / Final Stage 1 result'}[view]
     c=base(title,subtitle); img=frame.copy(); bc=center(b['bbox']) if b['bbox'] is not None else None; pred=b['predicted_center']; h=r['hoop']['bbox']; hc=center(h) if h is not None else None
     def footer(msg): text(c,msg,(44,1040),.72,MUTED)
     def big(im): place(c,im,40,132,1840,860)
@@ -313,7 +319,7 @@ def render(d,i,frame,view):
             plot(c,rect,ts[mask],y[mask],label,now,anchors=[(anchor,ac)],fit=hinge(d,fit))
         local_plot((1230,170,650,370),ry,'Release separation',release,PINK,rf)
         local_plot((1230,565,650,390),ty,'Takeoff upward signal',takeoff,BLUE,tf)
-        footer('Saved production hinge fits (gold); current cursor (white); release (pink), pre-takeoff (blue). Pose signals replayed if enabled.')
+        footer('Saved LS hinge fits (gold); current time (white); release (pink); pre-takeoff (blue). BIC gain > 0 favors hinge.')
     elif view=='final':
         tracking(img,r); left(img); text(c,'Exported pre-takeoff frame',(1230,172),.8); text(c,'Exported release frame',(1230,565),.8)
         place(c,d['final_images'][0],1230,188,650,350); place(c,d['final_images'][1],1230,585,650,350)
@@ -371,6 +377,7 @@ def write_view(d,view,path,fps,speed,width):
 def prepare(d,pose_enabled,model_dir,device):
     d['pose_enabled']=pose_enabled
     d['focus_bounds']=grouped.focus_bounds(d)
+    d['pose_focus_bounds']=grouped.pose_focus_bounds(d)
     s=d['shot']; shot=dict(info=s,clip=d['paths']['clip_path'],records=d['records'],candidate=d['candidate'],action_windows=[w for w in d['windows'] if w['MViTv2-S'] is not None]); meta=d['meta']
     frames=probe_frames(shot['clip']); times=np.array([float(f['best_effort_timestamp_time']) for f in frames]);
     if len(times)!=len(d['records']) or not np.allclose(times-times[0],d['clip_times'],rtol=0,atol=2e-6) or any((f['width'],f['height'])!=(meta['width'],meta['height']) for f in frames): raise ValueError('Clip PTS or dimensions do not match sidecar')
@@ -400,6 +407,7 @@ def main():
     p.add_argument('--model-dir',type=Path)
     p.add_argument('--skip-pose',action='store_true')
     p.add_argument('--layout',choices=['grouped','detailed'],default='grouped')
+    p.add_argument('--detail-level',choices=['presentation','technical'],default=None,help='Grouped text density (default presentation); detailed layout is the separate diagnostic renderer')
     p.add_argument('--views',nargs='+',choices=list(VIEWS)+list(grouped.GROUPED),default=None,help='Explicit views; overrides --layout')
     p.add_argument('--fps',type=int,default=30)
     p.add_argument('--speed',type=float,default=None,help='Default: fit grouped slots; detailed 1x. Explicit grouped speed may accelerate to fit.')
@@ -429,12 +437,15 @@ def main():
         if not rows: p.error('Session contains no exported shots')
         a.shot_id=rows[0]['shot_id']; print(f'Auto-selected final shot {a.shot_id}: core ball coverage {rows[0]["active_coverage"]:.1%}',flush=True)
     d=load_shot(a.input,a.shot_id)
+    d['detail_level']=a.detail_level or 'presentation'
     views=list(dict.fromkeys(a.views or (grouped.GROUPED if a.layout=='grouped' else VIEWS)))
     views=[v for v in views if not (v=='pose' and a.skip_pose)]
+    if a.detail_level is not None and not any(v in grouped.GROUPED for v in views):
+        p.error('--detail-level applies to grouped views; --layout detailed is the separate diagnostic renderer')
     pose_enabled=not a.skip_pose and any(v in ('pose','keyframes','pose_keyframes') for v in views)
     prepare(d,pose_enabled,a.model_dir,a.device)
     a.output.mkdir(parents=True); shutil.copy2(d['paths']['clip_path'],a.output/'00_original.mp4')
-    report={'session':d['session'],'shot_id':a.shot_id,'source_sha256':d['manifest']['source_sha256'],'original_shot_id':d['shot']['original_shot_id'],'candidate_id':d['shot']['candidate_id'],'pose_replayed':pose_enabled,'pose_replay_comparison':d['pose_replay_comparison'],'matched_pose_frames':sum(x is not None for x in d['pose']),'render_fps':a.fps,'requested_playback_speed':a.speed,'shot_selection':grouped.shot_metrics(d['shot'],d['records'],d['meta']['width']),'focus_bounds':d['focus_bounds'],'views':{},'status':'rendering'}
+    report={'session':d['session'],'shot_id':a.shot_id,'source_sha256':d['manifest']['source_sha256'],'original_shot_id':d['shot']['original_shot_id'],'candidate_id':d['shot']['candidate_id'],'pose_replayed':pose_enabled,'pose_replay_comparison':d['pose_replay_comparison'],'matched_pose_frames':sum(x is not None for x in d['pose']),'detail_level':d['detail_level'] if any(v in grouped.GROUPED for v in views) else 'diagnostic','render_fps':a.fps,'requested_playback_speed':a.speed,'shot_selection':grouped.shot_metrics(d['shot'],d['records'],d['meta']['width']),'focus_bounds':d['focus_bounds'],'pose_focus_bounds':d['pose_focus_bounds'],'views':{},'status':'rendering'}
     try:
         for view in views:
             name=grouped.GROUPED[view][0] if view in grouped.GROUPED else VIEWS[view]
