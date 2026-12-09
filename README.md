@@ -23,8 +23,12 @@ Recorded video
 Existing mode begins at the saved-results handoff. It recomputes geometric and
 bbox feature values from saved detections using production helper functions,
 reads saved action scores, and evaluates saved hinge coefficients. It does not
-redetect objects, retrack the ball, rerun the action model, refit keyframes or
-run pose inference. New mode runs the original production stages first; their
+redetect objects, retrack the ball, rerun the action model or refit keyframes.
+By default, dashboard mode replays the production pose model on overlapping
+retained clips when the selected signal needs wrist/ankle measurements. These
+real replayed samples supply the green points; saved event times and orange
+fits remain authoritative. `--skip-pose` disables this targeted replay.
+New mode runs the original production stages first; their
 algorithms and thresholds are not changed by the renderer.
 
 ### Referenced code and responsibility
@@ -40,13 +44,13 @@ of conventions or labels, rather than a runtime dependency on its renderer.
 | [`stage1_pipeline/object_tracker.py`](stage1_pipeline/object_tracker.py) — `ObjectTracker` | Producer of `tracked_detections.json`, including accepted ball observations, person/hoop boxes and Kalman diagnostics. Existing rendering reads these records without rerunning the tracker. |
 | [`stage1_pipeline/video_processor.py`](stage1_pipeline/video_processor.py) — `VideoProcessor.frames()` | Reference for zero-based source-frame IDs and timestamps relative to the first decoded frame. The integration implements its own PyAV decoding and checks each frame against saved tracking. |
 | [`stage1_pipeline/shot_detector.py`](stage1_pipeline/shot_detector.py) — `_geometry_arrays()` | Direct call from `Diagnostics.__init__()` to calculate ball-to-hoop distance from accepted observations, normalized by the image diagonal. |
-| [`stage1_pipeline/shot_frame_estimator.py`](stage1_pipeline/shot_frame_estimator.py) — `extract_features()`, `foot_signals()` | Direct calls for bbox-based release/foot signals. The pipeline's saved `keyframes.json` supplies the selected methods, timestamps, hinge coefficients and BIC gains. |
+| [`stage1_pipeline/shot_frame_estimator.py`](stage1_pipeline/shot_frame_estimator.py) — `ShotFrameEstimator`, `pose_inference()`, `extract_features()`, `foot_signals()` | Direct calls to replay pose when needed and reconstruct the selected bbox/wrist/ankle/combined signal. The saved `keyframes.json` supplies selected methods, event timestamps, hinge coefficients and BIC gains. |
 | [`stage1_pipeline/action_recognizer.py`](stage1_pipeline/action_recognizer.py) — `ActionRecognizer` | Producer of `action_timeline.json`; existing/dashboard rendering reads saved `MViTv2-S.shooting_score` values rather than calling the recognizer. |
 | [`stage1/visualization/grouped.py`](stage1/visualization/grouped.py) — `render_group()` | Reference for the original chart names and their meaning. Its rendering function is not called by this dashboard. |
 | [`stage1/visualization/visualize_shot.py`](stage1/visualization/visualize_shot.py) — `hinge()`, `render()` | Reference for evaluating saved hinge fits and the idle label `Release separation`. The integration uses its own equivalent evaluator `saved_hinge()`; it does not call the pose-replay renderer. |
 | [`stage2/court_model.py`](stage2/court_model.py) — `annotate()`, `project()`, `template_spec()` | Direct calls: annotation/projection in new mode; template selection during rendering. Projection supplies court coordinates and calibration status. |
 | [`stage2/custom_court.py`](stage2/custom_court.py) | Court drawing and relative-to-template-pixel mapping, selected through `template_spec()`. Existing legacy NBA projections use their matching Stage 2 template. |
-| [`basketball_visualization/diagnostics.py`](basketball_visualization/diagnostics.py) — `Diagnostics`, `saved_hinge()` | Loads/validates chart evidence, selects the active shot, evaluates saved fits, draws plots and their time cursors. Uses independent Pillow drawing code. |
+| [`basketball_visualization/diagnostics.py`](basketball_visualization/diagnostics.py) — `Diagnostics`, `load_pose_model()`, `saved_hinge()` | Loads/validates chart evidence, verifies the pose checkpoint/configuration, replays needed measurements, selects the active shot and draws saved fits and time cursors. Uses an explicit weights-only architecture allowlist for loading and independent Pillow drawing code. |
 | [`basketball_visualization/renderer.py`](basketball_visualization/renderer.py) — `load_inputs()`, `Composer`, `render_video()` | Validates provenance, decodes the source by PTS, draws saved tracks and court markers, combines the dashboard, encodes and checks the delivered MP4. |
 
 ###  Stage 1 chart names
@@ -62,19 +66,20 @@ The four chart titles follow the presentation version in
 | `Pre-takeoff: upward motion` | Original presentation title for the selected bbox/ankle/combined motion signal and saved fit. |
 
 `bbox`, `combined` and BIC gains describe the original selected production
-method/results. `fit only` remains an added disclosure about unavailable raw
-pose samples, not a renamed Stage 1 method. A BIC gain is the saved linear-model
+method/results. `fit only` is a disclosure used when pose replay is disabled or
+has no usable samples, not a renamed Stage 1 method. A BIC gain is the saved linear-model
 BIC minus hinge-model BIC, not an accuracy percentage. `both` means the retained
-candidate has geometry and action evidence; Kalman `d^2` is the saved squared
-Mahalanobis innovation, not tracking accuracy. None of these labels classifies
+candidate has geometry and action evidence. Kalman diagnostics remain in Stage 1
+data but residual numbers are not displayed in this dashboard. None of these labels classifies
 make/miss.
 
 ## Synchronized tracking and court video
 
 Run from the repository root with the project Python environment active.
-Rendering needs PyAV with libx264, NumPy, Pillow and OpenCV. New-video mode also
-needs the existing Stage 1 PyTorch/Torchvision/Ultralytics dependencies and model
-checkpoints. Interactive calibration needs desktop OpenCV with GUI support.
+Rendering needs PyAV with libx264, NumPy, Pillow and OpenCV. Dashboard pose replay
+also needs the Stage 1 PyTorch/Torchvision/Ultralytics dependencies and matching
+`yolo11m-pose.pt` checkpoint. New-video mode requires all production checkpoints.
+Interactive calibration needs desktop OpenCV with GUI support.
 The shared code lives in `basketball_visualization/`; `render_basketball.py`
 is the root entry point.
 
@@ -89,19 +94,28 @@ python render_basketball.py existing \
 
 The default `--layout dashboard` shows the tracking video and court above four
 synchronized Stage 1 charts: observed ball-to-hoop distance, shooting-action
-score, release estimation, and pre-takeoff estimation. It also shows the saved
-Kalman residual for the current frame. The white cursors follow the same source
+score, release estimation, and pre-takeoff estimation. The white cursors follow the same source
 timeline as the video. Keyframe charts switch to the active retained shot;
 overlapping clips select the shot whose release is closest to the current time.
 Between clips, geometry/action charts show a moving eight-second neighborhood,
 and the two keyframe panels explicitly show no active shot.
+The status below the video reads `Shot 1/2`, `Shot 2/2`, etc., using release
+order and the total shots selected by `--start`/`--end`. These are presentation
+indices; court labels and saved data retain the original shot IDs. Outside an
+active selected shot the status reads `Between selected shots`.
 
 Green curves are observations, orange curves are thresholds or saved hinge
 fits, pink marks release, and blue marks pre-takeoff. The release and takeoff
 panels use the selected production method and saved BIC gain. Wrist/ankle pose
-tensors were not persisted, so their panels display the saved fit with a
-`fit only` label; they do not invent raw samples or rerun pose inference.
-BBox-based measurements reuse the production feature functions. Missing
+tensors were not persisted, so the dashboard replays the original pose inference
+and production feature functions to draw the selected signal's real green
+samples. Model hash and observation/regression configurations must match the
+production manifest. Replayed measurements can differ across runtime/device
+versions; no keyframe time, fit, ground point or projection is replaced.
+Samples are drawn above the orange fit so a close fit cannot hide them.
+Use `--model-dir` and `--device` to configure replay, or `--skip-pose` for saved
+fits only on pose-dependent panels. The report records replay/runtime provenance
+and measurement counts per shot. BBox-based measurements reuse production feature functions. Missing
 observations break curves rather than being interpolated. The plots show
 offline evidence over their full interval, including samples after the cursor;
 this is not a causal, live inference display.
@@ -112,18 +126,51 @@ per-shot frame/keyframe JSON files, whose manifest hashes are verified. Missing
 evidence fails before an output directory is created. Diagnostic input hashes
 and the selected layout are recorded in `run.json`.
 
-The default range is the entire source video and every retained shot. Add
-`--start 2 --end 16` for a half-open crop in source-relative seconds.
+### Select a time range (two-shot example)
+
+The two-shot preview for `session_02` is a continuous crop from **2 to 16 seconds**
+of the original video, not two separately extracted shots joined together:
+
+```bash
+python render_basketball.py existing \
+  --video /path/to/session_02.mp4 \
+  --session outputs/session_02 \
+  --projection outputs/session_02/stage2_output/runs/custom_reused_h_v1/court_projection.json \
+  --start 2 \
+  --end 16 \
+  --output outputs/session_02/basketball_visualization/example_crop_2_16
+```
+
+Choose a fresh `--output` directory for each run; existing directories are
+rejected. Replace the video path with the original source video on your machine.
+
+| Option | Meaning | Default |
+|---|---|---|
+| `--start` | Inclusive start in original-video seconds; accepts decimals. | `0` |
+| `--end` | Exclusive end in original-video seconds; accepts decimals. | End of video |
+| Neither specified | Render the complete video. | Entire source range |
+
+For example, `--start 30 --end 45` renders `[30, 45)` seconds; `--start 30`
+renders from 30 seconds to the end. Times must be finite and satisfy
+`0 <= start < end <= source duration`.
+
 Both sides follow the original presentation timestamps, including variable
 frame rates and nonzero stream start times. Crops show only shots released
 inside the requested interval; earlier shots are not pre-populated.
+The number of shots depends on saved results in that interval; these options
+select time, not a fixed shot count or shot ID. The CLI has no `--shot-id` option.
+Both `existing` and `new` support these options. In `new` mode they crop the
+final visualization; Stage 1 still analyzes the complete input video.
+
+### Required saved results
 
 Existing mode requires the original source video, a completed
 `stage1_intermediate/run.json`, full-video `tracked_detections.json`, the
 `stage1_output/stage1_manifest.json`, and a Stage 2 projection containing all
 retained shots. It checks source hashes, exact manifest identity, shot IDs,
-release times, metadata, and decoded source/tracking alignment. It does not run
-neural inference. A portable Stage 1 handoff alone lacks full-video tracking;
+release times, metadata, and decoded source/tracking alignment. Targeted pose
+replay is the only repeated neural inference in dashboard mode; use
+`--skip-pose` to disable it. A portable Stage 1 handoff alone lacks full-video tracking;
 keep the intermediate directory for this visualization.
 
 ### Process a new video
@@ -203,7 +250,8 @@ The new tests synthesize a short VFR video with a nonzero timestamp origin and
 exercise actual encoding in both layouts, crop boundaries, source mismatches,
 missing tracking, null/off-canvas positions, saved-fit evaluation, active-shot
 selection, missing chart assets, hash mismatches and new-mode orchestration
-without model inference.
+with mocked pose inference. Real rendering additionally exercises the saved
+pose checkpoint; use `--skip-pose` for rendering without model inference.
 
 See [Stage 1 production usage](stage1_pipeline/README.md),
 [Stage 1 design](stage1/README.md), [Stage 1 results](STAGE1_RESULTS.md),

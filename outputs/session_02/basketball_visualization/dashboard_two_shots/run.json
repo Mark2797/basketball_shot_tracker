@@ -44,36 +44,32 @@
   "layout": "dashboard",
   "diagnostics": {
     "action_timeline_sha256": "5c6252e328b4ed80393cd6910b3f4ba35465fa880c4726bb7b0d145bff91d840",
-    "pose_replayed": false,
+    "pose_replayed": true,
     "keyframe_assets": {
       "shots/shot_001/frames.json": "5989bbfed0274e834d67bd8de9f31f0ecbad3390c77b644b9fecb2fd96818428",
       "shots/shot_001/keyframes.json": "1513f1ab49739a3d8f63d9397458da78bf55a6d91443956b2423d292de5d38c2",
+      "shots/shot_001/clip.mp4": "0c5bed8cbe17de93cfb4e48fca22246a2c8f99f6a68fce0a9cdb85271f808cb6",
       "shots/shot_002/frames.json": "391a52398ae9425912e83dd44c5d7eca0ec4a89469c578750ceb6decb2168b69",
       "shots/shot_002/keyframes.json": "4bb14feafb0bbd540bf83bed61280e4952dd21a9f0cdaf71c7ca0da03fa2089c",
-      "shots/shot_003/frames.json": "cc0b95d874c6a93e58c5dbca0237e4e88cb8785445cfd94e8f71233d8191946c",
-      "shots/shot_003/keyframes.json": "ce636219d12e08136061ecf9013664d9491f6f3bd117cf2af5a0086bcf81d52e",
-      "shots/shot_004/frames.json": "5d3e0effaf61aaa005eea139127f81ea785c78efe5e3ba12cba800cb497c4a71",
-      "shots/shot_004/keyframes.json": "4a143a860175b97262dc3e517c36293396192570696522ae076f3a8de8a31b40",
-      "shots/shot_005/frames.json": "e11c0de45e7c52b82322f9013926092c3903f684a7575820baaa4f3a67491844",
-      "shots/shot_005/keyframes.json": "33b7dbccb7e86a835cf54dd0bca89d1ec09b1779f32a2053b00c2ad490d0137f",
-      "shots/shot_006/frames.json": "b6263ffe34c8d8c2e28772105b42d6ea2179df21d4649a8b1ee9e39787c2042e",
-      "shots/shot_006/keyframes.json": "32a2e29474f54b6702221ac2df910cb765b3dc01ea6d80ba2ba7871d575b54ce",
-      "shots/shot_007/frames.json": "d362058e4aedd61a742fe8ef1de900bf211a38389071a938e6353f05a88f38a1",
-      "shots/shot_007/keyframes.json": "b3b35296f010bae16d8faca5c0463482f77605e28d81a4626e605146f46489c1",
-      "shots/shot_008/frames.json": "3b604336a7be399d1f8eb310165303bf68f94aa349fee8001b9d1218674cec60",
-      "shots/shot_008/keyframes.json": "73fdee7803dd238f18466bee3d8929aed0be83ff90432f39f7c9ace4d0f2b024",
-      "shots/shot_009/frames.json": "97b9f730ca5843eff38a497f9958439794c26cd25bda82256f9e4dfc6ad89704",
-      "shots/shot_009/keyframes.json": "b7227049fa76a351292f69161cc19f0648422e2f54efdec5a9af4ef4f19f8ac3",
-      "shots/shot_010/frames.json": "d03a6664286163fe139dba21925ed50e0f9ff74b77832d185a2ae24cae8cbca9",
-      "shots/shot_010/keyframes.json": "12e95a83f50b095855fcf940195081df843941fa7fdaa1c66e34efa9af99d81a",
-      "shots/shot_011/frames.json": "4228a7f70e5693b174ea34f0e2a98f7e3b9152aad88cadc72a6b72b3430973fe",
-      "shots/shot_011/keyframes.json": "f6155f55513447e51497d3fdca3156b925b3355f638fcdac49bde119083fa1b0",
-      "shots/shot_012/frames.json": "ff9f22e8b3d744350a29cae361628e06cb11ce7eb8393e013f53158c7875c0ec",
-      "shots/shot_012/keyframes.json": "7d4c3c7b2963d1ebce3fb6fb8f936fc740fd3926e2bb7ee56e2385386a37a3e5",
-      "shots/shot_013/frames.json": "56f2cba26f7fc28655b52f9fa10baed9b306429d5d7c9866977e45845d83406f",
-      "shots/shot_013/keyframes.json": "802493d2c9d590ea3656800098d0da266a1f6a161672926516db20e64493d397",
-      "shots/shot_014/frames.json": "38cb3753f17ea5753f58598f4797b6252f1813f6a24295b4217cd03bd2f9676b",
-      "shots/shot_014/keyframes.json": "0a865030e78192a82db43f060627285356715bc3f56f0bf36b15b2b39aa7c323"
+      "shots/shot_002/clip.mp4": "d639e0e8f607d3ae22d1a5effcd30f227a01ef1226a3f3cf5c2ec5d4ed595be7"
+    },
+    "pose_model_sha256": "29b17eaf3a3117cbea906090dbedf9159f7c6a49db58ec8b99ed2dfde1cf6eb2",
+    "pose_runtime": {
+      "torch": "2.9.0",
+      "ultralytics": "8.4.226"
+    },
+    "pose_device": "cpu",
+    "measurement_counts": {
+      "1": {
+        "release": 89,
+        "pre_takeoff": 162,
+        "pose_replayed": true
+      },
+      "2": {
+        "release": 152,
+        "pre_takeoff": 194,
+        "pose_replayed": true
+      }
     }
   },
   "decoded_frame_count": 420,
@@ -83,5 +79,9 @@
   "verified_source_tracking_pts": true,
   "verified_output_pts": true,
   "video": "basketball.mp4",
-  "preview": "preview_contact_sheet.jpg"
+  "preview": "preview_contact_sheet.jpg",
+  "presentation_update": {
+    "status_label": "Shot index/total within selected range",
+    "previous_render_sha256": "1de80886f45a1a93753d1858a2270e15a3dc70f5cb6bfeddbc1f8b40254ef85d"
+  }
 }

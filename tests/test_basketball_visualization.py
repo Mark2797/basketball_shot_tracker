@@ -186,7 +186,7 @@ class RenderingTests(unittest.TestCase):
     def test_dashboard_evidence_and_actual_video(self):
         from basketball_visualization.diagnostics import Diagnostics, saved_hinge
         self.dashboard_fixture()
-        data = Diagnostics(self.session, self.manifest, self.records)
+        data = Diagnostics(self.session, self.manifest, self.records, replay_pose=False)
         self.assertEqual(data.current(.08)["shot"]["shot_id"], 7)
         self.assertEqual(data.current(.21)["shot"]["shot_id"], 12)
         self.assertIsNone(data.current(.3))
@@ -199,7 +199,7 @@ class RenderingTests(unittest.TestCase):
             "support": [0, 2], "index": 1, "coefficients": [2., 3., 4.]})
         np.testing.assert_allclose(y, [-1., 2., 9.])
         out = self.root / "dashboard"
-        render_video(self.video, self.session, self.projection_path, out)
+        render_video(self.video, self.session, self.projection_path, out, replay_pose=False)
         report = json.loads((out / "run.json").read_text())
         self.assertEqual(report["status"], "completed")
         self.assertEqual(report["layout"], "dashboard")
@@ -211,19 +211,80 @@ class RenderingTests(unittest.TestCase):
         evidence["diagnostics"]["wrist_release"] = evidence["diagnostics"]["bbox_release"]
         write(key, evidence)
         self.manifest["artifact_sha256"][self.manifest["shots"][0]["keyframes_path"]] = digest(key)
-        wrist = Diagnostics(self.session, self.manifest, self.records)
+        wrist = Diagnostics(self.session, self.manifest, self.records, replay_pose=False)
         self.assertTrue(np.isnan(wrist.shots[0]["release_y"]).all())
         self.assertIn("fit only", wrist.shots[0]["release_note"])
         # A changed keyframe file must not silently become new chart evidence.
         key.write_text('{}')
         with self.assertRaisesRegex(ValueError, "changed diagnostic asset"):
-            Diagnostics(self.session, self.manifest, self.records)
+            Diagnostics(self.session, self.manifest, self.records, replay_pose=False)
 
     def test_dashboard_missing_evidence_does_not_publish_output(self):
         out = self.root / "missing-charts"
         with self.assertRaises(FileNotFoundError):
             render_video(self.video, self.session, self.projection_path, out)
         self.assertFalse(out.exists())
+
+    def test_pose_replay_restores_combined_points_without_refitting(self):
+        from basketball_visualization.diagnostics import Diagnostics, GREEN
+        from stage1_pipeline.shot_frame_estimator import CONFIG, CFG, foot_signals
+        from PIL import ImageDraw
+        self.dashboard_fixture()
+        checkpoint = self.root / "pose.pt"
+        checkpoint.write_bytes(b"synthetic-checkpoint")
+        self.manifest["configuration"]["keyframes"] = {
+            "pose_model_sha256": digest(checkpoint),
+            "observation_config": CONFIG, "regression_config": CFG}
+        for shot in self.manifest["shots"]:
+            shot["clip_path"] = f"shot_{shot['shot_id']}/clip.mp4"
+            path = self.manifest_path.parent / shot["clip_path"]
+            path.write_bytes(b"synthetic-clip")
+            self.manifest["artifact_sha256"][shot["clip_path"]] = digest(path)
+        poses = []
+        for i in range(len(self.records)):
+            kp = np.zeros((17, 3))
+            kp[[15, 16]] = [[55, 90-i*2, .9], [65, 90-i*2, .9]]
+            poses.append(kp.tolist())
+        with patch("stage1_pipeline.shot_frame_estimator.ShotFrameEstimator") as cls, \
+                patch("basketball_visualization.diagnostics.load_pose_model", return_value=(object(), {"test": "mock"})), \
+                patch("stage1_pipeline.shot_frame_estimator.pose_inference", return_value=poses) as replay:
+            cls.return_value.model_path = checkpoint
+            cls.return_value.device = "cpu"
+            data = Diagnostics(self.session, self.manifest, self.records, end=.3)
+            self.assertEqual(replay.call_count, 2)
+        _, _, expected = foot_signals({"records": self.records}, poses, self.meta)
+        np.testing.assert_allclose(data.shots[0]["takeoff_y"], expected)
+        self.assertTrue(np.isfinite(data.shots[0]["takeoff_y"]).all())
+        self.assertNotIn("fit only", data.shots[0]["takeoff_note"])
+        self.assertTrue(data.provenance["pose_replayed"])
+        self.assertEqual(data.provenance["measurement_counts"]["7"]["pre_takeoff"], len(poses))
+        saved = Diagnostics(self.session, self.manifest, self.records, replay_pose=False)
+        np.testing.assert_array_equal(data.shots[0]["takeoff_fit"][1], saved.shots[0]["takeoff_fit"][1])
+        self.assertEqual(data.shots[0]["shot"]["keyframe"], self.manifest["shots"][0]["keyframe"])
+        data.calibration_status = self.projection["calibration_status"]
+        texts = []
+        original_text = ImageDraw.ImageDraw.text
+        def capture(draw, xy, text, *args, **kwargs):
+            texts.append(str(text))
+            return original_text(draw, xy, text, *args, **kwargs)
+        with patch.object(ImageDraw.ImageDraw, "text", capture):
+            frame = data.compose(Image.new("RGB", (1920, 1080)), .08, self.records[0])
+            data.compose(Image.new("RGB", (1920, 1080)), .21, self.records[0])
+        self.assertFalse(any("Kalman" in s for s in texts))
+        # Final IDs 7 and 12 are presentation positions 1/2 and 2/2.
+        self.assertIn("Shot 1/2", texts)
+        self.assertIn("Shot 2/2", texts)
+        pixels = np.asarray(frame)[804:1024, 1424:1872]
+        self.assertGreater(np.count_nonzero(np.all(pixels == GREEN, axis=2)), 0)
+        # Points remain visible when the observations lie exactly on the fit.
+        x = np.array([0., .5, 1.])
+        plot, _ = Diagnostics.plot("test", "", x, x, (0, 1), fit=(x, x))
+        self.assertGreater(np.count_nonzero(np.all(np.asarray(plot) == GREEN, axis=2)), 0)
+        self.manifest["configuration"]["keyframes"]["pose_model_sha256"] = "wrong-model"
+        with patch("stage1_pipeline.shot_frame_estimator.ShotFrameEstimator") as cls:
+            cls.return_value.model_path = checkpoint
+            with self.assertRaisesRegex(ValueError, "checkpoint differs"):
+                Diagnostics(self.session, self.manifest, self.records)
 
     def test_new_mode_stages_and_zero_shots(self):
         args = parser().parse_args(["new", "--video", str(self.video), "--session", str(self.root / "fresh")])

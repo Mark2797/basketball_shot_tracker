@@ -234,7 +234,8 @@ class Composer:
         return self.diagnostics.compose(canvas, now, record) if self.diagnostics else canvas
 
 
-def render_video(video, session, projection_path, output, start=0, end=None, layout="dashboard"):
+def render_video(video, session, projection_path, output, start=0, end=None, layout="dashboard",
+                 replay_pose=True, model_dir=None, device=None):
     video, session, projection_path, output = map(Path, (video, session, projection_path, output))
     if output.exists():
         raise FileExistsError(f"Choose a new visualization directory: {output}")
@@ -246,7 +247,8 @@ def render_video(video, session, projection_path, output, start=0, end=None, lay
     diagnostics = None
     if layout == "dashboard":
         from .diagnostics import Diagnostics
-        diagnostics = Diagnostics(session, manifest, records)
+        diagnostics = Diagnostics(session, manifest, records, replay_pose=replay_pose,
+                                  model_dir=model_dir, device=device, start=start, end=end)
         diagnostics.calibration_status = projection["calibration_status"]
     shots = sorted((s for s in projection["shots"] if start <= s["release"]["source_timestamp"] < end),
                    key=lambda s: (s["release"]["source_timestamp"], s["shot_id"]))

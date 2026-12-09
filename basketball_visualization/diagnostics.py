@@ -1,4 +1,4 @@
-"""Saved Stage 1 evidence for the continuous dashboard; no neural inference."""
+"""Saved Stage 1 evidence with optional production pose replay for raw samples."""
 
 from pathlib import Path
 
@@ -13,6 +13,32 @@ PINK = (242, 132, 201)
 BLUE = (103, 183, 255)
 
 
+def shot_progress(shot_id, selected_order):
+    """Number shots by release order within the selected output range."""
+    index = selected_order.get(shot_id)
+    return f"Shot {index}/{len(selected_order)}" if index is not None else "Between selected shots"
+
+
+def load_pose_model(estimator):
+    """Load the hash-verified YOLO pose model with an explicit weights-only allowlist."""
+    import torch
+    import ultralytics
+    from torch import nn
+    from ultralytics.nn.tasks import PoseModel
+    from ultralytics.nn.modules import block, conv, head
+
+    # The production loader enforces weights_only. Older checkpoint files need
+    # their concrete architecture classes registered with current PyTorch.
+    allowed = [PoseModel, nn.Sequential, nn.ModuleList, nn.Identity, nn.SiLU,
+               nn.MaxPool2d, nn.Conv2d, nn.Upsample, nn.BatchNorm2d, getattr,
+               block.Attention, block.PSABlock, block.C3k2, block.C3k,
+               block.SPPF, block.C2PSA, block.DFL, block.Bottleneck,
+               conv.Concat, conv.DWConv, conv.Conv, head.Pose, head.Detect]
+    with torch.serialization.safe_globals(allowed):
+        model = estimator._load_model()
+    return model, {"torch": torch.__version__, "ultralytics": ultralytics.__version__}
+
+
 def saved_hinge(times, fit):
     """Evaluate the persisted model on its original support, never refit it."""
     if fit is None:
@@ -25,11 +51,16 @@ def saved_hinge(times, fit):
 
 
 class Diagnostics:
-    def __init__(self, session, manifest, records):
+    def __init__(self, session, manifest, records, *, replay_pose=True, model_dir=None,
+                 device=None, start=0, end=None):
         from stage1_pipeline.shot_detector import _geometry_arrays
         from stage1_pipeline.shot_frame_estimator import extract_features, foot_signals
 
         root = Path(session) / "stage1_output"
+        selected = sorted((s for s in manifest["shots"] if s["release"]["source_timestamp"] >= start
+                           and (end is None or s["release"]["source_timestamp"] < end)),
+                          key=lambda s: (s["release"]["source_timestamp"], s["shot_id"]))
+        self.selected_order = {s["shot_id"]: i+1 for i, s in enumerate(selected)}
         mid = Path(session) / "stage1_intermediate"
         actions = read(mid / "action_timeline.json")
         if actions["metadata"] != manifest["metadata"]:
@@ -46,14 +77,22 @@ class Diagnostics:
         cfg = manifest["configuration"]["shot_detection"]
         self.distance_gate, self.action_gate = cfg["geometry_distance_threshold"], cfg["shooting_threshold"]
         self.shots = []
+        estimator = None
+        pose_model = None
         for shot in manifest["shots"]:
-            def asset(key):
+            if shot["clip_end_time"] <= start or (end is not None and shot["clip_start_time"] >= end):
+                continue
+
+            def checked_path(key):
                 rel = shot[key]
                 path = (root / rel).resolve()
                 if not path.is_relative_to(root.resolve()) or manifest["artifact_sha256"].get(rel) != digest(path):
                     raise ValueError(f"Missing or changed diagnostic asset: {rel}")
                 self.provenance["keyframe_assets"][rel] = manifest["artifact_sha256"][rel]
-                return read(path)
+                return path
+
+            def asset(key):
+                return read(checked_path(key))
 
             side, key = asset("frames_path"), asset("keyframes_path")
             clip = side["frames"]
@@ -70,21 +109,49 @@ class Diagnostics:
             if np.any(np.diff(times) <= 0):
                 raise ValueError("Diagnostic source timestamps must increase")
             minimal = {"records": clip}
-            bbox, _, _, _ = extract_features(minimal, metadata=manifest["metadata"])
-            foot, _, _ = foot_signals(minimal, [None]*len(clip), manifest["metadata"])
             rm, km = key["release_method"], key["keyframe_method"]
+            name = km.removesuffix("_change_point")
+            pose = [None]*len(clip)
+            replayed = False
+            if replay_pose and (name in ("combined", "ankle") or rm == "wrist_change_point"):
+                from stage1_pipeline.shot_frame_estimator import (
+                    ShotFrameEstimator, pose_inference, CONFIG, CFG,
+                )
+                if estimator is None:
+                    estimator = ShotFrameEstimator(model_dir, device)
+                    expected = manifest["configuration"]["keyframes"]
+                    if digest(estimator.model_path) != expected["pose_model_sha256"]:
+                        raise ValueError("Pose checkpoint differs from the production run")
+                    if CONFIG != expected["observation_config"] or CFG != expected["regression_config"]:
+                        raise ValueError("Pose configuration differs from the production run")
+                    self.provenance["pose_model_sha256"] = expected["pose_model_sha256"]
+                    pose_model, versions = load_pose_model(estimator)
+                    self.provenance["pose_runtime"] = versions
+                print(f"[Dashboard] Replaying Stage 1 pose measurements for shot {shot['shot_id']}...", flush=True)
+                pose = pose_inference({"records": clip, "clip": checked_path("clip_path")},
+                                      pose_model, estimator.device, manifest["metadata"])
+                replayed = True
+                self.provenance["pose_replayed"] = True
+                self.provenance["pose_device"] = estimator.device
+            bbox, wrist, _, _ = extract_features(minimal, pose, manifest["metadata"])
+            foot, ankle, combined = foot_signals(minimal, pose, manifest["metadata"])
+            release_y = wrist if rm == "wrist_change_point" else bbox if rm.startswith("bbox") else np.full(len(times), np.nan)
+            # Match Stage 1's bbox-motion display for non-hinge proxy fallbacks.
+            takeoff_y = {"bbox": foot, "ankle": ankle, "combined": combined}.get(name, foot)
             diag = key["diagnostics"]
             rf = diag.get("wrist_release") if rm == "wrist_change_point" else diag.get("bbox_release") if rm == "bbox_change_point" else None
-            name = km.removesuffix("_change_point")
             tf = diag.get("takeoff", {}).get(name) if km.endswith("_change_point") else None
             self.shots.append({"shot": shot, "times": times,
                                "release_title": ("Release: ball-to-wrist distance" if rm == "wrist_change_point"
                                                  else "Release: ball-to-person distance"),
-                               "release_y": bbox if rm.startswith("bbox") else np.full(len(times), np.nan),
-                               "takeoff_y": foot if name == "bbox" else np.full(len(times), np.nan),
+                               "release_y": release_y, "takeoff_y": takeoff_y,
                                "release_fit": saved_hinge(times, rf), "takeoff_fit": saved_hinge(times, tf),
-                               "release_note": self.fit_note(rm, rf, not rm.startswith("bbox")),
-                               "takeoff_note": self.fit_note(km, tf, name != "bbox")})
+                               "release_note": self.fit_note(rm, rf, not np.isfinite(release_y).any()) + (" / pose replay" if replayed and rm == "wrist_change_point" else ""),
+                               "takeoff_note": self.fit_note(km, tf, not np.isfinite(takeoff_y).any()) + (" / pose replay" if replayed and name in ("combined", "ankle") else "")})
+            self.provenance.setdefault("measurement_counts", {})[str(shot["shot_id"])] = {
+                "release": int(np.isfinite(release_y).sum()), "pre_takeoff": int(np.isfinite(takeoff_y).sum()),
+                "pose_replayed": replayed,
+            }
         self.duration = manifest["metadata"]["duration_seconds"]
         self.cache = {}
 
@@ -181,10 +248,14 @@ class Diagnostics:
             point = xy(t, y)
             if previous is not None:
                 draw.line((previous, point), fill=GREEN, width=2)
-            draw.ellipse((point[0]-2, point[1]-2, point[0]+2, point[1]+2), fill=GREEN)
             previous = point
         if fit is not None and len(fit[0]) > 1:
             draw.line([xy(t, y) for t, y in zip(*fit)], fill=ACTIVE, width=3)
+        # Draw raw samples above the fit so a close fit cannot hide the points.
+        for t, y in zip(times, values):
+            if np.isfinite(y):
+                px, py = xy(t, y)
+                draw.ellipse((px-3, py-3, px+3, py+3), fill=GREEN)
         if anchor is not None:
             t, color = anchor
             draw.line((*xy(t, ymin), *xy(t, ymax)), fill=color, width=2)
@@ -205,10 +276,8 @@ class Diagnostics:
         draw.text((1280, 728), "Orange: new | Blue: earlier | Diamond: extrapolated", font=font(18), fill=TEXT)
         draw.text((1280, 755), "?: uncertain | Colors do not indicate make/miss", font=font(18), fill=MUTED)
         plots, current = self.panels(now)
-        status = (f"Shot {current['shot']['shot_id']} | {current['shot'].get('source', 'saved evidence')}" if current else "Between retained shots")
-        residual = record["ball"].get("mahalanobis_sq")
-        kalman = "No accepted Kalman residual" if residual is None else f"Kalman residual d^2: {residual:.2f}"
-        draw.text((32, 757), f"{status}  |  {kalman}", font=font(20), fill=TEXT)
+        status = shot_progress(current["shot"]["shot_id"] if current else None, self.selected_order)
+        draw.text((32, 757), status, font=font(20), fill=TEXT)
         for j, (image, axes) in enumerate(plots):
             x, y = 32+j*464, 804
             canvas.paste(image, (x, y))
@@ -216,7 +285,6 @@ class Diagnostics:
             if lo <= now <= hi:
                 cursor = x+left+(now-lo)/(hi-lo)*(right-left)
                 draw.line((cursor, y+top, cursor, y+bottom), fill=TEXT, width=2)
-        # Pose tensors were not saved by production. Fit-only panels show the
-        # actual persisted fit, not fabricated wrist/ankle samples or replay.
-        draw.text((32, 1044), f"Calibration: {self.calibration_status} | Offline evidence; fit-only panels do not replay pose", font=font(18), fill=ACTIVE)
+        detail = "Pose measurements replayed; event times and fits are saved results" if self.provenance["pose_replayed"] else "Fit-only panels have no raw pose observations"
+        draw.text((32, 1044), f"Calibration: {self.calibration_status} | Offline | {detail}", font=font(18), fill=ACTIVE)
         return canvas

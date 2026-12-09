@@ -19,11 +19,13 @@ def parser():
         p.add_argument("--end", type=float, default=None)
         p.add_argument("--layout", choices=("dashboard", "tracking"), default="dashboard",
                        help="Default: video, court and four Stage 1 evidence charts")
+        p.add_argument("--device", help="Device for Stage 1 / dashboard pose replay")
+        p.add_argument("--model-dir", type=Path)
+        p.add_argument("--skip-pose", action="store_true",
+                       help="Skip dashboard pose replay; pose-based charts retain saved fits only")
         if mode == "existing":
             p.add_argument("--projection", type=Path, required=True)
         else:
-            p.add_argument("--device")
-            p.add_argument("--model-dir", type=Path)
             p.add_argument("--reference-frame-id", type=int, default=0)
             calibration = p.add_mutually_exclusive_group()
             calibration.add_argument("--annotation", type=Path)
@@ -71,7 +73,9 @@ def execute(args):
         projection = destination / "court_projection.json"
     else:
         projection = args.projection
-    return render_video(args.video, args.session, projection, output, args.start, args.end, layout=args.layout)
+    return render_video(args.video, args.session, projection, output, args.start, args.end,
+                        layout=args.layout, replay_pose=not args.skip_pose,
+                        model_dir=args.model_dir, device=args.device)
 
 
 def main():
