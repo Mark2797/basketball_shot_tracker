@@ -2,6 +2,177 @@
 
 **Successful projection now writes both images and JSON.** `court_projection.json` stores H and positions; `shot_outcomes.json` contains separate outcome placeholders. All current labels are `unknown`: Make/Miss classification has not been implemented.
 
+## Automatic projection from one reference frame
+
+The automatic workflow is an alternative to [manual landmark annotation](#annotation-arguments).
+Both project Stage 1 ground-contact points onto the same custom court sketch.
+
+```bash
+python -m stage2.court_model auto-project outputs/session_01/stage1_output \
+  stage2/stage_2_outputs/session_01/runs/custom_auto_reference_next \
+  --camera camera_1
+```
+
+Select `camera_1` for the first existing gym view and `camera_2` for the second.
+The command detects the baseline, two lane sides and free-throw line in the Stage 1
+reference frame, then fits an image-to-court homography for the existing custom sketch.
+It needs no manual points or previously saved H. Choose a new run directory.
+
+Open `run.json` for the shot chart, projected positions and `line_validation_overlay.png`.
+The overlay shows the detected markings and the sketch projected into the reference frame.
+The outer arc is reserved for an independent check. If the lane fit passes but the arc is
+missing or exceeds the 15-image-pixel P90 threshold, the chart and JSON are marked
+`unvalidated_preview`. The sketch uses approximate proportions and shots outside the
+observed fit area are flagged as extrapolated. Use `--require-arc-check` to require the
+arc check. A rejected fit exits with code 2 and saves the line report and overlay.
+
+### Six automatic half-court previews
+
+The six PNGs are grouped in [`half_court_auto_previews/`](stage_2_outputs/half_court_auto_previews/).
+Each is a copy of its session's `runs/custom_auto_reference_v1/court_chart.png`.
+The per-session run folders also retain the coordinates, homography, and line diagnostics.
+
+| Session | Half-court PNG | Plotted candidates | Outside fit area |
+|---|---|---:|---:|
+| `session_01` | [PNG](stage_2_outputs/half_court_auto_previews/session_01_half_court.png) | 14 | 7 |
+| `session_01-2` | [PNG](stage_2_outputs/half_court_auto_previews/session_01-2_half_court.png) | 7 | 3 |
+| `session_02` | [PNG](stage_2_outputs/half_court_auto_previews/session_02_half_court.png) | 14 | 13 |
+| `session_02-2` | [PNG](stage_2_outputs/half_court_auto_previews/session_02-2_half_court.png) | 12 | 11 |
+| `session_03` | [PNG](stage_2_outputs/half_court_auto_previews/session_03_half_court.png) | 31 | 26 |
+| `session_03-2` | [PNG](stage_2_outputs/half_court_auto_previews/session_03-2_half_court.png) | 10 | 4 |
+
+All six are `unvalidated_preview` because their independent three-point arc
+checks exceeded 15 image pixels at P90. Red markers indicate extrapolation beyond
+the fitted area. The [separate two-shot Session 02 demo](../progress_report/outputs/session_02/automatic_two_shots/half_court.png)
+shows only shots 1 and 2.
+
+### Compare manual and automatic half-court charts
+
+[`half_court_manual_comparisons/`](stage_2_outputs/half_court_manual_comparisons/)
+contains a standalone chart and a side-by-side comparison for each session.
+Both panels use the same court sketch and Stage 1 shot IDs. The left panel
+uses landmarks clicked on the target video for `session_01` and `session_01-2`.
+For the other four sessions, it uses the saved manual H from the matching view;
+alignment on those target videos remains unvalidated. The right panel uses the
+automatic fit from each session's own reference frame.
+
+## Court-line calibration experiment
+
+This workflow uses the existing custom sketch as the shared destination in relative court units. The [TVCalib paper](https://openaccess.thecvf.com/content/WACV2023/papers/Theiner_TVCalib_Camera_Calibration_for_Sports_Field_Registration_in_Soccer_WACV_2023_paper.pdf) motivates the image-space marking loss. Here the solver refines a floor homography with NumPy and OpenCV using reviewed samples of straight markings and arcs.
+
+### Automatic fit trial for the two fixed views
+
+```bash
+python -m stage2.auto_court outputs/session_01/stage1_output \
+  stage2/stage_2_outputs/session_01/diagnostics/automatic_line_trial_next
+```
+
+The trial loads the reference image, finds straight fragments with OpenCV and samples the dark paint near fragments with consistent orientation and location. It initializes H from the detected intersections and refines it with the same marking loss as the reviewed workflow. The search bands are specific to the two gym camera setups. The session suffix `-2` selects the second profile, and `--camera` can override it. The trial takes no calibration annotation or previously fitted H.
+
+The current trial also detects the visible outer stripe independently in the original frame. It follows dark paint across the image and checks for observed samples in three horizontal regions. When the Stage 1 tracking cache has a person box for the reference frame, the detector excludes pixels covered by that box. The arc samples are never passed to the homography solver. This follows [KaliCalib](https://arxiv.org/html/2209.07795#S3.SS5) in spreading observations across the image. The detector here uses image processing for the two fixed views. KaliCalib predicts court keypoints with a trained network.
+
+All six runs in `stage2/stage_2_outputs/<session>/diagnostics/automatic_line_trial_v2/` found the visible arc. The check produced 21.4–68.1 image-pixel P90 error against the drawn template, above the 15-pixel limit. A failed or insufficient check exits with code 2 after writing `automatic_fit.json` and `automatic_overlay.png`. These trial commands save candidate geometry and do not publish shot coordinates.
+
+To compare the drawn arc with a curve estimated automatically from separate reference sessions, run:
+
+```bash
+python -m stage2.compare_auto_arc outputs outputs/court_template/automatic_arc_comparison_next \
+  --learn session_01 session_01-2 --evaluate session_02 session_02-2 session_03 session_03-2
+```
+
+The saved comparison in `outputs/court_template/automatic_arc_comparison_v1/` keeps the target homographies fixed. It compares both curves on identical target samples inside the range visible in both reference sessions. For the four target sessions, the drawn arc gave 15.6–36.5 px P90 and the transferred arc gave 2.9–7.5 px P90. The report includes the number of scored samples and leaves the hand-drawn template intact.
+
+### Automatic shot projection with two independent checks
+
+```bash
+python -m stage2.auto_project outputs custom_auto_validated_next
+```
+
+The batch recomputes the straight-line homographies from all six reference frames. The outer arc and right sideline are independently detected in raw frames and excluded from H fitting. For each target, both views of its numbered session are excluded from the reference pool. The arc uses both camera setups from the other sessions. The sideline uses the same camera setup so it can be compared over an observed interval, even where the first camera sees only a short section. Each check requires sufficient overlap and P90 at or below 15 original-image pixels. The report also records the errors against the sketch's original arc and sideline for comparison. The shot chart always uses the original relative court.
+
+The saved `custom_auto_validated_v1` run passed only for `session_01-2` (arc 6.2 px, sideline 14.4 px), yielding seven shot positions, three outside the hull of all fit and scored check samples. Use `outside_validation_hull` for that coverage flag and `outside_fit_hull` for the original fit-only flag. The other five sessions have only diagnostic images and JSON. The batch summary is in `outputs/court_template/custom_auto_validated_v1/summary.json`.
+
+### Fit the detected three-point arc in the reference frame
+
+```bash
+python -m stage2.auto_project outputs custom_auto_reference_arc_fit_next --fit-arc
+```
+
+This experiment fits the four straight markings and the detected three-point
+arc. It constructs the reference arc from the other numbered sessions and
+excludes both views of the target session. The shot chart still uses the original
+court sketch.
+
+It compares the straight-only and arc fits using the same independently
+detected right-sideline points and the same sideline reference from other
+sessions in the same camera view. Both comparisons use the overlap selected
+with the straight-only H. A run exports shot positions when all four fitted
+straight markings are within 5 image pixels at P90 and the held-out right
+sideline is within 15 pixels. Each view saves a line report and overlay. The
+batch summary is in `outputs/court_template/<run_name>/summary.json`.
+
+### Compare four sets of reference-frame constraints
+
+```bash
+python -m stage2.auto_project outputs custom_auto_constraint_comparison_next --compare-constraints
+```
+
+This experiment compares four combinations on the same reference frames.
+A fits four straight markings, B adds the observed three-point arc, C adds
+the observed free-throw semicircle, and D adds both arcs. Free-throw reference
+traces come from the same camera view in the other numbered sessions.
+The right sideline stays out of the fit. Each view scores all four estimates
+against the same sideline reference and detected points selected with A.
+
+The batch summary is in `outputs/court_template/<run_name>/summary.json`.
+Each session stores a comparison report and four named overlays in its run
+directory. The mode produces diagnostics for the experiment and does not
+replace the default automatic shot projection.
+
+### Multi-frame background and outer-arc fit
+
+```bash
+python -m stage2.auto_project outputs custom_auto_multiframe_next --multiframe
+```
+
+This variant reads the Stage 1 shot clips and samples up to 48 unique source frames per session. It tracks floor points against the reference image and uses at least eight stable frames for a masked median background. The Stage 1 person boxes provide the masks. The frame report records the floor drift and why sampled frames were dropped. The background support image identifies pixels with observations in at least 25% of the accepted frames and a minimum of three frames.
+
+The outer arc from other sessions supplies an additional fit constraint over the observed overlap. The right sideline and free-throw semicircle are held out. The scored points and their reference geometry are fixed across the single-frame, background straight-line, and background straight-plus-arc fits. References fall back to a single frame if their backgrounds lack usable observations. Each target's two views are excluded from its reference pool. The final fit requires both independent P90 errors to be at or below 15 px.
+
+`outputs/court_template/custom_auto_multiframe_v1/summary.json` records the six-session run. `session_02-2` passed both checks (right sideline 14.6 px, free-throw arc 1.1 px) and exported 12 candidate positions, four outside the validation hull. `session_01` and `session_02` had too few stable frames. The other three sessions did not pass both line checks. Each session's run directory includes the background, support mask, validation report, and overlay.
+
+### Reviewed fit and independent checks
+
+```bash
+session=session_01
+handoff="outputs/${session}/stage1_output"
+stage2_root="stage2/stage_2_outputs/${session}"
+review_dir="${stage2_root}/line_review/custom_lines_next"
+confirmed="${review_dir}/confirmed.json"
+
+python -m stage2.court_lines prepare "$handoff" "$review_dir" \
+  --annotation "stage2/annotations/${session}/court_v1.json"
+python -m stage2.court_lines review "$handoff" "$review_dir/line_review.json" "$confirmed"
+python -m stage2.court_lines fit "$handoff" "$confirmed" "${stage2_root}/runs/custom_lines_next"
+```
+
+For sessions without point annotations, use `--reuse-from <court_projection.json>` in `prepare` with the existing raw custom projection from `session_01` (same group) or `session_01-2` (group ending in `-2`). This only seeds the search. You confirm a fresh set of image samples and fit a fresh H for the target session.
+
+In the review window, select a named marking at right. Yellow marks are suggestions near the seed. Press **A** to copy the suggestions for that marking, right click misplaced samples to remove them, and left click the painted center to add samples. Press **X** to clear a marking. Use **C** to reserve a whole marking and click its visible paint directly. In check mode the window hides seed predictions and disables copying suggestions. Use **F** to return the selected marking to fit mode. Switching roles clears that marking's samples. Confirm at least three fit markings spread across the floor and at least one separate check marking. Each marked feature needs at least three spaced samples. Press **S** to save or **Esc** to cancel.
+
+`fit` reports median, P90 and maximum distances per marking before and after refinement, in original image pixels. The default threshold is 15 px at P90 for each reviewed marking. The check marking supplies no samples to the optimizer, and a target image seed landmark on that marking also disqualifies it as a check. The same threshold also catches fit markings that the model cannot explain. If a check fails, `fit` exits with code 2 and writes `line_validation.json` and `line_validation_overlay.png`. The overlay shows the initial and refined projections side by side with green fit samples and blue check samples. Accepted runs also use the standard Stage 2 projection artifacts. Shot locations beyond the hull of the fit samples are marked as extrapolated.
+
+In the reviewed runs under `stage2/stage_2_outputs/<session>/runs/custom_lines_reviewed_v1/`, the lane and baseline were used for fitting and the outer arc was held out. The sketch's outer arc remained outside the threshold in all six views. The runs contain diagnostics for inspection. The existing point-based outputs remain available as separate experiments.
+
+| Session | Held-out outer arc P90, initial → refined |
+|---|---:|
+| session_01 | 50.1 → 35.1 px |
+| session_01-2 | 67.4 → 59.7 px |
+| session_02 | 42.1 → 21.7 px |
+| session_02-2 | 95.6 → 62.5 px |
+| session_03 | 55.1 → 23.5 px |
+| session_03-2 | 90.6 → 70.0 px |
+
 ## 1. Start here: files and current results
 
 ```text
@@ -16,7 +187,7 @@ stage2/
   annotations/                    # manual court annotations, grouped or named by session
   tests/                          # current and retained legacy tests
   legacy/manual_court.py          # old rectangle prototype, not the main CLI
-outputs/<session>/stage2_output/
+stage2/stage_2_outputs/<session>/
   shot_outcomes.json              # shared outcomes: initially unknown
   runs/<run_name>/
     run.json                      # index: start here
@@ -31,6 +202,11 @@ outputs/<session>/stage2_output/
 
 Documentation is kept here in `stage2/`. `README_ch.md` is a local Chinese counterpart ignored by Git. Stage 1 data, models and evaluation annotations were retained. The previous flat output folders were moved into `runs/`; H and all shot coordinates were checked against the original outputs during migration.
 
+Stage 2 outputs are grouped by session directory name in `stage2/stage_2_outputs/`.
+Use distinct session names for different videos. `auto_project` and
+`compare_auto_arc` accept `--output-root` to use a different parent directory;
+their positional `root` still identifies the Stage 1 session inputs.
+
 | Video/run | Positions | Check errors (template px) | Status |
 |---|---:|---|---|
 | session_01 / `custom_preview_v1_all_shots` | 14 | 16.9 / 84.1 | Unvalidated preview; 10 positions outside fit hull |
@@ -39,9 +215,9 @@ Documentation is kept here in `stage2/`. `README_ch.md` is a local Chinese count
 
 **Open JSON directly:**
 
-- session_01: [run index](../outputs/session_01/stage2_output/runs/custom_preview_v1_all_shots/run.json), [positions](../outputs/session_01/stage2_output/runs/custom_preview_v1_all_shots/court_projection.json), [shared outcomes](../outputs/session_01/stage2_output/shot_outcomes.json).
-- session_01-2: [run index](../outputs/session_01-2/stage2_output/runs/custom_raw_v1/run.json), [positions](../outputs/session_01-2/stage2_output/runs/custom_raw_v1/court_projection.json), [shared outcomes](../outputs/session_01-2/stage2_output/shot_outcomes.json).
-- The additional session_01 raw result has its own [run index](../outputs/session_01/stage2_output/runs/custom_raw_v1_all_shots/run.json). It uses the separately saved `annotations/session_01/court_v1.json`, not the recovered two-check preview annotation.
+- session_01: [run index](stage_2_outputs/session_01/runs/custom_preview_v1_all_shots/run.json), [positions](stage_2_outputs/session_01/runs/custom_preview_v1_all_shots/court_projection.json), [shared outcomes](stage_2_outputs/session_01/shot_outcomes.json).
+- session_01-2: [run index](stage_2_outputs/session_01-2/runs/custom_raw_v1/run.json), [positions](stage_2_outputs/session_01-2/runs/custom_raw_v1/court_projection.json), [shared outcomes](stage_2_outputs/session_01-2/shot_outcomes.json).
+- The additional session_01 raw result has its own [run index](stage_2_outputs/session_01/runs/custom_raw_v1_all_shots/run.json). It uses the separately saved `annotations/session_01/court_v1.json`, not the recovered two-check preview annotation.
 
 ### Shot chart legend
 
@@ -55,17 +231,17 @@ Numbers are shot IDs within each video. Colors describe location estimates and c
 
 ### session_01: 14-point preview
 
-![session_01 unvalidated projection](../outputs/session_01/stage2_output/runs/custom_preview_v1_all_shots/court_chart.png)
+![session_01 unvalidated projection](stage_2_outputs/session_01/runs/custom_preview_v1_all_shots/court_chart.png)
 
 The four fit points are 1–4; points 6 and 8 are checks. The 84.1-pixel residual exceeds the default 30-pixel gate; `--preview-only` allows visualization without declaring acceptance. The saved annotation was recovered from the six previously inspected correspondences; the recovery note is preserved. Ten points are extrapolated, though all fourteen are inside the canvas.
 
 ### session_01-2: 7-point v1 result
 
-![session_01-2 v1 projection](../outputs/session_01-2/stage2_output/runs/custom_raw_v1/court_chart.png)
+![session_01-2 v1 projection](stage_2_outputs/session_01-2/runs/custom_raw_v1/court_chart.png)
 
 Four points (1–4) fit H; point 6 is the single check. A 6.05-pixel check residual does not establish whole-court accuracy; five positions are extrapolated and the outer floor arc still differs from the template. Migration added provenance and JSON indexing without changing the projection geometry.
 
-The views were independently trimmed, so their IDs/timestamps are not synchronized. Do not compare different check points' residuals as a direct accuracy ranking. For session_01-2, `court_v1.json` fits 1–4 and checks 6; `court_v2_rejected.json` fits 1–4,6,7,8 and checks 9,10. Its 115.5/82.8-pixel check errors failed; evidence remains in [diagnostics](../outputs/session_01-2/stage2_output/diagnostics/custom_v2_diagnostics/calibration_diagnostics.json). **v1/v2 are annotation versions, not raw/distortion-corrected versions.**
+The views were independently trimmed, so their IDs/timestamps are not synchronized. Do not compare different check points' residuals as a direct accuracy ranking. For session_01-2, `court_v1.json` fits 1–4 and checks 6; `court_v2_rejected.json` fits 1–4,6,7,8 and checks 9,10. Its 115.5/82.8-pixel check errors failed; evidence remains in [diagnostics](stage_2_outputs/session_01-2/diagnostics/custom_v2_diagnostics/calibration_diagnostics.json). **v1/v2 are annotation versions, not raw/distortion-corrected versions.**
 
 ## 2. What Stage 2 reads from Stage 1
 
@@ -111,7 +287,7 @@ To switch videos, change `session` on the first line and rerun the whole variabl
 session=session_01  # e.g. session_01-2, session_02, session_02-2, session_03, session_03-2
 handoff="outputs/${session}/stage1_output"
 annotation="stage2/annotations/${session}_custom_court_v1.json"
-run_dir="outputs/${session}/stage2_output/runs/custom_raw_v1_next"
+run_dir="stage2/stage_2_outputs/${session}/runs/custom_raw_v1_next"
 ```
 
 If you already have an annotation, set `annotation` to that video's existing JSON and skip to projection. To annotate again, set `annotation` to a new filename.
@@ -162,11 +338,11 @@ The default check threshold is 30 template pixels. To inspect a result that exce
 python -m stage2.court_model project \
   "$handoff" \
   "$annotation" \
-  "outputs/${session}/stage2_output/runs/custom_preview_next" \
+  "stage2/stage_2_outputs/${session}/runs/custom_preview_next" \
   --preview-only
 ```
 
-Each successful command prints the locations of the position JSON, shared outcomes and run index. By convention use `stage2_output/runs/<name>`; its outcomes default to `stage2_output/shot_outcomes.json`. `--outcomes <path>` selects another shared file **outside** the run directory. For a custom destination not directly under `runs/`, the default is its parent's `shot_outcomes.json`.
+Each successful command prints the locations of the position JSON, shared outcomes and run index. By convention use `stage2/stage_2_outputs/<session>/runs/<name>`; its outcomes default to `stage2/stage_2_outputs/<session>/shot_outcomes.json`. `--outcomes <path>` selects another shared file **outside** the run directory. For a custom destination not directly under `runs/`, the default is its parent's `shot_outcomes.json`.
 
 Add `--distortion <model.json>` for corrected projection: both calibration and ground points are undistorted, then H is refitted. That H must not be applied to raw pixels. This variant has tools but no real-video correction result yet.
 
@@ -181,13 +357,13 @@ Run this from the project root to apply the saved H from the matching camera gro
 ```bash
 for session in session_02 session_02-2 session_03 session_03-2; do
   case "$session" in
-    *-2) source="outputs/session_01-2/stage2_output/runs/custom_raw_v1/court_projection.json" ;;
-    *)   source="outputs/session_01/stage2_output/runs/custom_raw_v1_all_shots/court_projection.json" ;;
+    *-2) source="stage2/stage_2_outputs/session_01-2/runs/custom_raw_v1/court_projection.json" ;;
+    *)   source="stage2/stage_2_outputs/session_01/runs/custom_raw_v1_all_shots/court_projection.json" ;;
   esac
   python -m stage2.court_model reuse-h \
     "outputs/${session}/stage1_output" \
     "$source" \
-    "outputs/${session}/stage2_output/runs/custom_reused_h_v1" || break
+    "stage2/stage_2_outputs/${session}/runs/custom_reused_h_v1" || break
 done
 ```
 
@@ -202,11 +378,11 @@ All paths below are relative to the project root. With the settings in section 3
 | Step | File location |
 |---|---|
 | Manual annotation saved by `annotate` | `stage2/annotations/<session>_custom_court_v1.json`, set by `annotation` |
-| Full projection saved by `project` | `outputs/<session>/stage2_output/runs/custom_raw_v1_next/`, set by `run_dir` |
-| Preview example | `outputs/<session>/stage2_output/runs/custom_preview_next/` |
-| Outcomes shared by runs of the same video | `outputs/<session>/stage2_output/shot_outcomes.json`, configurable with `--outcomes` |
+| Full projection saved by `project` | `stage2/stage_2_outputs/<session>/runs/custom_raw_v1_next/`, set by `run_dir` |
+| Preview example | `stage2/stage_2_outputs/<session>/runs/custom_preview_next/` |
+| Outcomes shared by runs of the same video | `stage2/stage_2_outputs/<session>/shot_outcomes.json`, configurable with `--outcomes` |
 
-For example, with `session=session_02-2`, open `outputs/session_02-2/stage2_output/runs/custom_raw_v1_next/` to find `court_chart.png`, `court_projection.json`, and `shot_locations.csv`. The `run.json` in the same directory lists the artifact paths, including the path to the shared outcome file at the session level. Each projection saves the annotation it used as `calibration.json`.
+For example, with `session=session_02-2`, open `stage2/stage_2_outputs/session_02-2/runs/custom_raw_v1_next/` to find `court_chart.png`, `court_projection.json`, and `shot_locations.csv`. The `run.json` in the same directory lists the artifact paths, including the path to the shared outcome file at the session level. Each projection saves the annotation it used as `calibration.json`.
 
 ### What each file contains
 
@@ -229,7 +405,7 @@ The projection records `source_manifest_sha256` (SHA-256 of the exact manifest b
 
 **Chart footer**
 
-- `UNVALIDATED PREVIEW - CHECK GATE NOT ENFORCED` appears when using `--preview-only`. The program still calculates and records check errors, and it draws the chart even if they exceed the threshold.
+- `UNVALIDATED PREVIEW - CHECK GATE NOT ENFORCED` appears for manual `--preview-only` runs and automatic runs that export an unvalidated preview. Each run retains its check results.
 - `CUSTOM COURT (RELATIVE)` identifies the custom template. Coordinates are expressed in units of the drawn court width.
 
 ## 5. Outcome JSON: implemented placeholders, classifier not implemented

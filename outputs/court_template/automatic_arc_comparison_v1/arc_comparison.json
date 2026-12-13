@@ -1,0 +1,42 @@
+{
+  "reference_sessions": [
+    "session_01",
+    "session_01-2"
+  ],
+  "trial": "automatic_line_trial_v2",
+  "arc_template_pixel_x_range": [
+    493.81978216368805,
+    847.7799049927357
+  ],
+  "comparison_margin_template_px": 5,
+  "by_session": {
+    "session_02": {
+      "status": "compared",
+      "scored": 63,
+      "detected": 76,
+      "drawn_arc_p90_px": 15.629640480593212,
+      "transferred_arc_p90_px": 7.506410642940314
+    },
+    "session_02-2": {
+      "status": "compared",
+      "scored": 67,
+      "detected": 76,
+      "drawn_arc_p90_px": 36.52315058118786,
+      "transferred_arc_p90_px": 2.871854458674471
+    },
+    "session_03": {
+      "status": "compared",
+      "scored": 64,
+      "detected": 76,
+      "drawn_arc_p90_px": 21.8763683340616,
+      "transferred_arc_p90_px": 3.6792676840361045
+    },
+    "session_03-2": {
+      "status": "compared",
+      "scored": 58,
+      "detected": 64,
+      "drawn_arc_p90_px": 36.435318435477235,
+      "transferred_arc_p90_px": 5.055667761143926
+    }
+  }
+}

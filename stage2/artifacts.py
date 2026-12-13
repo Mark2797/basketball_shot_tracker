@@ -6,6 +6,11 @@ import os
 from pathlib import Path
 
 
+def stage2_output_dir(session):
+    """Return the centralized Stage 2 output directory for a session name."""
+    return Path(__file__).resolve().parent / "stage_2_outputs" / Path(session).name
+
+
 def write_new(path, payload):
     path = Path(path)
     encoded = json.dumps(payload, indent=2, allow_nan=False) + "\n"
@@ -76,16 +81,19 @@ def shot_source(shot):
                                "release_frame_path", "shot_frame_path")}}
 
 
-def write_run_index(destination, report, outcomes_path):
+def write_run_index(destination, report, outcomes_path, *, line_validation=False, link_directory=None):
     """A single entry point for finding the chart, positions and outcomes."""
     destination = Path(destination)
     artifacts = {"projection": "court_projection.json", "coordinates": "shot_locations.csv",
                  "chart": "court_chart.png", "source_overlay": "source_overlay.png",
                  "floor_overlay": "court_lines_overlay.png",
                  "calibration": "calibration.json",
-                 "outcomes": relative_path(outcomes_path, destination)}
+                 "outcomes": relative_path(outcomes_path, link_directory or destination)}
     if report["distortion_model"] is not None:
         artifacts["undistorted_reference"] = "undistorted_reference.png"
+    if line_validation:
+        artifacts["line_validation"] = "line_validation.json"
+        artifacts["line_validation_overlay"] = "line_validation_overlay.png"
     write_new(destination / "run.json", {
         "schema_version": "1.0", "session": report["session"],
         "source_manifest_sha256": report["source_manifest_sha256"],

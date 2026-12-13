@@ -226,6 +226,27 @@ def project(handoff, annotation_path, destination, shot_id=None, max_check_error
         calibration_status = "unvalidated_preview" if preview_only else "check_gate_passed"
         check_gate = {"enforced": not preview_only, "threshold_court_px": max_check_error,
                       "passed": max(check_error) <= max_check_error}
+    return export_projection(
+        handoff, manifest, reference, destination, H, annotation, entries, fit, raw_fit,
+        calibration_status, check_gate, fit_error, check_error,
+        shot_id=shot_id, distortion=distortion, geometry_reference=geometry_reference,
+        outcomes_path=outcomes_path, preview_only=preview_only, reuse_projection=reuse_projection,
+    )
+
+
+def export_projection(handoff, manifest, reference, destination, H, annotation, entries, fit, raw_fit,
+                      calibration_status, check_gate, fit_error, check_error, *, shot_id=None,
+                      distortion=None, geometry_reference=None, outcomes_path=None, preview_only=False,
+                      reuse_projection=None, line_validation=None, link_directory=None, quiet=False,
+                      validation_points=None):
+    """Export accepted geometry or an explicitly requested legacy preview."""
+    from .distortion import undistort_points
+
+    session = Path(handoff).parent.name
+    destination = Path(destination)
+    link_directory = destination if link_directory is None else Path(link_directory)
+    geometry_reference = reference if geometry_reference is None else geometry_reference
+    reused = reuse_projection is not None
     spec = template_spec(annotation.get("model"))
     custom = spec["model"] == "custom_reference_half_court_v1"
     chosen = [s for s in manifest["shots"] if shot_id is None or s["shot_id"] == shot_id]
@@ -233,13 +254,16 @@ def project(handoff, annotation_path, destination, shot_id=None, max_check_error
         raise ValueError(f"Shot ID {shot_id} is absent from {session}")
     if destination.exists() and any(destination.iterdir()):
         raise ValueError(f"Choose a new empty output directory: {destination}")
-    provenance = source_provenance(handoff, manifest, destination)
-    outcomes_path = Path(outcomes_path) if outcomes_path is not None else default_outcomes_path(destination)
-    if outcomes_path.resolve().is_relative_to(destination.resolve()):
+    provenance = source_provenance(handoff, manifest, link_directory)
+    outcomes_path = Path(outcomes_path) if outcomes_path is not None else default_outcomes_path(link_directory)
+    if outcomes_path.resolve().is_relative_to(link_directory.resolve()):
         raise ValueError("Outcome decisions must be stored outside the per-run output directory")
     ensure_outcomes(outcomes_path, handoff, manifest, session, provenance["source_manifest_sha256"])
     destination.mkdir(parents=True, exist_ok=True)
     hull = cv2.convexHull(np.asarray([p[0] for p in fit], np.float32))
+    validation_hull = None
+    if validation_points is not None:
+        validation_hull = cv2.convexHull(np.vstack((hull.reshape(-1, 2), validation_points)).astype(np.float32))
     overlay = geometry_reference.copy()
     chart = spec["image"](False)
     cv2.putText(chart, spec["label"], (80, 960), cv2.FONT_HERSHEY_SIMPLEX, .7, (45, 45, 45), 2)
@@ -293,11 +317,14 @@ def project(handoff, annotation_path, destination, shot_id=None, max_check_error
                 50 <= point[0] <= 950 and 74 <= point[1] <= 920),
             "calibration_status": calibration_status,
         })
+        if validation_hull is not None:
+            rows[-1]["outside_validation_hull"] = (None if point is None else
+                cv2.pointPolygonTest(validation_hull, tuple(map(float, geometry_point)), False) < 0)
     report = {
         "schema_version": "1.0",
         "session": session,
         **provenance,
-        "outcomes_path": relative_path(outcomes_path, destination),
+        "outcomes_path": relative_path(outcomes_path, link_directory),
         "court_model": spec["model"],
         "court_units": spec["units"],
         "coordinate_fields": spec["fields"],
@@ -319,8 +346,10 @@ def project(handoff, annotation_path, destination, shot_id=None, max_check_error
     if reused:
         report["homography_source"] = {
             "session": annotation["session"],
-            "projection_path": relative_path(reuse_projection, destination),
+            "projection_path": relative_path(reuse_projection, link_directory),
         }
+    if line_validation is not None:
+        report["held_out_line_validation"] = line_validation
     write_new(destination / "calibration.json", annotation)
     (destination / "court_projection.json").write_text(
         json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
@@ -341,11 +370,16 @@ def project(handoff, annotation_path, destination, shot_id=None, max_check_error
     if distortion is not None:
         if not cv2.imwrite(str(destination / "undistorted_reference.png"), geometry_reference):
             raise OSError("Could not write undistorted reference")
-    write_run_index(destination, report, outcomes_path)
+    write_run_index(destination, report, outcomes_path, line_validation=line_validation is not None,
+                    link_directory=link_directory)
+    if quiet:
+        return
     if reused:
         print(f"{session}: {len(rows)} shots; used H from {annotation['session']}. Inspect target floor alignment.")
-    else:
+    elif line_validation is None:
         print(f"{session}: {len(rows)} shots; held-out error {max(check_error):.1f} court pixels")
+    else:
+        print(f"{session}: {len(rows)} shots; independent floor-line checks passed")
     if preview_only:
         print("UNVALIDATED PREVIEW: check errors recorded, acceptance gate not enforced.")
     print(f"Outside calibration hull: {sum(row['outside_fit_hull'] is True for row in rows)}")
@@ -356,6 +390,8 @@ def project(handoff, annotation_path, destination, shot_id=None, max_check_error
 
 
 def main():
+    from .auto_court import SEARCH_BANDS, project_reference
+
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     annotation = commands.add_parser("annotate", help="Match five visible floor landmarks")
@@ -375,7 +411,15 @@ def main():
     projection.add_argument("--preview-only", action="store_true",
                             help="Output a labeled unvalidated preview even when check errors exceed the gate")
     projection.add_argument("--outcomes", type=Path,
-                            help="Shared outcome JSON outside the run; default: stage2_output/shot_outcomes.json when using runs/<name>")
+                            help="Shared outcome JSON outside the run; default: session/shot_outcomes.json when using runs/<name>")
+    automatic = commands.add_parser("auto-project", help="Fit H from the reference image and project ground points")
+    automatic.add_argument("handoff", type=Path)
+    automatic.add_argument("destination", type=Path)
+    automatic.add_argument("--camera", choices=SEARCH_BANDS, required=True)
+    automatic.add_argument("--shot-id", type=int)
+    automatic.add_argument("--outcomes", type=Path)
+    automatic.add_argument("--require-arc-check", action="store_true",
+                           help="Reject instead of exporting a preview when the outer arc check fails")
     reuse = commands.add_parser("reuse-h", help="Apply a saved raw-image H without fitting target landmarks")
     reuse.add_argument("handoff", type=Path)
     reuse.add_argument("source_projection", type=Path)
@@ -388,6 +432,11 @@ def main():
         elif args.command == "reuse-h":
             project(args.handoff, None, args.destination, outcomes_path=args.outcomes,
                     reuse_projection=args.source_projection)
+        elif args.command == "auto-project":
+            if not project_reference(args.handoff, args.destination, camera=args.camera,
+                                     require_arc_check=args.require_arc_check,
+                                     shot_id=args.shot_id, outcomes_path=args.outcomes):
+                parser.exit(2)
         else:
             if not np.isfinite(args.max_check_error) or args.max_check_error <= 0:
                 raise ValueError("--max-check-error must be positive and finite")

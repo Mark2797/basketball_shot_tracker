@@ -1,0 +1,8 @@
+session,shot_id,source_time_s,image_x,image_y,court_x_relative,court_y_relative,localization_status,outside_fit_hull,outside_template_canvas,outside_half_court,calibration_status,outside_validation_hull
+session_01-2,1,1.9352666666666667,130.4576530456543,434.8014221191406,-0.2966281889301342,0.38593717071788386,estimated,True,False,,automatic_arc_sideline_check_passed,True
+session_01-2,2,8.141466666666666,333.72254943847656,472.2871398925781,-0.127902359435687,0.36165750988092377,estimated,True,False,,automatic_arc_sideline_check_passed,True
+session_01-2,3,12.846166666666667,908.3648223876953,562.0448608398438,0.19417567590265764,0.2872399965535835,estimated,False,False,,automatic_arc_sideline_check_passed,False
+session_01-2,4,23.023,73.14836883544922,537.3270874023438,-0.04813537301045692,0.5366638398038373,uncertain,True,False,,automatic_arc_sideline_check_passed,True
+session_01-2,5,36.26956666666667,942.4578475952148,490.137451171875,0.09152975154920366,0.12322075814908531,estimated,False,False,,automatic_arc_sideline_check_passed,False
+session_01-2,6,43.209833333333336,383.72893142700195,478.1180419921875,-0.09952883312786658,0.35055448165170805,estimated,False,False,,automatic_arc_sideline_check_passed,False
+session_01-2,7,51.017633333333336,1344.5836334228516,565.0763549804688,0.32153105258721626,0.1256313550432812,estimated,False,False,,automatic_arc_sideline_check_passed,False

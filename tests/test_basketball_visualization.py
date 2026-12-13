@@ -12,11 +12,11 @@ import av
 import numpy as np
 from PIL import Image
 
-from basketball_visualization.renderer import (
+from progress_report.basketball_visualization.renderer import (
     ACTIVE, Composer, digest, frame_count, load_inputs,
     marker_xy, render_video, trigger_index, validate_range, visible_shots,
 )
-from basketball_visualization.cli import execute, parser
+from progress_report.basketball_visualization.cli import execute, parser
 from stage2.court_model import template_spec
 
 
@@ -184,7 +184,7 @@ class RenderingTests(unittest.TestCase):
                 {"center_time": .25, "MViTv2-S": {"shooting_score": .8}}]})
 
     def test_dashboard_evidence_and_actual_video(self):
-        from basketball_visualization.diagnostics import Diagnostics, saved_hinge
+        from progress_report.basketball_visualization.diagnostics import Diagnostics, saved_hinge
         self.dashboard_fixture()
         data = Diagnostics(self.session, self.manifest, self.records, replay_pose=False)
         self.assertEqual(data.current(.08)["shot"]["shot_id"], 7)
@@ -226,7 +226,7 @@ class RenderingTests(unittest.TestCase):
         self.assertFalse(out.exists())
 
     def test_pose_replay_restores_combined_points_without_refitting(self):
-        from basketball_visualization.diagnostics import Diagnostics, GREEN
+        from progress_report.basketball_visualization.diagnostics import Diagnostics, GREEN
         from stage1_pipeline.shot_frame_estimator import CONFIG, CFG, foot_signals
         from PIL import ImageDraw
         self.dashboard_fixture()
@@ -246,7 +246,7 @@ class RenderingTests(unittest.TestCase):
             kp[[15, 16]] = [[55, 90-i*2, .9], [65, 90-i*2, .9]]
             poses.append(kp.tolist())
         with patch("stage1_pipeline.shot_frame_estimator.ShotFrameEstimator") as cls, \
-                patch("basketball_visualization.diagnostics.load_pose_model", return_value=(object(), {"test": "mock"})), \
+                patch("progress_report.basketball_visualization.diagnostics.load_pose_model", return_value=(object(), {"test": "mock"})), \
                 patch("stage1_pipeline.shot_frame_estimator.pose_inference", return_value=poses) as replay:
             cls.return_value.model_path = checkpoint
             cls.return_value.device = "cpu"
@@ -286,6 +286,18 @@ class RenderingTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "checkpoint differs"):
                 Diagnostics(self.session, self.manifest, self.records)
 
+    def test_default_and_explicit_output_locations(self):
+        base_args = ["existing", "--video", str(self.video), "--session", str(self.session),
+                     "--projection", str(self.projection_path)]
+        with patch("progress_report.basketball_visualization.renderer.render_video") as render:
+            execute(parser().parse_args(base_args))
+            default_output = render.call_args.args[3]
+            self.assertEqual(default_output.parent, Path(__file__).resolve().parents[1] /
+                             "progress_report" / "outputs" / self.session.name)
+            explicit = self.root / "custom-output"
+            execute(parser().parse_args(base_args + ["--output", str(explicit)]))
+            self.assertEqual(render.call_args.args[3], explicit.resolve())
+
     def test_new_mode_stages_and_zero_shots(self):
         args = parser().parse_args(["new", "--video", str(self.video), "--session", str(self.root / "fresh")])
         with patch("stage1_pipeline.stage1_exporter.run_pipeline", return_value={"shots": []}) as stage1, \
@@ -296,16 +308,19 @@ class RenderingTests(unittest.TestCase):
         with patch("stage1_pipeline.stage1_exporter.run_pipeline", return_value=self.manifest), \
                 patch("stage2.court_model.annotate") as annotate, \
                 patch("stage2.court_model.project") as project, \
-                patch("basketball_visualization.renderer.render_video", return_value=self.root) as render:
+                patch("progress_report.basketball_visualization.renderer.render_video", return_value=self.root) as render:
             execute(args)
             annotate.assert_called_once()
             project.assert_called_once()
             self.assertTrue(str(annotate.call_args.args[1]).startswith(str(args.session / "court_calibration")))
+            self.assertEqual(project.call_args.args[2].parent,
+                             Path(__file__).resolve().parents[1] / "stage2" /
+                             "stage_2_outputs" / args.session.name / "runs")
             render.assert_called_once()
         with patch("stage1_pipeline.stage1_exporter.run_pipeline", return_value=self.manifest), \
                 patch("stage2.court_model.annotate", side_effect=KeyboardInterrupt), \
                 patch("stage2.court_model.project") as project, \
-                patch("basketball_visualization.renderer.render_video") as render:
+                patch("progress_report.basketball_visualization.renderer.render_video") as render:
             with self.assertRaises(KeyboardInterrupt):
                 execute(args)
             project.assert_not_called()
@@ -319,7 +334,7 @@ class RenderingTests(unittest.TestCase):
             with patch("stage1_pipeline.stage1_exporter.run_pipeline", return_value=self.manifest), \
                     patch("stage2.court_model.annotate") as annotate, \
                     patch("stage2.court_model.project") as project, \
-                    patch("basketball_visualization.renderer.render_video", return_value=self.root):
+                    patch("progress_report.basketball_visualization.renderer.render_video", return_value=self.root):
                 execute(args)
                 annotate.assert_not_called()
                 if option == "--annotation":

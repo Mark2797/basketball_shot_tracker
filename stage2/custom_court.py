@@ -46,6 +46,33 @@ LANDMARKS = {
 # landmark on the half-circle removed from the current drawing.
 ANNOTATION_LANDMARKS = {key: value for key, value in LANDMARKS.items() if key != "5"}
 
+# Each name denotes an entire painted feature. The remaining strokes in the
+# sketch (hash marks and decorative open ends) are for display only.
+STRAIGHT_LINES = {
+    "baseline": ((94, 56), (498, 56)),
+    "left_sideline": ((94, 56), (94, 333)),
+    "right_sideline": ((498, 56), (498, 333)),
+    "left_lane": ((249, 56), (249, 215)),
+    "right_lane": ((343, 56), (343, 215)),
+    "free_throw_line": ((249, 215), (343, 215)),
+}
+ARCS = ("free_throw_arc", "outer_arc")
+
+
+def court_segments():
+    """Return named centerlines in template pixels, before raster rounding."""
+    segments = {name: np.asarray(ends, dtype=float) for name, ends in STRAIGHT_LINES.items()}
+    theta = np.linspace(0, np.pi, 181)
+    segments["free_throw_arc"] = np.column_stack((296 + 47 * np.cos(theta),
+                                                   215 + 47 * np.sin(theta)))
+    start = np.arcsin((SKETCH_BASELINE_Y - ARC_CENTER_Y) / ARC_RADIUS)
+    theta = np.linspace(start, np.pi - start, 400)
+    segments["outer_arc"] = np.column_stack((296 + ARC_RADIUS * np.cos(theta),
+                                              ARC_CENTER_Y + ARC_RADIUS * np.sin(theta)))
+    origin = np.array([SKETCH_CENTER_X, SKETCH_BASELINE_Y])
+    return {name: (points - origin) * (WIDTH_PX / SKETCH_WIDTH) + [500, BASELINE_Y]
+            for name, points in segments.items()}
+
 
 def court_image(markers=True):
     image = np.full((SIZE[1], SIZE[0], 3), 248, np.uint8)
@@ -56,24 +83,15 @@ def court_image(markers=True):
     def line(a, b, thickness=3):
         cv2.line(image, point(*a), point(*b), (35, 35, 35), thickness, cv2.LINE_AA)
 
-    line((94, 56), (498, 56), 4)
-    line((94, 56), (94, 333), 4)
-    line((498, 56), (498, 333), 4)
+    for name, (a, b) in STRAIGHT_LINES.items():
+        line(a, b, 4 if name in ("baseline", "left_sideline", "right_sideline") else 3)
     # Short open ends reproduce the sketch, not a claimed midcourt boundary.
     line((94, 333), (112, 333), 4)
     line((480, 333), (498, 333), 4)
-    line((249, 56), (249, 215))
-    line((343, 56), (343, 215))
-    line((249, 215), (343, 215))
-    center = point(296, 215)
-    radius = int(round(WIDTH_PX * 47 / SKETCH_WIDTH))
-    cv2.ellipse(image, center, (radius, radius), 0, 0, 180,
-                (35, 35, 35), 3, cv2.LINE_AA)
-    start = float(np.arcsin((56 - ARC_CENTER_Y) / ARC_RADIUS))
-    angles = np.linspace(start, np.pi - start, 400)
-    arc = np.array([point(296 + ARC_RADIUS * np.cos(a), ARC_CENTER_Y + ARC_RADIUS * np.sin(a))
-                    for a in angles], np.int32)
-    cv2.polylines(image, [arc], False, (35, 35, 35), 4, cv2.LINE_AA)
+    segments = court_segments()
+    for name in ARCS:
+        cv2.polylines(image, [np.rint(segments[name]).astype(np.int32)], False,
+                      (35, 35, 35), 3 if name == "free_throw_arc" else 4, cv2.LINE_AA)
     for y in (96, 137, 170, 202):
         line((241, y), (249, y), 2)
         line((343, y), (351, y), 2)

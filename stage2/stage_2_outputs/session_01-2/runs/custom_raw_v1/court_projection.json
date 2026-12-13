@@ -1,0 +1,386 @@
+{
+  "schema_version": "1.0",
+  "session": "session_01-2",
+  "source_manifest_sha256": "6bd4dbc1a1f4ed30c02e4e70f3eb84959358d31eea3b2d251f2ccf97e47a6113",
+  "source_manifest_path": "../../../../../outputs/session_01-2/stage1_output/stage1_manifest.json",
+  "source_assets_path_base": "source_manifest_directory",
+  "source_video_sha256": "fcb5e7e95692a2905bf4c3a31a628a749665a94b4f2cb862b54cd4e068f5f24c",
+  "outcomes_path": "../../shot_outcomes.json",
+  "court_model": "custom_reference_half_court_v1",
+  "court_units": "relative_court_width",
+  "coordinate_fields": [
+    "court_x_relative",
+    "court_y_relative"
+  ],
+  "coordinate_origin": "baseline_center; x right, y into court",
+  "model_assumption": "Custom sketch proportions; actual court dimensions unverified",
+  "variant": "raw",
+  "calibration_status": "check_gate_passed",
+  "check_gate": {
+    "enforced": true,
+    "threshold_court_px": 30,
+    "passed": true
+  },
+  "source_coordinate_system": "original_pixels",
+  "distortion_model": null,
+  "annotation": {
+    "session": "session_01-2",
+    "source_image_size": [
+      1920,
+      1080
+    ],
+    "plane_size": [
+      1000,
+      1000
+    ],
+    "model": "custom_reference_half_court_v1",
+    "court_units": "relative_court_width",
+    "model_assumption": "Custom sketch proportions; actual court dimensions unverified",
+    "pairs": [
+      {
+        "role": "fit",
+        "landmark": "1",
+        "image": [
+          808.0,
+          429.3333333333333
+        ],
+        "plane": [
+          395,
+          100
+        ]
+      },
+      {
+        "role": "fit",
+        "landmark": "2",
+        "image": [
+          1098.6666666666667,
+          477.3333333333333
+        ],
+        "plane": [
+          605,
+          100
+        ]
+      },
+      {
+        "role": "fit",
+        "landmark": "3",
+        "image": [
+          296.0,
+          480.0
+        ],
+        "plane": [
+          395,
+          454
+        ]
+      },
+      {
+        "role": "fit",
+        "landmark": "4",
+        "image": [
+          602.6666666666666,
+          562.6666666666666
+        ],
+        "plane": [
+          605,
+          454
+        ]
+      },
+      {
+        "role": "check",
+        "landmark": "6",
+        "image": [
+          189.33333333333334,
+          552.0
+        ],
+        "plane": [
+          500,
+          559
+        ]
+      }
+    ]
+  },
+  "source_to_court_homography": [
+    [
+      -0.23482066973516863,
+      -5.669901291634027,
+      2186.491424883784
+    ],
+    [
+      0.6903846460549731,
+      -4.5518861799417545,
+      1285.680818842707
+    ],
+    [
+      0.00028677587134611214,
+      -0.0054488288408224995,
+      1.0
+    ]
+  ],
+  "check_landmarks": [
+    "6"
+  ],
+  "fit_coverage_image_fraction": 0.025673869490132752,
+  "fit_error_court_pixels": [
+    4.8968035367729676e-05,
+    5.29644839928972e-05,
+    8.038873388460929e-14,
+    3.4056891380314274e-05
+  ],
+  "held_out_error_court_pixels": [
+    6.051324452405139
+  ],
+  "shots": [
+    {
+      "session": "session_01-2",
+      "shot_id": 1,
+      "source_time_s": 1.9352666666666667,
+      "image_x": 130.4576530456543,
+      "image_y": 434.8014221191406,
+      "court_x_relative": -0.29739506927712284,
+      "court_y_relative": 0.3923379231323396,
+      "localization_status": "estimated",
+      "outside_fit_hull": true,
+      "outside_template_canvas": false,
+      "outside_half_court": null,
+      "calibration_status": "check_gate_passed",
+      "original_shot_id": 1,
+      "candidate_id": 1,
+      "release": {
+        "clip_frame_id": 63,
+        "clip_timestamp": 2.1021,
+        "source_frame_id": 63,
+        "source_timestamp": 2.1021
+      },
+      "keyframe": {
+        "clip_frame_id": 58,
+        "clip_timestamp": 1.935267,
+        "source_frame_id": 58,
+        "source_timestamp": 1.9352666666666667
+      },
+      "point_method": "ankle_x_bbox_y",
+      "source_assets": {
+        "clip_path": "shots/shot_001/clip.mp4",
+        "frames_path": "shots/shot_001/frames.json",
+        "keyframes_path": "shots/shot_001/keyframes.json",
+        "release_frame_path": "shots/shot_001/release_frame.png",
+        "shot_frame_path": "shots/shot_001/shot_frame.png"
+      }
+    },
+    {
+      "session": "session_01-2",
+      "shot_id": 2,
+      "source_time_s": 8.141466666666666,
+      "image_x": 333.72254943847656,
+      "image_y": 472.2871398925781,
+      "court_x_relative": -0.12719329180230557,
+      "court_y_relative": 0.3653921931121202,
+      "localization_status": "estimated",
+      "outside_fit_hull": true,
+      "outside_template_canvas": false,
+      "outside_half_court": null,
+      "calibration_status": "check_gate_passed",
+      "original_shot_id": 2,
+      "candidate_id": 2,
+      "release": {
+        "clip_frame_id": 58,
+        "clip_timestamp": 1.935267,
+        "source_frame_id": 251,
+        "source_timestamp": 8.375033333333333
+      },
+      "keyframe": {
+        "clip_frame_id": 51,
+        "clip_timestamp": 1.7017,
+        "source_frame_id": 244,
+        "source_timestamp": 8.141466666666666
+      },
+      "point_method": "ankle_x_bbox_y",
+      "source_assets": {
+        "clip_path": "shots/shot_002/clip.mp4",
+        "frames_path": "shots/shot_002/frames.json",
+        "keyframes_path": "shots/shot_002/keyframes.json",
+        "release_frame_path": "shots/shot_002/release_frame.png",
+        "shot_frame_path": "shots/shot_002/shot_frame.png"
+      }
+    },
+    {
+      "session": "session_01-2",
+      "shot_id": 3,
+      "source_time_s": 12.846166666666667,
+      "image_x": 908.3648223876953,
+      "image_y": 562.0448608398438,
+      "court_x_relative": 0.19272266069989175,
+      "court_y_relative": 0.28694424837898547,
+      "localization_status": "estimated",
+      "outside_fit_hull": true,
+      "outside_template_canvas": false,
+      "outside_half_court": null,
+      "calibration_status": "check_gate_passed",
+      "original_shot_id": 3,
+      "candidate_id": 3,
+      "release": {
+        "clip_frame_id": 63,
+        "clip_timestamp": 2.1021,
+        "source_frame_id": 397,
+        "source_timestamp": 13.246566666666666
+      },
+      "keyframe": {
+        "clip_frame_id": 51,
+        "clip_timestamp": 1.7017,
+        "source_frame_id": 385,
+        "source_timestamp": 12.846166666666667
+      },
+      "point_method": "ankle_x_bbox_y",
+      "source_assets": {
+        "clip_path": "shots/shot_003/clip.mp4",
+        "frames_path": "shots/shot_003/frames.json",
+        "keyframes_path": "shots/shot_003/keyframes.json",
+        "release_frame_path": "shots/shot_003/release_frame.png",
+        "shot_frame_path": "shots/shot_003/shot_frame.png"
+      }
+    },
+    {
+      "session": "session_01-2",
+      "shot_id": 4,
+      "source_time_s": 23.023,
+      "image_x": 73.14836883544922,
+      "image_y": 537.3270874023438,
+      "court_x_relative": -0.044364704656767916,
+      "court_y_relative": 0.5354958857907738,
+      "localization_status": "uncertain",
+      "outside_fit_hull": true,
+      "outside_template_canvas": false,
+      "outside_half_court": null,
+      "calibration_status": "check_gate_passed",
+      "original_shot_id": 4,
+      "candidate_id": 4,
+      "release": {
+        "clip_frame_id": 60,
+        "clip_timestamp": 2.002,
+        "source_frame_id": 690,
+        "source_timestamp": 23.023
+      },
+      "keyframe": {
+        "clip_frame_id": 60,
+        "clip_timestamp": 2.002,
+        "source_frame_id": 690,
+        "source_timestamp": 23.023
+      },
+      "point_method": "ankle_x_bbox_y",
+      "source_assets": {
+        "clip_path": "shots/shot_004/clip.mp4",
+        "frames_path": "shots/shot_004/frames.json",
+        "keyframes_path": "shots/shot_004/keyframes.json",
+        "release_frame_path": "shots/shot_004/release_frame.png",
+        "shot_frame_path": "shots/shot_004/shot_frame.png"
+      }
+    },
+    {
+      "session": "session_01-2",
+      "shot_id": 5,
+      "source_time_s": 36.26956666666667,
+      "image_x": 942.4578475952148,
+      "image_y": 490.137451171875,
+      "court_x_relative": 0.09017074250726738,
+      "court_y_relative": 0.12271926472669192,
+      "localization_status": "estimated",
+      "outside_fit_hull": false,
+      "outside_template_canvas": false,
+      "outside_half_court": null,
+      "calibration_status": "check_gate_passed",
+      "original_shot_id": 5,
+      "candidate_id": 5,
+      "release": {
+        "clip_frame_id": 61,
+        "clip_timestamp": 2.035367,
+        "source_frame_id": 1092,
+        "source_timestamp": 36.4364
+      },
+      "keyframe": {
+        "clip_frame_id": 56,
+        "clip_timestamp": 1.868533,
+        "source_frame_id": 1087,
+        "source_timestamp": 36.26956666666667
+      },
+      "point_method": "ankle_x_bbox_y",
+      "source_assets": {
+        "clip_path": "shots/shot_005/clip.mp4",
+        "frames_path": "shots/shot_005/frames.json",
+        "keyframes_path": "shots/shot_005/keyframes.json",
+        "release_frame_path": "shots/shot_005/release_frame.png",
+        "shot_frame_path": "shots/shot_005/shot_frame.png"
+      }
+    },
+    {
+      "session": "session_01-2",
+      "shot_id": 6,
+      "source_time_s": 43.209833333333336,
+      "image_x": 383.72893142700195,
+      "image_y": 478.1180419921875,
+      "court_x_relative": -0.09889189006788102,
+      "court_y_relative": 0.35390507500462176,
+      "localization_status": "estimated",
+      "outside_fit_hull": false,
+      "outside_template_canvas": false,
+      "outside_half_court": null,
+      "calibration_status": "check_gate_passed",
+      "original_shot_id": 6,
+      "candidate_id": 6,
+      "release": {
+        "clip_frame_id": 48,
+        "clip_timestamp": 1.6016,
+        "source_frame_id": 1307,
+        "source_timestamp": 43.61023333333333
+      },
+      "keyframe": {
+        "clip_frame_id": 36,
+        "clip_timestamp": 1.2012,
+        "source_frame_id": 1295,
+        "source_timestamp": 43.209833333333336
+      },
+      "point_method": "ankle_x_bbox_y",
+      "source_assets": {
+        "clip_path": "shots/shot_006/clip.mp4",
+        "frames_path": "shots/shot_006/frames.json",
+        "keyframes_path": "shots/shot_006/keyframes.json",
+        "release_frame_path": "shots/shot_006/release_frame.png",
+        "shot_frame_path": "shots/shot_006/shot_frame.png"
+      }
+    },
+    {
+      "session": "session_01-2",
+      "shot_id": 7,
+      "source_time_s": 51.017633333333336,
+      "image_x": 1344.5836334228516,
+      "image_y": 565.0763549804688,
+      "court_x_relative": 0.3191893570094606,
+      "court_y_relative": 0.12391925459877759,
+      "localization_status": "estimated",
+      "outside_fit_hull": true,
+      "outside_template_canvas": false,
+      "outside_half_court": null,
+      "calibration_status": "check_gate_passed",
+      "original_shot_id": 7,
+      "candidate_id": 7,
+      "release": {
+        "clip_frame_id": 73,
+        "clip_timestamp": 2.435767,
+        "source_frame_id": 1535,
+        "source_timestamp": 51.21783333333333
+      },
+      "keyframe": {
+        "clip_frame_id": 67,
+        "clip_timestamp": 2.235567,
+        "source_frame_id": 1529,
+        "source_timestamp": 51.017633333333336
+      },
+      "point_method": "ankle_x_bbox_y",
+      "source_assets": {
+        "clip_path": "shots/shot_007/clip.mp4",
+        "frames_path": "shots/shot_007/frames.json",
+        "keyframes_path": "shots/shot_007/keyframes.json",
+        "release_frame_path": "shots/shot_007/release_frame.png",
+        "shot_frame_path": "shots/shot_007/shot_frame.png"
+      }
+    }
+  ]
+}

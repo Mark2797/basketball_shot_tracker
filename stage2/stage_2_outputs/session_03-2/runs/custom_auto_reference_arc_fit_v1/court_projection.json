@@ -1,0 +1,2157 @@
+{
+  "schema_version": "1.0",
+  "session": "session_03-2",
+  "source_manifest_sha256": "81a740eb3ece29160fc25b8d6140927a70ac1df00a569f9469389bac3696fe7c",
+  "source_manifest_path": "../../../../../outputs/session_03-2/stage1_output/stage1_manifest.json",
+  "source_assets_path_base": "source_manifest_directory",
+  "source_video_sha256": "d7b42b9b7af3efeb9c2cf48c913ef1ed2512fde400fa46aeb565fbeb8987e055",
+  "outcomes_path": "../../shot_outcomes.json",
+  "court_model": "custom_reference_half_court_v1",
+  "court_units": "relative_court_width",
+  "coordinate_fields": [
+    "court_x_relative",
+    "court_y_relative"
+  ],
+  "coordinate_origin": "baseline_center; x right, y into court",
+  "model_assumption": "Custom sketch proportions; actual court dimensions unverified",
+  "variant": "raw",
+  "calibration_status": "automatic_arc_fit_sideline_check_passed",
+  "check_gate": {
+    "enforced": true,
+    "threshold_court_px": null,
+    "threshold_image_px": 15.0,
+    "passed": true
+  },
+  "source_coordinate_system": "original_pixels",
+  "distortion_model": null,
+  "annotation": {
+    "session": "session_03-2",
+    "model": "custom_reference_half_court_v1",
+    "plane_size": [
+      1000,
+      1000
+    ],
+    "source_image_size": [
+      1920,
+      1080
+    ],
+    "method": "reference_frame_straights_and_transferred_arc",
+    "observations": {
+      "baseline": {
+        "role": "fit",
+        "image": [
+          [
+            870.3095307595308,
+            444.01335346133277
+          ],
+          [
+            891.1547653797654,
+            448.29101460889365
+          ],
+          [
+            911.1547653797654,
+            451.42407166675116
+          ],
+          [
+            912.3095307595308,
+            450.59277328283355
+          ],
+          [
+            934.1547653797654,
+            455.0270872832873
+          ],
+          [
+            952.3095307595308,
+            456.8588873985486
+          ],
+          [
+            955.1547653797654,
+            458.3167971940377
+          ],
+          [
+            976.3095307595308,
+            460.6185558679776
+          ],
+          [
+            993.1547653797654,
+            464.26960560396697
+          ],
+          [
+            998.1547653797654,
+            465.05286986843134
+          ],
+          [
+            1019.1547653797654,
+            468.34257977918173
+          ],
+          [
+            1034.3095307595308,
+            469.7044213357644
+          ],
+          [
+            1039.3809384809383,
+            476.5720458739844
+          ],
+          [
+            1066.3095307595308,
+            474.7173126283364
+          ],
+          [
+            1075.1547653797654,
+            477.11513954118277
+          ],
+          [
+            1083.1547653797654,
+            478.3683623643258
+          ],
+          [
+            1099.3095307595308,
+            479.8868567738013
+          ],
+          [
+            1116.3095307595308,
+            482.5499552729802
+          ],
+          [
+            1132.1547653797654,
+            486.0443521560767
+          ],
+          [
+            1148.3095307595308,
+            487.5628465655522
+          ],
+          [
+            1157.1547653797654,
+            489.9606734783986
+          ],
+          [
+            1165.1547653797654,
+            491.2138963015416
+          ],
+          [
+            1181.3095307595308,
+            492.7323907110171
+          ],
+          [
+            1198.1547653797654,
+            496.3834404470065
+          ],
+          [
+            1269.3095307595308,
+            506.51784176559016
+          ],
+          [
+            1270.1547653797654,
+            507.6624458552935
+          ],
+          [
+            1291.1547653797654,
+            510.9521557660439
+          ],
+          [
+            1300.1547653797654,
+            512.3620314420798
+          ],
+          [
+            1312.1547653797654,
+            514.2418656767943
+          ],
+          [
+            1331.1547653797654,
+            517.2182698817589
+          ],
+          [
+            1333.3095307595308,
+            516.5436243507343
+          ],
+          [
+            1354.1547653797654,
+            520.8212854982951
+          ],
+          [
+            1361.1547653797654,
+            521.9178554685452
+          ],
+          [
+            1376.1547653797654,
+            524.2676482619383
+          ],
+          [
+            1392.3095307595308,
+            525.7861426714139
+          ],
+          [
+            1397.3095307595308,
+            526.5694069358783
+          ],
+          [
+            1418.1547653797654,
+            530.8470680834391
+          ],
+          [
+            1423.3095307595308,
+            530.6423811110931
+          ],
+          [
+            1439.1547653797654,
+            534.1367779941895
+          ],
+          [
+            1454.1547653797654,
+            536.4865707875827
+          ],
+          [
+            1456.1547653797654,
+            536.7998764933684
+          ],
+          [
+            1464.1547653797654,
+            538.0530993165114
+          ],
+          [
+            1472.1547653797654,
+            539.3063221396544
+          ],
+          [
+            1480.3095307595308,
+            539.571593725987
+          ],
+          [
+            1485.1547653797654,
+            541.3428092272618
+          ],
+          [
+            1488.1547653797654,
+            541.8127677859404
+          ],
+          [
+            1496.1547653797654,
+            543.0659906090834
+          ],
+          [
+            1504.1547653797654,
+            544.3192134322264
+          ],
+          [
+            1512.1547653797654,
+            545.5724362553694
+          ],
+          [
+            1516.1547653797654,
+            546.1990476669409
+          ],
+          [
+            1520.1547653797654,
+            546.8256590785124
+          ],
+          [
+            1545.1547653797654,
+            550.7419804008343
+          ],
+          [
+            1556.0,
+            553.4531130194664
+          ],
+          [
+            1572.1547653797654,
+            554.971607428942
+          ],
+          [
+            1578.1547653797654,
+            555.9115245462992
+          ],
+          [
+            1599.1547653797654,
+            559.2012344570496
+          ],
+          [
+            1600.0,
+            560.3458385467529
+          ],
+          [
+            1623.1547653797654,
+            562.9609029264786
+          ],
+          [
+            1626.0,
+            564.4188127219677
+          ],
+          [
+            1645.0,
+            567.3952169269323
+          ],
+          [
+            1653.1547653797654,
+            567.6604885132649
+          ],
+          [
+            1667.1547653797654,
+            569.8536284537652
+          ],
+          [
+            1680.1547653797654,
+            571.8901155413726
+          ],
+          [
+            1689.0,
+            574.2879424542189
+          ],
+          [
+            1707.0,
+            577.1076938062906
+          ],
+          [
+            1712.1547653797654,
+            576.9030068339446
+          ],
+          [
+            1734.0,
+            581.3373208343983
+          ],
+          [
+            1761.1547653797654,
+            584.5789966256955
+          ]
+        ]
+      },
+      "left_lane": {
+        "role": "fit",
+        "image": [
+          [
+            265.11065228656946,
+            482.06541805368795
+          ],
+          [
+            286.55739085372215,
+            474.6467305113024
+          ],
+          [
+            309.2213045731389,
+            478.1604942312267
+          ],
+          [
+            310.11065228656946,
+            477.05529904765024
+          ],
+          [
+            318.2213045731389,
+            477.1584704300192
+          ],
+          [
+            328.2213045731389,
+            476.0451106508997
+          ],
+          [
+            333.2213045731389,
+            475.48843076133994
+          ],
+          [
+            338.11065228656946,
+            473.93789166611566
+          ],
+          [
+            347.11065228656946,
+            472.9358678649081
+          ],
+          [
+            355.2213045731389,
+            473.03903924727706
+          ],
+          [
+            357.11065228656946,
+            471.8225080857886
+          ],
+          [
+            367.11065228656946,
+            470.70914830666914
+          ],
+          [
+            377.11065228656946,
+            469.59578852754964
+          ],
+          [
+            378.2213045731389,
+            470.47831175530223
+          ],
+          [
+            386.11065228656946,
+            468.5937647263421
+          ],
+          [
+            400.0,
+            466.0412018299103
+          ],
+          [
+            423.2213045731389,
+            465.4681927492645
+          ],
+          [
+            445.2213045731389,
+            463.01880123520164
+          ],
+          [
+            627.2213045731389,
+            442.7556532552269
+          ],
+          [
+            634.2213045731389,
+            441.97630140984324
+          ],
+          [
+            641.2213045731389,
+            441.1969495644596
+          ],
+          [
+            648.2213045731389,
+            440.41759771907596
+          ],
+          [
+            655.2213045731389,
+            439.6382458736923
+          ],
+          [
+            661.2213045731389,
+            438.9702300062206
+          ],
+          [
+            669.2213045731389,
+            438.079542182925
+          ],
+          [
+            675.2213045731389,
+            437.41152631545333
+          ],
+          [
+            682.2213045731389,
+            436.6321744700697
+          ],
+          [
+            689.2213045731389,
+            435.85282262468604
+          ],
+          [
+            696.2213045731389,
+            435.0734707793024
+          ],
+          [
+            703.2213045731389,
+            434.29411893391875
+          ],
+          [
+            710.1106522865695,
+            432.5209078828706
+          ],
+          [
+            717.2213045731389,
+            432.73541524315146
+          ],
+          [
+            724.2213045731389,
+            431.9560633977678
+          ],
+          [
+            731.2213045731389,
+            431.1767115523842
+          ],
+          [
+            738.2213045731389,
+            430.39735970700053
+          ],
+          [
+            744.5573908537222,
+            423.6548526276297
+          ]
+        ]
+      },
+      "right_lane": {
+        "role": "fit",
+        "image": [
+          [
+            560.1809002875958,
+            564.0641674656778
+          ],
+          [
+            566.1809002875958,
+            562.9605577249437
+          ],
+          [
+            571.1809002875958,
+            562.0408829409986
+          ],
+          [
+            572.1809002875958,
+            561.8569479842096
+          ],
+          [
+            579.1809002875958,
+            560.5694032866865
+          ],
+          [
+            585.3618005751918,
+            560.449294946414
+          ],
+          [
+            591.3618005751918,
+            559.34568520568
+          ],
+          [
+            592.3618005751918,
+            559.1617502488909
+          ],
+          [
+            598.3618005751918,
+            558.0581405081568
+          ],
+          [
+            604.3618005751918,
+            556.9545307674227
+          ],
+          [
+            610.3618005751918,
+            555.8509210266886
+          ],
+          [
+            613.3618005751918,
+            555.2991161563216
+          ],
+          [
+            633.1809002875958,
+            550.6369156200795
+          ],
+          [
+            634.3618005751918,
+            551.4364820637522
+          ],
+          [
+            648.3618005751918,
+            548.861392668706
+          ],
+          [
+            654.1809002875958,
+            546.7742815275102
+          ],
+          [
+            663.3618005751918,
+            546.1023683168708
+          ],
+          [
+            675.3618005751918,
+            543.8951488354026
+          ],
+          [
+            678.3618005751918,
+            543.3433439650355
+          ],
+          [
+            693.1809002875958,
+            539.6008182127385
+          ],
+          [
+            696.3618005751918,
+            540.0325147428332
+          ],
+          [
+            708.1809002875958,
+            536.8417938609033
+          ],
+          [
+            717.3618005751918,
+            536.1698806502638
+          ],
+          [
+            723.7236011503834,
+            537.0332737104532
+          ],
+          [
+            738.3618005751918,
+            532.3072465576945
+          ],
+          [
+            753.1809002875958,
+            528.5647208053975
+          ],
+          [
+            925.3618005751918,
+            497.91140963814837
+          ],
+          [
+            941.3618005751918,
+            494.9684503295241
+          ],
+          [
+            956.3618005751918,
+            492.20942597768885
+          ],
+          [
+            972.3618005751918,
+            489.2664666690646
+          ],
+          [
+            986.3618005751918,
+            486.69137727401835
+          ],
+          [
+            988.3618005751918,
+            486.3235073604403
+          ],
+          [
+            993.3618005751918,
+            485.40383257649523
+          ],
+          [
+            1000.3618005751918,
+            484.1162878789721
+          ],
+          [
+            1003.3618005751918,
+            483.56448300860507
+          ],
+          [
+            1007.3618005751918,
+            482.828743181449
+          ],
+          [
+            1014.3618005751918,
+            481.5411984839259
+          ],
+          [
+            1019.3618005751918,
+            480.6215236999808
+          ],
+          [
+            1021.3618005751918,
+            480.25365378640277
+          ],
+          [
+            1027.3618005751916,
+            479.15004404566866
+          ],
+          [
+            1034.3618005751916,
+            477.86249934814555
+          ],
+          [
+            1035.3618005751916,
+            477.67856439135653
+          ],
+          [
+            1041.3618005751916,
+            476.57495465062243
+          ],
+          [
+            1050.3618005751916,
+            474.9195400395213
+          ]
+        ]
+      },
+      "free_throw_line": {
+        "role": "fit",
+        "image": [
+          [
+            254.24766092657683,
+            485.75133626394717
+          ],
+          [
+            263.0,
+            489.0208030641079
+          ],
+          [
+            280.0,
+            493.3664186000824
+          ],
+          [
+            299.0,
+            498.22328302264214
+          ],
+          [
+            306.2476609265768,
+            499.0438073151633
+          ],
+          [
+            332.2476609265768,
+            505.69004284077135
+          ],
+          [
+            336.2476609265768,
+            506.7125406139418
+          ],
+          [
+            358.0,
+            513.3051251769066
+          ],
+          [
+            372.2476609265768,
+            515.9150205724761
+          ],
+          [
+            384.2476609265768,
+            518.9825138919875
+          ],
+          [
+            409.2476609265768,
+            525.373124974303
+          ],
+          [
+            410.49532185315365,
+            524.6599026070684
+          ],
+          [
+            436.2476609265768,
+            532.2749849432037
+          ],
+          [
+            445.49532185315365,
+            533.60675812231
+          ],
+          [
+            462.2476609265768,
+            538.9212204688117
+          ],
+          [
+            479.2476609265768,
+            543.2668360047862
+          ],
+          [
+            482.2476609265768,
+            544.0337093346641
+          ],
+          [
+            485.49532185315365,
+            543.8317358540147
+          ],
+          [
+            492.49532185315365,
+            545.621106957063
+          ],
+          [
+            498.2476609265768,
+            548.123700427346
+          ],
+          [
+            505.49532185315365,
+            548.9442247198671
+          ],
+          [
+            511.2476609265768,
+            551.44681819015
+          ],
+          [
+            517.2476609265768,
+            552.9805648499057
+          ],
+          [
+            518.2476609265768,
+            553.2361892931983
+          ],
+          [
+            524.4953218531537,
+            553.8010891424268
+          ],
+          [
+            530.2476609265768,
+            556.3036826127097
+          ],
+          [
+            554.7523390734232,
+            564.6319873160794
+          ]
+        ]
+      },
+      "outer_arc": {
+        "role": "fit",
+        "image": [
+          [
+            173,
+            566
+          ],
+          [
+            191,
+            570
+          ],
+          [
+            209,
+            574
+          ],
+          [
+            227,
+            578
+          ],
+          [
+            246,
+            582
+          ],
+          [
+            264,
+            586
+          ],
+          [
+            282,
+            589
+          ],
+          [
+            300,
+            593
+          ],
+          [
+            318,
+            596
+          ],
+          [
+            336,
+            599
+          ],
+          [
+            355,
+            602
+          ],
+          [
+            373,
+            605
+          ],
+          [
+            391,
+            607
+          ],
+          [
+            409,
+            609
+          ],
+          [
+            427,
+            611
+          ],
+          [
+            445,
+            613
+          ],
+          [
+            464,
+            616
+          ],
+          [
+            482,
+            618
+          ],
+          [
+            500,
+            620
+          ],
+          [
+            518,
+            622
+          ],
+          [
+            536,
+            624
+          ],
+          [
+            554,
+            625
+          ],
+          [
+            573,
+            627
+          ],
+          [
+            591,
+            628
+          ],
+          [
+            609,
+            629
+          ],
+          [
+            627,
+            630
+          ],
+          [
+            645,
+            631
+          ],
+          [
+            664,
+            632
+          ],
+          [
+            682,
+            633
+          ],
+          [
+            700,
+            634
+          ],
+          [
+            718,
+            635
+          ],
+          [
+            736,
+            636
+          ],
+          [
+            754,
+            637
+          ],
+          [
+            773,
+            638
+          ],
+          [
+            791,
+            638
+          ],
+          [
+            809,
+            639
+          ],
+          [
+            827,
+            639
+          ],
+          [
+            845,
+            639
+          ],
+          [
+            863,
+            639
+          ],
+          [
+            882,
+            639
+          ],
+          [
+            900,
+            639
+          ],
+          [
+            918,
+            639
+          ],
+          [
+            936,
+            639
+          ],
+          [
+            954,
+            639
+          ],
+          [
+            973,
+            639
+          ],
+          [
+            991,
+            638
+          ],
+          [
+            1009,
+            638
+          ],
+          [
+            1027,
+            638
+          ],
+          [
+            1045,
+            637
+          ],
+          [
+            1063,
+            636
+          ],
+          [
+            1082,
+            635
+          ],
+          [
+            1100,
+            634
+          ],
+          [
+            1118,
+            633
+          ],
+          [
+            1354,
+            606
+          ],
+          [
+            1372,
+            603
+          ],
+          [
+            1391,
+            598
+          ],
+          [
+            1409,
+            594
+          ],
+          [
+            1427,
+            589
+          ]
+        ]
+      },
+      "right_sideline": {
+        "role": "check",
+        "image": [
+          [
+            1691,
+            645
+          ],
+          [
+            1675,
+            655
+          ],
+          [
+            1661,
+            664
+          ],
+          [
+            1645,
+            674
+          ],
+          [
+            1629,
+            684
+          ],
+          [
+            1614,
+            694
+          ],
+          [
+            1598,
+            704
+          ],
+          [
+            1582,
+            714
+          ],
+          [
+            1566,
+            724
+          ],
+          [
+            1551,
+            733
+          ],
+          [
+            1534,
+            743
+          ],
+          [
+            1518,
+            753
+          ],
+          [
+            1502,
+            763
+          ],
+          [
+            1486,
+            773
+          ],
+          [
+            1470,
+            783
+          ],
+          [
+            1454,
+            793
+          ],
+          [
+            1440,
+            802
+          ],
+          [
+            1425,
+            812
+          ],
+          [
+            1409,
+            822
+          ],
+          [
+            1392,
+            832
+          ],
+          [
+            1376,
+            842
+          ],
+          [
+            1361,
+            852
+          ],
+          [
+            1350,
+            861
+          ],
+          [
+            1127,
+            999
+          ],
+          [
+            1111,
+            1009
+          ],
+          [
+            1096,
+            1019
+          ],
+          [
+            1080,
+            1029
+          ],
+          [
+            1065,
+            1039
+          ],
+          [
+            1049,
+            1049
+          ]
+        ]
+      }
+    }
+  },
+  "source_to_court_homography": [
+    [
+      -0.00011049657025898963,
+      -0.0022079782180073437,
+      0.8479192962751689
+    ],
+    [
+      0.0002627660554893619,
+      -0.0018148487437966816,
+      0.5301174382416881
+    ],
+    [
+      1.0505485318265588e-07,
+      -2.0613210234999085e-06,
+      0.0003443439650176009
+    ]
+  ],
+  "check_landmarks": [],
+  "fit_coverage_image_fraction": 0.09775338116284493,
+  "fit_error_court_pixels": [],
+  "held_out_error_court_pixels": [],
+  "shots": [
+    {
+      "session": "session_03-2",
+      "shot_id": 1,
+      "source_time_s": 3.5035,
+      "image_x": 779.3611869812012,
+      "image_y": 556.8995971679688,
+      "court_x_relative": 0.16465858379978954,
+      "court_y_relative": 0.3134578397395807,
+      "localization_status": "uncertain",
+      "outside_fit_hull": false,
+      "outside_template_canvas": false,
+      "outside_half_court": null,
+      "calibration_status": "automatic_arc_fit_sideline_check_passed",
+      "outside_validation_hull": false,
+      "original_shot_id": 1,
+      "candidate_id": 1,
+      "release": {
+        "clip_frame_id": 58,
+        "clip_timestamp": 1.935267,
+        "source_frame_id": 105,
+        "source_timestamp": 3.5035
+      },
+      "keyframe": {
+        "clip_frame_id": 58,
+        "clip_timestamp": 1.935267,
+        "source_frame_id": 105,
+        "source_timestamp": 3.5035
+      },
+      "point_method": "ankle_x_bbox_y",
+      "source_assets": {
+        "clip_path": "shots/shot_001/clip.mp4",
+        "frames_path": "shots/shot_001/frames.json",
+        "keyframes_path": "shots/shot_001/keyframes.json",
+        "release_frame_path": "shots/shot_001/release_frame.png",
+        "shot_frame_path": "shots/shot_001/shot_frame.png"
+      }
+    },
+    {
+      "session": "session_03-2",
+      "shot_id": 2,
+      "source_time_s": 10.844166666666666,
+      "image_x": 471.3060760498047,
+      "image_y": 458.4639892578125,
+      "court_x_relative": -0.11924892028408951,
+      "court_y_relative": 0.24787761012100468,
+      "localization_status": "uncertain",
+      "outside_fit_hull": false,
+      "outside_template_canvas": false,
+      "outside_half_court": null,
+      "calibration_status": "automatic_arc_fit_sideline_check_passed",
+      "outside_validation_hull": false,
+      "original_shot_id": 2,
+      "candidate_id": 2,
+      "release": {
+        "clip_frame_id": 64,
+        "clip_timestamp": 2.135467,
+        "source_frame_id": 325,
+        "source_timestamp": 10.844166666666666
+      },
+      "keyframe": {
+        "clip_frame_id": 64,
+        "clip_timestamp": 2.135467,
+        "source_frame_id": 325,
+        "source_timestamp": 10.844166666666666
+      },
+      "point_method": "ankle_x_bbox_y",
+      "source_assets": {
+        "clip_path": "shots/shot_002/clip.mp4",
+        "frames_path": "shots/shot_002/frames.json",
+        "keyframes_path": "shots/shot_002/keyframes.json",
+        "release_frame_path": "shots/shot_002/release_frame.png",
+        "shot_frame_path": "shots/shot_002/shot_frame.png"
+      }
+    },
+    {
+      "session": "session_03-2",
+      "shot_id": 3,
+      "source_time_s": 16.5165,
+      "image_x": 838.3430671691895,
+      "image_y": 539.6600952148438,
+      "court_x_relative": 0.15731139318773735,
+      "court_y_relative": 0.26306700810629885,
+      "localization_status": "estimated",
+      "outside_fit_hull": false,
+      "outside_template_canvas": false,
+      "outside_half_court": null,
+      "calibration_status": "automatic_arc_fit_sideline_check_passed",
+      "outside_validation_hull": false,
+      "original_shot_id": 3,
+      "candidate_id": 3,
+      "release": {
+        "clip_frame_id": 62,
+        "clip_timestamp": 2.068733,
+        "source_frame_id": 503,
+        "source_timestamp": 16.783433333333335
+      },
+      "keyframe": {
+        "clip_frame_id": 54,
+        "clip_timestamp": 1.8018,
+        "source_frame_id": 495,
+        "source_timestamp": 16.5165
+      },
+      "point_method": "ankle_x_bbox_y",
+      "source_assets": {
+        "clip_path": "shots/shot_003/clip.mp4",
+        "frames_path": "shots/shot_003/frames.json",
+        "keyframes_path": "shots/shot_003/keyframes.json",
+        "release_frame_path": "shots/shot_003/release_frame.png",
+        "shot_frame_path": "shots/shot_003/shot_frame.png"
+      }
+    },
+    {
+      "session": "session_03-2",
+      "shot_id": 4,
+      "source_time_s": 22.355666666666668,
+      "image_x": 442.9307632446289,
+      "image_y": 460.2452087402344,
+      "court_x_relative": -0.12286369234287248,
+      "court_y_relative": 0.264886389586359,
+      "localization_status": "estimated",
+      "outside_fit_hull": false,
+      "outside_template_canvas": false,
+      "outside_half_court": null,
+      "calibration_status": "automatic_arc_fit_sideline_check_passed",
+      "outside_validation_hull": false,
+      "original_shot_id": 4,
+      "candidate_id": 4,
+      "release": {
+        "clip_frame_id": 51,
+        "clip_timestamp": 1.7017,
+        "source_frame_id": 678,
+        "source_timestamp": 22.6226
+      },
+      "keyframe": {
+        "clip_frame_id": 43,
+        "clip_timestamp": 1.434767,
+        "source_frame_id": 670,
+        "source_timestamp": 22.355666666666668
+      },
+      "point_method": "ankle_x_bbox_y",
+      "source_assets": {
+        "clip_path": "shots/shot_004/clip.mp4",
+        "frames_path": "shots/shot_004/frames.json",
+        "keyframes_path": "shots/shot_004/keyframes.json",
+        "release_frame_path": "shots/shot_004/release_frame.png",
+        "shot_frame_path": "shots/shot_004/shot_frame.png"
+      }
+    },
+    {
+      "session": "session_03-2",
+      "shot_id": 5,
+      "source_time_s": 27.660966666666667,
+      "image_x": 733.1747894287109,
+      "image_y": 559.3825073242188,
+      "court_x_relative": 0.1554200824478317,
+      "court_y_relative": 0.3329445884043861,
+      "localization_status": "uncertain",
+      "outside_fit_hull": false,
+      "outside_template_canvas": false,
+      "outside_half_court": null,
+      "calibration_status": "automatic_arc_fit_sideline_check_passed",
+      "outside_validation_hull": false,
+      "original_shot_id": 5,
+      "candidate_id": 5,
+      "release": {
+        "clip_frame_id": 58,
+        "clip_timestamp": 1.935267,
+        "source_frame_id": 829,
+        "source_timestamp": 27.660966666666667
+      },
+      "keyframe": {
+        "clip_frame_id": 58,
+        "clip_timestamp": 1.935267,
+        "source_frame_id": 829,
+        "source_timestamp": 27.660966666666667
+      },
+      "point_method": "ankle_x_bbox_y",
+      "source_assets": {
+        "clip_path": "shots/shot_005/clip.mp4",
+        "frames_path": "shots/shot_005/frames.json",
+        "keyframes_path": "shots/shot_005/keyframes.json",
+        "release_frame_path": "shots/shot_005/release_frame.png",
+        "shot_frame_path": "shots/shot_005/shot_frame.png"
+      }
+    },
+    {
+      "session": "session_03-2",
+      "shot_id": 6,
+      "source_time_s": 32.79943333333333,
+      "image_x": 366.34518814086914,
+      "image_y": 469.2388000488281,
+      "court_x_relative": -0.1208813793915348,
+      "court_y_relative": 0.3170747655164259,
+      "localization_status": "estimated",
+      "outside_fit_hull": false,
+      "outside_template_canvas": false,
+      "outside_half_court": null,
+      "calibration_status": "automatic_arc_fit_sideline_check_passed",
+      "outside_validation_hull": false,
+      "original_shot_id": 6,
+      "candidate_id": 6,
+      "release": {
+        "clip_frame_id": 35,
+        "clip_timestamp": 1.167833,
+        "source_frame_id": 991,
+        "source_timestamp": 33.06636666666667
+      },
+      "keyframe": {
+        "clip_frame_id": 27,
+        "clip_timestamp": 0.9009,
+        "source_frame_id": 983,
+        "source_timestamp": 32.79943333333333
+      },
+      "point_method": "ankle_x_bbox_y",
+      "source_assets": {
+        "clip_path": "shots/shot_006/clip.mp4",
+        "frames_path": "shots/shot_006/frames.json",
+        "keyframes_path": "shots/shot_006/keyframes.json",
+        "release_frame_path": "shots/shot_006/release_frame.png",
+        "shot_frame_path": "shots/shot_006/shot_frame.png"
+      }
+    },
+    {
+      "session": "session_03-2",
+      "shot_id": 7,
+      "source_time_s": 43.61023333333333,
+      "image_x": 648.9386024475098,
+      "image_y": 577.0470581054688,
+      "court_x_relative": 0.15646853313772024,
+      "court_y_relative": 0.38457600388672225,
+      "localization_status": "estimated",
+      "outside_fit_hull": false,
+      "outside_template_canvas": false,
+      "outside_half_court": null,
+      "calibration_status": "automatic_arc_fit_sideline_check_passed",
+      "outside_validation_hull": false,
+      "original_shot_id": 7,
+      "candidate_id": 7,
+      "release": {
+        "clip_frame_id": 41,
+        "clip_timestamp": 1.368033,
+        "source_frame_id": 1313,
+        "source_timestamp": 43.810433333333336
+      },
+      "keyframe": {
+        "clip_frame_id": 35,
+        "clip_timestamp": 1.167833,
+        "source_frame_id": 1307,
+        "source_timestamp": 43.61023333333333
+      },
+      "point_method": "ankle_x_bbox_y",
+      "source_assets": {
+        "clip_path": "shots/shot_007/clip.mp4",
+        "frames_path": "shots/shot_007/frames.json",
+        "keyframes_path": "shots/shot_007/keyframes.json",
+        "release_frame_path": "shots/shot_007/release_frame.png",
+        "shot_frame_path": "shots/shot_007/shot_frame.png"
+      }
+    },
+    {
+      "session": "session_03-2",
+      "shot_id": 8,
+      "source_time_s": 55.2552,
+      "image_x": 244.74090194702148,
+      "image_y": 482.55615234375,
+      "court_x_relative": -0.12047100651448274,
+      "court_y_relative": 0.3893296819585755,
+      "localization_status": "estimated",
+      "outside_fit_hull": true,
+      "outside_template_canvas": false,
+      "outside_half_court": null,
+      "calibration_status": "automatic_arc_fit_sideline_check_passed",
+      "outside_validation_hull": true,
+      "original_shot_id": 8,
+      "candidate_id": 8,
+      "release": {
+        "clip_frame_id": 62,
+        "clip_timestamp": 2.068733,
+        "source_frame_id": 1662,
+        "source_timestamp": 55.4554
+      },
+      "keyframe": {
+        "clip_frame_id": 56,
+        "clip_timestamp": 1.868533,
+        "source_frame_id": 1656,
+        "source_timestamp": 55.2552
+      },
+      "point_method": "ankle_x_bbox_y",
+      "source_assets": {
+        "clip_path": "shots/shot_008/clip.mp4",
+        "frames_path": "shots/shot_008/frames.json",
+        "keyframes_path": "shots/shot_008/keyframes.json",
+        "release_frame_path": "shots/shot_008/release_frame.png",
+        "shot_frame_path": "shots/shot_008/shot_frame.png"
+      }
+    },
+    {
+      "session": "session_03-2",
+      "shot_id": 9,
+      "source_time_s": 64.4644,
+      "image_x": 573.3595848083496,
+      "image_y": 579.8735961914062,
+      "court_x_relative": 0.14110706672786605,
+      "court_y_relative": 0.4110606447594499,
+      "localization_status": "estimated",
+      "outside_fit_hull": false,
+      "outside_template_canvas": false,
+      "outside_half_court": null,
+      "calibration_status": "automatic_arc_fit_sideline_check_passed",
+      "outside_validation_hull": false,
+      "original_shot_id": 9,
+      "candidate_id": 9,
+      "release": {
+        "clip_frame_id": 57,
+        "clip_timestamp": 1.9019,
+        "source_frame_id": 1937,
+        "source_timestamp": 64.63123333333333
+      },
+      "keyframe": {
+        "clip_frame_id": 52,
+        "clip_timestamp": 1.735067,
+        "source_frame_id": 1932,
+        "source_timestamp": 64.4644
+      },
+      "point_method": "ankle_x_bbox_y",
+      "source_assets": {
+        "clip_path": "shots/shot_009/clip.mp4",
+        "frames_path": "shots/shot_009/frames.json",
+        "keyframes_path": "shots/shot_009/keyframes.json",
+        "release_frame_path": "shots/shot_009/release_frame.png",
+        "shot_frame_path": "shots/shot_009/shot_frame.png"
+      }
+    },
+    {
+      "session": "session_03-2",
+      "shot_id": 10,
+      "source_time_s": 78.44503333333333,
+      "image_x": 288.80784606933594,
+      "image_y": 448.6033020019531,
+      "court_x_relative": -0.2030514498633029,
+      "court_y_relative": 0.3093518224999397,
+      "localization_status": "estimated",
+      "outside_fit_hull": true,
+      "outside_template_canvas": false,
+      "outside_half_court": null,
+      "calibration_status": "automatic_arc_fit_sideline_check_passed",
+      "outside_validation_hull": true,
+      "original_shot_id": 10,
+      "candidate_id": 10,
+      "release": {
+        "clip_frame_id": 43,
+        "clip_timestamp": 1.434767,
+        "source_frame_id": 2357,
+        "source_timestamp": 78.64523333333334
+      },
+      "keyframe": {
+        "clip_frame_id": 37,
+        "clip_timestamp": 1.234567,
+        "source_frame_id": 2351,
+        "source_timestamp": 78.44503333333333
+      },
+      "point_method": "ankle_x_bbox_y",
+      "source_assets": {
+        "clip_path": "shots/shot_010/clip.mp4",
+        "frames_path": "shots/shot_010/frames.json",
+        "keyframes_path": "shots/shot_010/keyframes.json",
+        "release_frame_path": "shots/shot_010/release_frame.png",
+        "shot_frame_path": "shots/shot_010/shot_frame.png"
+      }
+    }
+  ],
+  "held_out_line_validation": {
+    "session": "session_03-2",
+    "court_model": "custom_reference_half_court_v1",
+    "status": "passed",
+    "method": "reference_frame_straights_and_transferred_arc",
+    "export_calibration_status": "automatic_arc_fit_sideline_check_passed",
+    "threshold_image_px": 15.0,
+    "checks": {
+      "right_sideline": {
+        "reference_sessions": [
+          "session_01-2",
+          "session_02-2"
+        ],
+        "scored": 26,
+        "detected": 29,
+        "template_interval": [
+          289.99397821097494,
+          635.6949156000444
+        ],
+        "threshold_image_px": 15.0,
+        "passed": true,
+        "before_p90_px": 40.49572952342129,
+        "points_image": [
+          [
+            1645,
+            674
+          ],
+          [
+            1629,
+            684
+          ],
+          [
+            1614,
+            694
+          ],
+          [
+            1598,
+            704
+          ],
+          [
+            1582,
+            714
+          ],
+          [
+            1566,
+            724
+          ],
+          [
+            1551,
+            733
+          ],
+          [
+            1534,
+            743
+          ],
+          [
+            1518,
+            753
+          ],
+          [
+            1502,
+            763
+          ],
+          [
+            1486,
+            773
+          ],
+          [
+            1470,
+            783
+          ],
+          [
+            1454,
+            793
+          ],
+          [
+            1440,
+            802
+          ],
+          [
+            1425,
+            812
+          ],
+          [
+            1409,
+            822
+          ],
+          [
+            1392,
+            832
+          ],
+          [
+            1376,
+            842
+          ],
+          [
+            1361,
+            852
+          ],
+          [
+            1350,
+            861
+          ],
+          [
+            1127,
+            999
+          ],
+          [
+            1111,
+            1009
+          ],
+          [
+            1096,
+            1019
+          ],
+          [
+            1080,
+            1029
+          ],
+          [
+            1065,
+            1039
+          ],
+          [
+            1049,
+            1049
+          ]
+        ],
+        "reference_line_court": [
+          [
+            941.0192476650927,
+            289.99397821097494
+          ],
+          [
+            926.4380874790031,
+            635.6949156000444
+          ]
+        ],
+        "transferred_p90_px": 6.430711583689765,
+        "delta_p90_px": -34.065017939731526
+      }
+    },
+    "straight_only_h": [
+      [
+        -0.00011300118161355748,
+        -0.002204285399686953,
+        0.8506397458656605
+      ],
+      [
+        0.00025996839120806373,
+        -0.001798326252700946,
+        0.5257411080830123
+      ],
+      [
+        9.689252767042697e-08,
+        -2.0901018579620032e-06,
+        0.00036988728939999497
+      ]
+    ],
+    "straight_plus_arc_h": [
+      [
+        -0.00011049657025898963,
+        -0.0022079782180073437,
+        0.8479192962751689
+      ],
+      [
+        0.0002627660554893619,
+        -0.0018148487437966816,
+        0.5301174382416881
+      ],
+      [
+        1.0505485318265588e-07,
+        -2.0613210234999085e-06,
+        0.0003443439650176009
+      ]
+    ],
+    "straight_markings_after": {
+      "baseline": {
+        "role": "fit",
+        "samples": 68,
+        "median_px": 0.38287126337552,
+        "p90_px": 1.2934252304509715,
+        "max_px": 5.398948024833097,
+        "errors_px": [
+          0.5748980102296456,
+          0.42187119887653246,
+          0.41879428088828746,
+          0.5813595380049704,
+          0.41525582520180493,
+          0.5875133739814516,
+          0.41202506131414857,
+          0.5912056755673456,
+          0.40617891713647775,
+          0.4054096876394174,
+          0.4021789237517646,
+          0.6001287377332577,
+          5.398948024833097,
+          0.6050518065144568,
+          0.39356355338467164,
+          0.39233278618937023,
+          0.6101287211950496,
+          0.6127441014850534,
+          0.3847943371181709,
+          0.6176671702662488,
+          0.38094818963286914,
+          0.3797174224375641,
+          0.6227440849468733,
+          0.3746405077569573,
+          0.6362825240951616,
+          0.3635636029992719,
+          0.3603328391116331,
+          0.35894822601690973,
+          0.35710207522396625,
+          0.3541790031351431,
+          0.6461286616574577,
+          0.3506405474486534,
+          0.3495636261527457,
+          0.3472559376615787,
+          0.6552055697227813,
+          0.6559747992198557,
+          0.3407944098862626,
+          0.6599747926045865,
+          0.3375636459985781,
+          0.3352559575074287,
+          0.3349482657085778,
+          0.33371749851330795,
+          0.33248673131800294,
+          0.6687440088710978,
+          0.3304867346256411,
+          0.33002519692739285,
+          0.3287944297320878,
+          0.327563662536818,
+          0.32633289534151294,
+          0.3257175117438816,
+          0.3251021281462079,
+          0.32125598066090255,
+          1.3195636487611382,
+          0.31710214137678155,
+          0.31617906598027123,
+          0.3129483020926324,
+          1.3127944291869746,
+          0.3092560005067525,
+          1.308794435802279,
+          1.3058713637134631,
+          0.30464062352435517,
+          0.3024867809326031,
+          0.3004867842402342,
+          1.2991021441392785,
+          1.2963329179498806,
+          0.29556371545902116,
+          1.2921790786657246,
+          0.2880252663878359
+        ]
+      },
+      "left_lane": {
+        "role": "fit",
+        "samples": 36,
+        "median_px": 0.19754668892320792,
+        "p90_px": 0.9566516234032612,
+        "max_px": 5.992483957272135,
+        "errors_px": [
+          0.06333710285701072,
+          4.985043412651729,
+          0.9665500567019306,
+          0.03564723012970788,
+          0.9467531901045917,
+          0.9247566716631002,
+          0.9137584124423505,
+          0.09723748176588706,
+          0.11703434836323216,
+          0.8653660718710603,
+          0.13903086680473076,
+          0.1610273852462232,
+          0.18302390368771565,
+          0.8147740794556326,
+          0.20282077028505546,
+          1.233613531090645,
+          0.7157897464689018,
+          0.667397405897625,
+          0.2670607702624375,
+          0.2516632073533927,
+          0.23626564444434656,
+          0.22086808153530157,
+          0.20547051862625568,
+          0.1922726075613604,
+          0.17467539280816474,
+          0.16147748174326948,
+          0.1460799188342236,
+          0.13068235592517746,
+          0.1152847930161318,
+          0.09988723010708646,
+          0.91550796778945,
+          0.0690921042889959,
+          0.05369454137994967,
+          0.038296978470904325,
+          0.022899415561858486,
+          5.992483957272135
+        ]
+      },
+      "right_lane": {
+        "role": "fit",
+        "samples": 44,
+        "median_px": 0.24284147999703892,
+        "p90_px": 1.0392642713352198,
+        "max_px": 3.4862529615443028,
+        "errors_px": [
+          3.4862529615443028,
+          0.11973689397428045,
+          0.10526413679983838,
+          0.10236958536495586,
+          0.08210772532073092,
+          1.0647363239622465,
+          1.0473690153529118,
+          1.0444744639180152,
+          1.027107155308697,
+          1.0097398466993583,
+          0.99237253809003,
+          0.9836888837853646,
+          0.07419805216323368,
+          0.9229033036527138,
+          0.8823795835642778,
+          0.13498363229589452,
+          0.8389613120409455,
+          0.8042266948222886,
+          0.7955430405176233,
+          0.24787113825654308,
+          0.7434411146896316,
+          0.29128940977987233,
+          0.6826555345569879,
+          2.6652800404492853,
+          0.621869954424327,
+          0.42154422434984234,
+          0.08058883610020266,
+          0.03427601314198892,
+          0.009142258381334933,
+          0.05545508133954867,
+          0.09597880142798554,
+          0.1017679042977624,
+          0.11624066147220602,
+          0.13650252151642145,
+          0.14518617582108773,
+          0.15676438156064115,
+          0.1770262416048595,
+          0.19149899877930146,
+          0.19728810164907706,
+          0.21465541025842833,
+          0.23491727030264653,
+          0.2378118217375348,
+          0.2551791303468652,
+          0.28123009326086007
+        ]
+      },
+      "free_throw_line": {
+        "role": "fit",
+        "samples": 27,
+        "median_px": 0.6154117733518526,
+        "p90_px": 1.1823677318659802,
+        "max_px": 3.38502745076061,
+        "errors_px": [
+          1.7886450952947353,
+          0.6938002560981079,
+          0.5145504018569197,
+          0.3142123294697084,
+          1.240351423498157,
+          0.9662045875998656,
+          0.9240281513078247,
+          0.3078901058379492,
+          0.5444402246793709,
+          0.41791091580323103,
+          0.15430818897795165,
+          1.1437119374445286,
+          0.1303827559933413,
+          0.7746681198891401,
+          0.40452959189163434,
+          0.5837794461328253,
+          0.6154117733518526,
+          0.35290375696869014,
+          0.2790949934576155,
+          0.7841175185200296,
+          0.14202157550846556,
+          0.9211909364691725,
+          0.9844555909072547,
+          0.9949996999802544,
+          0.05831649687873907,
+          1.1215290088563907,
+          3.38502745076061
+        ]
+      }
+    },
+    "straight_fit_passed": true,
+    "arc_fit": {
+      "reference_sessions": [
+        "session_01",
+        "session_01-2",
+        "session_02",
+        "session_02-2"
+      ],
+      "scored": 58,
+      "detected": 64,
+      "template_interval": [
+        493.81978216368805,
+        847.7799049927357
+      ],
+      "threshold_image_px": 15.0,
+      "initial_loss": 24.73802757166461,
+      "refined_loss": 9.413713862659911,
+      "points_image": [
+        [
+          173,
+          566
+        ],
+        [
+          191,
+          570
+        ],
+        [
+          209,
+          574
+        ],
+        [
+          227,
+          578
+        ],
+        [
+          246,
+          582
+        ],
+        [
+          264,
+          586
+        ],
+        [
+          282,
+          589
+        ],
+        [
+          300,
+          593
+        ],
+        [
+          318,
+          596
+        ],
+        [
+          336,
+          599
+        ],
+        [
+          355,
+          602
+        ],
+        [
+          373,
+          605
+        ],
+        [
+          391,
+          607
+        ],
+        [
+          409,
+          609
+        ],
+        [
+          427,
+          611
+        ],
+        [
+          445,
+          613
+        ],
+        [
+          464,
+          616
+        ],
+        [
+          482,
+          618
+        ],
+        [
+          500,
+          620
+        ],
+        [
+          518,
+          622
+        ],
+        [
+          536,
+          624
+        ],
+        [
+          554,
+          625
+        ],
+        [
+          573,
+          627
+        ],
+        [
+          591,
+          628
+        ],
+        [
+          609,
+          629
+        ],
+        [
+          627,
+          630
+        ],
+        [
+          645,
+          631
+        ],
+        [
+          664,
+          632
+        ],
+        [
+          682,
+          633
+        ],
+        [
+          700,
+          634
+        ],
+        [
+          718,
+          635
+        ],
+        [
+          736,
+          636
+        ],
+        [
+          754,
+          637
+        ],
+        [
+          773,
+          638
+        ],
+        [
+          791,
+          638
+        ],
+        [
+          809,
+          639
+        ],
+        [
+          827,
+          639
+        ],
+        [
+          845,
+          639
+        ],
+        [
+          863,
+          639
+        ],
+        [
+          882,
+          639
+        ],
+        [
+          900,
+          639
+        ],
+        [
+          918,
+          639
+        ],
+        [
+          936,
+          639
+        ],
+        [
+          954,
+          639
+        ],
+        [
+          973,
+          639
+        ],
+        [
+          991,
+          638
+        ],
+        [
+          1009,
+          638
+        ],
+        [
+          1027,
+          638
+        ],
+        [
+          1045,
+          637
+        ],
+        [
+          1063,
+          636
+        ],
+        [
+          1082,
+          635
+        ],
+        [
+          1100,
+          634
+        ],
+        [
+          1118,
+          633
+        ],
+        [
+          1354,
+          606
+        ],
+        [
+          1372,
+          603
+        ],
+        [
+          1391,
+          598
+        ],
+        [
+          1409,
+          594
+        ],
+        [
+          1427,
+          589
+        ]
+      ],
+      "before_p90_px": 6.9247518414475895,
+      "after_p90_px": 1.699731333887874
+    }
+  }
+}

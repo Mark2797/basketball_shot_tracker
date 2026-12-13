@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "session": "session_01-2",
+  "source_manifest_sha256": "6bd4dbc1a1f4ed30c02e4e70f3eb84959358d31eea3b2d251f2ccf97e47a6113",
+  "source_manifest_path": "../../../outputs/session_01-2/stage1_output/stage1_manifest.json",
+  "source_assets_path_base": "source_manifest_directory",
+  "shots": [
+    {
+      "shot_id": 1,
+      "original_shot_id": 1,
+      "candidate_id": 1,
+      "attempt_status": "unreviewed",
+      "outcome": {
+        "label": "unknown",
+        "method": null,
+        "confidence": null,
+        "evidence": []
+      }
+    },
+    {
+      "shot_id": 2,
+      "original_shot_id": 2,
+      "candidate_id": 2,
+      "attempt_status": "unreviewed",
+      "outcome": {
+        "label": "unknown",
+        "method": null,
+        "confidence": null,
+        "evidence": []
+      }
+    },
+    {
+      "shot_id": 3,
+      "original_shot_id": 3,
+      "candidate_id": 3,
+      "attempt_status": "unreviewed",
+      "outcome": {
+        "label": "unknown",
+        "method": null,
+        "confidence": null,
+        "evidence": []
+      }
+    },
+    {
+      "shot_id": 4,
+      "original_shot_id": 4,
+      "candidate_id": 4,
+      "attempt_status": "unreviewed",
+      "outcome": {
+        "label": "unknown",
+        "method": null,
+        "confidence": null,
+        "evidence": []
+      }
+    },
+    {
+      "shot_id": 5,
+      "original_shot_id": 5,
+      "candidate_id": 5,
+      "attempt_status": "unreviewed",
+      "outcome": {
+        "label": "unknown",
+        "method": null,
+        "confidence": null,
+        "evidence": []
+      }
+    },
+    {
+      "shot_id": 6,
+      "original_shot_id": 6,
+      "candidate_id": 6,
+      "attempt_status": "unreviewed",
+      "outcome": {
+        "label": "unknown",
+        "method": null,
+        "confidence": null,
+        "evidence": []
+      }
+    },
+    {
+      "shot_id": 7,
+      "original_shot_id": 7,
+      "candidate_id": 7,
+      "attempt_status": "unreviewed",
+      "outcome": {
+        "label": "unknown",
+        "method": null,
+        "confidence": null,
+        "evidence": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "status": "completed",
+  "source_video": "/Users/tomtsun/Downloads/session_02.mp4",
+  "source_sha256": "4d8b7790e8a9e0bcbe591822712c73724bed3aee00d367f199eae9ae8bd42ab9",
+  "manifest_sha256": "aa182764026fe468ae7cb75223e24d3bdd75cc3d3bb617757b086ebca780b05b",
+  "projection_path": "/Users/tomtsun/Desktop/computer vision/basketball_shot_tracker/stage2/stage_2_outputs/session_02/runs/custom_auto_reference_v1/court_projection.json",
+  "projection_sha256": "d7511c8fc1b9ec5e26d9542fc391a051f652f04db7279bb55864b443857a9e0b",
+  "source_range_s": [
+    2.0,
+    16.0
+  ],
+  "fps": 30,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "audio": false,
+  "calibration_status": "unvalidated_preview",
+  "frame_count": 420,
+  "duration_s": 14.0,
+  "shots": [
+    {
+      "shot_id": 1,
+      "release_s": 4.2042,
+      "output_frame": 67,
+      "status": "shown",
+      "position_drawable": true,
+      "localization_status": "estimated",
+      "outside_fit_hull": true,
+      "trigger_error_s": 0.029133333333333233
+    },
+    {
+      "shot_id": 2,
+      "release_s": 11.8118,
+      "output_frame": 295,
+      "status": "shown",
+      "position_drawable": true,
+      "localization_status": "estimated",
+      "outside_fit_hull": true,
+      "trigger_error_s": 0.02153333333333407
+    }
+  ],
+  "layout": "tracking",
+  "decoded_frame_count": 420,
+  "source_decoded_frame_count": 3531,
+  "maximum_source_frame_age_s": 0.031366666666666765,
+  "verified_source_identity": true,
+  "verified_source_tracking_pts": true,
+  "verified_output_pts": true,
+  "video": "basketball.mp4",
+  "preview": "preview_contact_sheet.jpg"
+}

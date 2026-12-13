@@ -39,7 +39,7 @@ of conventions or labels, rather than a runtime dependency on its renderer.
 
 | Code | Role in generation |
 |---|---|
-| [`render_basketball.py`](render_basketball.py), [`basketball_visualization/cli.py`](basketball_visualization/cli.py) | Root entry point; `execute()` selects existing/new mode and orchestrates the stages. |
+| [`render_basketball.py`](progress_report/render_basketball.py), [`basketball_visualization/cli.py`](progress_report/basketball_visualization/cli.py) | Module entry point; `execute()` selects existing/new mode and orchestrates the stages. |
 | [`stage1_pipeline/stage1_exporter.py`](stage1_pipeline/stage1_exporter.py) — `run_pipeline()` | Direct call in new mode. Runs the production Stage 1 pipeline and creates the manifest/intermediates. |
 | [`stage1_pipeline/object_tracker.py`](stage1_pipeline/object_tracker.py) — `ObjectTracker` | Producer of `tracked_detections.json`, including accepted ball observations, person/hoop boxes and Kalman diagnostics. Existing rendering reads these records without rerunning the tracker. |
 | [`stage1_pipeline/video_processor.py`](stage1_pipeline/video_processor.py) — `VideoProcessor.frames()` | Reference for zero-based source-frame IDs and timestamps relative to the first decoded frame. The integration implements its own PyAV decoding and checks each frame against saved tracking. |
@@ -50,8 +50,8 @@ of conventions or labels, rather than a runtime dependency on its renderer.
 | [`stage1/visualization/visualize_shot.py`](stage1/visualization/visualize_shot.py) — `hinge()`, `render()` | Reference for evaluating saved hinge fits and the idle label `Release separation`. The integration uses its own equivalent evaluator `saved_hinge()`; it does not call the pose-replay renderer. |
 | [`stage2/court_model.py`](stage2/court_model.py) — `annotate()`, `project()`, `template_spec()` | Direct calls: annotation/projection in new mode; template selection during rendering. Projection supplies court coordinates and calibration status. |
 | [`stage2/custom_court.py`](stage2/custom_court.py) | Court drawing and relative-to-template-pixel mapping, selected through `template_spec()`. Existing legacy NBA projections use their matching Stage 2 template. |
-| [`basketball_visualization/diagnostics.py`](basketball_visualization/diagnostics.py) — `Diagnostics`, `load_pose_model()`, `saved_hinge()` | Loads/validates chart evidence, verifies the pose checkpoint/configuration, replays needed measurements, selects the active shot and draws saved fits and time cursors. Uses an explicit weights-only architecture allowlist for loading and independent Pillow drawing code. |
-| [`basketball_visualization/renderer.py`](basketball_visualization/renderer.py) — `load_inputs()`, `Composer`, `render_video()` | Validates provenance, decodes the source by PTS, draws saved tracks and court markers, combines the dashboard, encodes and checks the delivered MP4. |
+| [`basketball_visualization/diagnostics.py`](progress_report/basketball_visualization/diagnostics.py) — `Diagnostics`, `load_pose_model()`, `saved_hinge()` | Loads/validates chart evidence, verifies the pose checkpoint/configuration, replays needed measurements, selects the active shot and draws saved fits and time cursors. Uses an explicit weights-only architecture allowlist for loading and independent Pillow drawing code. |
+| [`basketball_visualization/renderer.py`](progress_report/basketball_visualization/renderer.py) — `load_inputs()`, `Composer`, `render_video()` | Validates provenance, decodes the source by PTS, draws saved tracks and court markers, combines the dashboard, encodes and checks the delivered MP4. |
 
 ###  Stage 1 chart names
 
@@ -80,16 +80,15 @@ Rendering needs PyAV with libx264, NumPy, Pillow and OpenCV. Dashboard pose repl
 also needs the Stage 1 PyTorch/Torchvision/Ultralytics dependencies and matching
 `yolo11m-pose.pt` checkpoint. New-video mode requires all production checkpoints.
 Interactive calibration needs desktop OpenCV with GUI support.
-The shared code lives in `basketball_visualization/`; `render_basketball.py`
-is the root entry point.
+The shared code and module entry point live in `progress_report/`.
 
 ### Reuse completed results
 
 ```bash
-python render_basketball.py existing \
+python -m progress_report.render_basketball existing \
   --video /path/to/session_02.mp4 \
   --session outputs/session_02 \
-  --projection outputs/session_02/stage2_output/runs/custom_reused_h_v1/court_projection.json
+  --projection stage2/stage_2_outputs/session_02/runs/custom_reused_h_v1/court_projection.json
 ```
 
 The default `--layout dashboard` shows the tracking video and court above four
@@ -132,13 +131,13 @@ The two-shot preview for `session_02` is a continuous crop from **2 to 16 second
 of the original video, not two separately extracted shots joined together:
 
 ```bash
-python render_basketball.py existing \
+python -m progress_report.render_basketball existing \
   --video /path/to/session_02.mp4 \
   --session outputs/session_02 \
-  --projection outputs/session_02/stage2_output/runs/custom_reused_h_v1/court_projection.json \
+  --projection stage2/stage_2_outputs/session_02/runs/custom_reused_h_v1/court_projection.json \
   --start 2 \
   --end 16 \
-  --output outputs/session_02/basketball_visualization/example_crop_2_16
+  --output progress_report/outputs/session_02/example_crop_2_16
 ```
 
 Choose a fresh `--output` directory for each run; existing directories are
@@ -173,10 +172,10 @@ replay is the only repeated neural inference in dashboard mode; use
 `--skip-pose` to disable it. A portable Stage 1 handoff alone lacks full-video tracking;
 keep the intermediate directory for this visualization.
 
-### Process a new video
+### Process a new video with manual court calibration
 
 ```bash
-python render_basketball.py new \
+python -m progress_report.render_basketball new \
   --video /path/to/practice.mp4 \
   --session outputs/practice \
   --device mps
@@ -202,6 +201,48 @@ remain. Finish calibration using the [Stage 2 CLI](stage2/README.md), then use
 `existing` mode; do not rerun `new` against the completed session. If Stage 1
 retains no shots, the command reports this and skips Stage 2/rendering.
 
+### Calibrate the court automatically
+
+After Stage 1 finishes, use `auto-project` to fit a new homography from the
+saved reference frame. It detects the baseline, both lane sides and the
+free-throw line, then projects the Stage 1 ground-contact points onto the
+existing custom half-court sketch. This workflow needs no manual landmarks.
+Use `camera_1` or `camera_2` to match one of the two supported fixed views.
+
+```bash
+python -m stage2.court_model auto-project outputs/session_02/stage1_output \
+  stage2/stage_2_outputs/session_02/runs/custom_auto_reference_next \
+  --camera camera_1
+```
+
+Open the run's `court_chart.png` for the shot map and `line_validation_overlay.png`
+for the detected lines and projected sketch. If the straight-line fit succeeds
+but the independent three-point arc check is missing or exceeds 15 original
+image pixels at P90, the output is labeled `unvalidated_preview`.
+Add `--require-arc-check` to require a passing arc check. See the
+[Stage 2 guide](stage2/README.md#automatic-projection-from-one-reference-frame)
+for details and the separate [constraint comparison](stage2/README.md#compare-four-sets-of-reference-frame-constraints).
+
+#### Automatic two-shot demo for `session_02`
+
+[Synchronized MP4](progress_report/outputs/session_02/automatic_two_shots/basketball.mp4) ·
+[Two-shot half-court PNG](progress_report/outputs/session_02/automatic_two_shots/half_court.png) ·
+[Render report](progress_report/outputs/session_02/automatic_two_shots/run.json)
+
+The demo uses the automatic `custom_auto_reference_v1` projection and shows
+Stage 1 shots 1 and 2 in the original video's 2–16 second interval. Both markers
+are outside the fitted region, and the calibration is labeled
+`unvalidated_preview`. The half-court image shows just those two shots.
+
+```bash
+python -m progress_report.render_basketball existing \
+  --video /path/to/session_02.mp4 \
+  --session outputs/session_02 \
+  --projection stage2/stage_2_outputs/session_02/runs/custom_auto_reference_v1/court_projection.json \
+  --layout tracking --start 2 --end 16 \
+  --output progress_report/outputs/session_02/automatic_two_shots_next
+```
+
 ### Outputs and interpretation
 
 ```text
@@ -209,8 +250,10 @@ outputs/<session>/
   stage1_intermediate/                    # Existing production evidence
   stage1_output/                          # Existing production handoff
   court_calibration/<run>.json            # New interactive annotation
-  stage2_output/runs/<run>/               # Projection, charts and provenance
-  basketball_visualization/<run>/
+
+stage2/stage_2_outputs/<session>/runs/<run>/  # Projection, charts and provenance
+
+progress_report/outputs/<session>/<run>/
     basketball.mp4
     run.json
     preview_contact_sheet.jpg

@@ -1,0 +1,15 @@
+{
+  "session": "session_02-2",
+  "model": "custom_reference_half_court_v1",
+  "plane_size": [
+    1000,
+    1000
+  ],
+  "source_image_size": [
+    1920,
+    1080
+  ],
+  "camera": "camera_2",
+  "method": "fixed_view_automatic_court_lines",
+  "reference_sha256": "f289b2f9676d5f27153994ee94888f7658d00ea84e149905bf4639e2d26f0da6"
+}
