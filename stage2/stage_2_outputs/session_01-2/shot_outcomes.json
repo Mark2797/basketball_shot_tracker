@@ -11,10 +11,15 @@
       "candidate_id": 1,
       "attempt_status": "unreviewed",
       "outcome": {
-        "label": "unknown",
-        "method": null,
-        "confidence": null,
-        "evidence": []
+        "label": "make",
+        "method": "make_miss.py 2-of-3 vote (through the hoop, hoop-box change, net motion; thresholds tuned on dev only)",
+        "confidence": "3/3 checks agree",
+        "evidence": [
+          "through the hoop (above -> below within the hoop's width): yes",
+          "hoop box changed after rim contact: yes (change 0.28, threshold 0.139)",
+          "net motion: yes (session-normalized 1.55, threshold 1.46)",
+          "3 of 3 checks say make"
+        ]
       }
     },
     {
@@ -23,10 +28,15 @@
       "candidate_id": 2,
       "attempt_status": "unreviewed",
       "outcome": {
-        "label": "unknown",
-        "method": null,
-        "confidence": null,
-        "evidence": []
+        "label": "miss",
+        "method": "make_miss.py 2-of-3 vote (through the hoop, hoop-box change, net motion; thresholds tuned on dev only)",
+        "confidence": "3/3 checks agree",
+        "evidence": [
+          "through the hoop (above -> below within the hoop's width): no",
+          "hoop box changed after rim contact: no (change 0.02, threshold 0.139)",
+          "net motion: no (session-normalized 0.45, threshold 1.46)",
+          "0 of 3 checks say make"
+        ]
       }
     },
     {
@@ -35,10 +45,15 @@
       "candidate_id": 3,
       "attempt_status": "unreviewed",
       "outcome": {
-        "label": "unknown",
-        "method": null,
-        "confidence": null,
-        "evidence": []
+        "label": "miss",
+        "method": "make_miss.py 2-of-3 vote (through the hoop, hoop-box change, net motion; thresholds tuned on dev only)",
+        "confidence": "3/3 checks agree",
+        "evidence": [
+          "through the hoop (above -> below within the hoop's width): no",
+          "hoop box changed after rim contact: no (change 0.00, threshold 0.139)",
+          "net motion: no (session-normalized 0.11, threshold 1.46)",
+          "0 of 3 checks say make"
+        ]
       }
     },
     {
@@ -47,10 +62,15 @@
       "candidate_id": 4,
       "attempt_status": "unreviewed",
       "outcome": {
-        "label": "unknown",
-        "method": null,
-        "confidence": null,
-        "evidence": []
+        "label": "miss",
+        "method": "make_miss.py 2-of-3 vote (through the hoop, hoop-box change, net motion; thresholds tuned on dev only)",
+        "confidence": "3/3 checks agree",
+        "evidence": [
+          "through the hoop (above -> below within the hoop's width): no",
+          "hoop box changed after rim contact: no (change 0.04, threshold 0.139)",
+          "net motion: no (session-normalized 0.14, threshold 1.46)",
+          "0 of 3 checks say make"
+        ]
       }
     },
     {
@@ -59,10 +79,15 @@
       "candidate_id": 5,
       "attempt_status": "unreviewed",
       "outcome": {
-        "label": "unknown",
-        "method": null,
-        "confidence": null,
-        "evidence": []
+        "label": "make",
+        "method": "make_miss.py 2-of-3 vote (through the hoop, hoop-box change, net motion; thresholds tuned on dev only)",
+        "confidence": "3/3 checks agree",
+        "evidence": [
+          "through the hoop (above -> below within the hoop's width): yes",
+          "hoop box changed after rim contact: yes (change 0.26, threshold 0.139)",
+          "net motion: yes (session-normalized 1.62, threshold 1.46)",
+          "3 of 3 checks say make"
+        ]
       }
     },
     {
@@ -71,10 +96,15 @@
       "candidate_id": 6,
       "attempt_status": "unreviewed",
       "outcome": {
-        "label": "unknown",
-        "method": null,
-        "confidence": null,
-        "evidence": []
+        "label": "make",
+        "method": "make_miss.py 2-of-3 vote (through the hoop, hoop-box change, net motion; thresholds tuned on dev only)",
+        "confidence": "3/3 checks agree",
+        "evidence": [
+          "through the hoop (above -> below within the hoop's width): yes",
+          "hoop box changed after rim contact: yes (change 0.17, threshold 0.139)",
+          "net motion: yes (session-normalized 1.64, threshold 1.46)",
+          "3 of 3 checks say make"
+        ]
       }
     },
     {
@@ -83,10 +113,15 @@
       "candidate_id": 7,
       "attempt_status": "unreviewed",
       "outcome": {
-        "label": "unknown",
-        "method": null,
-        "confidence": null,
-        "evidence": []
+        "label": "miss",
+        "method": "make_miss.py 2-of-3 vote (through the hoop, hoop-box change, net motion; thresholds tuned on dev only)",
+        "confidence": "3/3 checks agree",
+        "evidence": [
+          "through the hoop (above -> below within the hoop's width): no",
+          "hoop box changed after rim contact: no (change 0.04, threshold 0.139)",
+          "net motion: no (session-normalized 0.09, threshold 1.46)",
+          "0 of 3 checks say make"
+        ]
       }
     }
   ]
