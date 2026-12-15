@@ -41,31 +41,38 @@ def default_outcomes_path(destination):
     return output_root / "shot_outcomes.json"
 
 
-def ensure_outcomes(path, handoff, manifest, session, manifest_sha256):
-    """Initialize all retained candidates once; never reset existing decisions."""
+def outcome_document(path, handoff, manifest, session, manifest_sha256):
+    """Build the shared outcome schema for all retained candidates."""
     path = Path(path)
     ids = [shot["shot_id"] for shot in manifest["shots"]]
     if len(set(ids)) != len(ids):
         raise ValueError("Stage 1 shot IDs must be unique")
+    return {"schema_version": "1.0", "session": session,
+            "source_manifest_sha256": manifest_sha256,
+            "source_manifest_path": relative_path(Path(handoff) / "stage1_manifest.json", path.parent),
+            "source_assets_path_base": "source_manifest_directory",
+            "shots": [{"shot_id": s["shot_id"],
+                       "original_shot_id": s.get("original_shot_id"),
+                       "candidate_id": s.get("candidate_id"),
+                       "attempt_status": "unreviewed",
+                       "outcome": {"label": "unknown", "method": None,
+                                   "confidence": None, "evidence": []}}
+                      for s in manifest["shots"]]}
+
+
+def ensure_outcomes(path, handoff, manifest, session, manifest_sha256):
+    """Initialize all retained candidates once; never reset existing decisions."""
+    path = Path(path)
+    payload = outcome_document(path, handoff, manifest, session, manifest_sha256)
     if path.exists():
         existing = json.loads(path.read_text(encoding="utf-8"))
         if (existing.get("schema_version") != "1.0" or existing.get("session") != session
                 or existing.get("source_manifest_sha256") != manifest_sha256
-                or [s.get("shot_id") for s in existing.get("shots", [])] != ids):
+                or [s.get("shot_id") for s in existing.get("shots", [])] !=
+                [s["shot_id"] for s in payload["shots"]]):
             raise ValueError("Existing outcomes belong to different Stage 1 data; choose a new --outcomes path")
         # Do not rewrite the file, including any evidence or manual decisions.
         return path
-    payload = {"schema_version": "1.0", "session": session,
-               "source_manifest_sha256": manifest_sha256,
-               "source_manifest_path": relative_path(Path(handoff) / "stage1_manifest.json", path.parent),
-               "source_assets_path_base": "source_manifest_directory",
-               "shots": [{"shot_id": s["shot_id"],
-                          "original_shot_id": s.get("original_shot_id"),
-                          "candidate_id": s.get("candidate_id"),
-                          "attempt_status": "unreviewed",
-                          "outcome": {"label": "unknown", "method": None,
-                                      "confidence": None, "evidence": []}}
-                         for s in manifest["shots"]]}
     write_new(path, payload)
     return path
 

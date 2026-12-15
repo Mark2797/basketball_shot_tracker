@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "session": "session_01-2",
+  "source_manifest_path": "../../../../../outputs/session_01-2/stage1_output/stage1_manifest.json",
+  "source_manifest_sha256": "6bd4dbc1a1f4ed30c02e4e70f3eb84959358d31eea3b2d251f2ccf97e47a6113",
+  "projection_path": "../custom_auto_reference_v1/court_projection.json",
+  "projection_sha256": "4ab9b0e242ba74b854ede4df2ba74a9a8d3755e7d3a028f085d664a92f75f6e4",
+  "outcomes_path": "../../shot_outcomes.json",
+  "outcomes_sha256": "5a35dd422fcd08ce1de02d169b87d3e80b9ecb3e08da7193183049f07ae64b35",
+  "calibration_status": "unvalidated_preview",
+  "shot_count": 7,
+  "artifacts": {
+    "results": "shot_results.json",
+    "coordinates": "shot_results.csv",
+    "chart": "court_outcomes.png"
+  }
+}

@@ -1,0 +1,610 @@
+{
+  "schema_version": "1.0",
+  "session": "session_02-2",
+  "court_model": "custom_reference_half_court_v1",
+  "court_units": "relative_court_width",
+  "coordinate_fields": [
+    "court_x_relative",
+    "court_y_relative"
+  ],
+  "coordinate_origin": "baseline_center; x right, y into court",
+  "calibration_status": "unvalidated_preview",
+  "check_gate": {
+    "enforced": false,
+    "threshold_court_px": null,
+    "threshold_image_px": 15.0,
+    "passed": false
+  },
+  "source_assets_path_base": "source_manifest_directory",
+  "source_manifest_path": "../../../../../outputs/session_02-2/stage1_output/stage1_manifest.json",
+  "source_manifest_sha256": "513d1fadd4c4c94faa88a5c13a22e50557820d067308013d8d809129e52fa90d",
+  "projection_path": "../custom_auto_reference_v1/court_projection.json",
+  "projection_sha256": "764c77ff9d8c16fb8982d4f34bfaea2ffd6519fb3b7185a977619b95591aac79",
+  "outcomes_path": "../../shot_outcomes.json",
+  "outcomes_sha256": "8a97867782803fd1c592a94f25402c39188404ea2b87938862b2650b296f6cc8",
+  "summary": {
+    "make": 8,
+    "miss": 4,
+    "unknown": 0,
+    "invalid": 0,
+    "position_not_drawable": 0
+  },
+  "shots": [
+    {
+      "session": "session_02-2",
+      "shot_id": 1,
+      "source_time_s": 3.5702333333333334,
+      "image_x": 242.2958869934082,
+      "image_y": 475.3411560058594,
+      "court_x_relative": -0.10974814090109014,
+      "court_y_relative": 0.42215630699162526,
+      "localization_status": "estimated",
+      "outside_fit_hull": true,
+      "outside_template_canvas": false,
+      "outside_half_court": null,
+      "calibration_status": "unvalidated_preview",
+      "original_shot_id": 1,
+      "candidate_id": 1,
+      "release": {
+        "clip_frame_id": 51,
+        "clip_timestamp": 1.7017,
+        "source_frame_id": 113,
+        "source_timestamp": 3.7704333333333335
+      },
+      "keyframe": {
+        "clip_frame_id": 45,
+        "clip_timestamp": 1.5015,
+        "source_frame_id": 107,
+        "source_timestamp": 3.5702333333333334
+      },
+      "point_method": "ankle_x_bbox_y",
+      "source_assets": {
+        "clip_path": "shots/shot_001/clip.mp4",
+        "frames_path": "shots/shot_001/frames.json",
+        "keyframes_path": "shots/shot_001/keyframes.json",
+        "release_frame_path": "shots/shot_001/release_frame.png",
+        "shot_frame_path": "shots/shot_001/shot_frame.png"
+      },
+      "attempt_status": "unreviewed",
+      "outcome": {
+        "label": "make",
+        "method": "make_miss.py 2-of-3 vote (through the hoop, hoop-box change, net motion; thresholds tuned on dev only)",
+        "confidence": "3/3 checks agree",
+        "evidence": [
+          "through the hoop (above -> below within the hoop's width): yes",
+          "hoop box changed after rim contact: yes (change 0.20, threshold 0.139)",
+          "net motion: yes (session-normalized 1.70, threshold 1.46)",
+          "3 of 3 checks say make"
+        ]
+      }
+    },
+    {
+      "session": "session_02-2",
+      "shot_id": 2,
+      "source_time_s": 16.049366666666668,
+      "image_x": 135.38278579711914,
+      "image_y": 550.816650390625,
+      "court_x_relative": 0.012870129734121747,
+      "court_y_relative": 0.5400150380493058,
+      "localization_status": "estimated",
+      "outside_fit_hull": true,
+      "outside_template_canvas": false,
+      "outside_half_court": null,
+      "calibration_status": "unvalidated_preview",
+      "original_shot_id": 2,
+      "candidate_id": 2,
+      "release": {
+        "clip_frame_id": 50,
+        "clip_timestamp": 1.668333,
+        "source_frame_id": 483,
+        "source_timestamp": 16.1161
+      },
+      "keyframe": {
+        "clip_frame_id": 48,
+        "clip_timestamp": 1.6016,
+        "source_frame_id": 481,
+        "source_timestamp": 16.049366666666668
+      },
+      "point_method": "ankle_x_bbox_y",
+      "source_assets": {
+        "clip_path": "shots/shot_002/clip.mp4",
+        "frames_path": "shots/shot_002/frames.json",
+        "keyframes_path": "shots/shot_002/keyframes.json",
+        "release_frame_path": "shots/shot_002/release_frame.png",
+        "shot_frame_path": "shots/shot_002/shot_frame.png"
+      },
+      "attempt_status": "unreviewed",
+      "outcome": {
+        "label": "miss",
+        "method": "make_miss.py 2-of-3 vote (through the hoop, hoop-box change, net motion; thresholds tuned on dev only)",
+        "confidence": "2/3 checks agree",
+        "evidence": [
+          "through the hoop (above -> below within the hoop's width): yes",
+          "hoop box changed after rim contact: no (change 0.10, threshold 0.139)",
+          "net motion: no (session-normalized 1.46, threshold 1.46)",
+          "1 of 3 checks say make"
+        ]
+      }
+    },
+    {
+      "session": "session_02-2",
+      "shot_id": 3,
+      "source_time_s": 20.587233333333334,
+      "image_x": 938.7098007202148,
+      "image_y": 530.2970581054688,
+      "court_x_relative": 0.18884162145217046,
+      "court_y_relative": 0.25591153541091366,
+      "localization_status": "estimated",
+      "outside_fit_hull": false,
+      "outside_template_canvas": false,
+      "outside_half_court": null,
+      "calibration_status": "unvalidated_preview",
+      "original_shot_id": 3,
+      "candidate_id": 3,
+      "release": {
+        "clip_frame_id": 59,
+        "clip_timestamp": 1.968633,
+        "source_frame_id": 625,
+        "source_timestamp": 20.854166666666668
+      },
+      "keyframe": {
+        "clip_frame_id": 51,
+        "clip_timestamp": 1.7017,
+        "source_frame_id": 617,
+        "source_timestamp": 20.587233333333334
+      },
+      "point_method": "ankle_x_bbox_y",
+      "source_assets": {
+        "clip_path": "shots/shot_003/clip.mp4",
+        "frames_path": "shots/shot_003/frames.json",
+        "keyframes_path": "shots/shot_003/keyframes.json",
+        "release_frame_path": "shots/shot_003/release_frame.png",
+        "shot_frame_path": "shots/shot_003/shot_frame.png"
+      },
+      "attempt_status": "unreviewed",
+      "outcome": {
+        "label": "miss",
+        "method": "make_miss.py 2-of-3 vote (through the hoop, hoop-box change, net motion; thresholds tuned on dev only)",
+        "confidence": "3/3 checks agree",
+        "evidence": [
+          "through the hoop (above -> below within the hoop's width): no",
+          "hoop box changed after rim contact: no (change 0.00, threshold 0.139)",
+          "net motion: no (session-normalized 0.13, threshold 1.46)",
+          "0 of 3 checks say make"
+        ]
+      }
+    },
+    {
+      "session": "session_02-2",
+      "shot_id": 4,
+      "source_time_s": 30.4304,
+      "image_x": 457.52582931518555,
+      "image_y": 612.5072631835938,
+      "court_x_relative": 0.16592698099308045,
+      "court_y_relative": 0.5082576740241984,
+      "localization_status": "estimated",
+      "outside_fit_hull": true,
+      "outside_template_canvas": false,
+      "outside_half_court": null,
+      "calibration_status": "unvalidated_preview",
+      "original_shot_id": 4,
+      "candidate_id": 4,
+      "release": {
+        "clip_frame_id": 53,
+        "clip_timestamp": 1.768433,
+        "source_frame_id": 915,
+        "source_timestamp": 30.5305
+      },
+      "keyframe": {
+        "clip_frame_id": 50,
+        "clip_timestamp": 1.668333,
+        "source_frame_id": 912,
+        "source_timestamp": 30.4304
+      },
+      "point_method": "ankle_x_bbox_y",
+      "source_assets": {
+        "clip_path": "shots/shot_004/clip.mp4",
+        "frames_path": "shots/shot_004/frames.json",
+        "keyframes_path": "shots/shot_004/keyframes.json",
+        "release_frame_path": "shots/shot_004/release_frame.png",
+        "shot_frame_path": "shots/shot_004/shot_frame.png"
+      },
+      "attempt_status": "unreviewed",
+      "outcome": {
+        "label": "make",
+        "method": "make_miss.py 2-of-3 vote (through the hoop, hoop-box change, net motion; thresholds tuned on dev only)",
+        "confidence": "3/3 checks agree",
+        "evidence": [
+          "through the hoop (above -> below within the hoop's width): yes",
+          "hoop box changed after rim contact: yes (change 0.30, threshold 0.139)",
+          "net motion: yes (session-normalized 1.53, threshold 1.46)",
+          "3 of 3 checks say make"
+        ]
+      }
+    },
+    {
+      "session": "session_02-2",
+      "shot_id": 5,
+      "source_time_s": 37.370666666666665,
+      "image_x": 881.739875793457,
+      "image_y": 559.968017578125,
+      "court_x_relative": 0.21044155628422181,
+      "court_y_relative": 0.32669622486944444,
+      "localization_status": "estimated",
+      "outside_fit_hull": true,
+      "outside_template_canvas": false,
+      "outside_half_court": null,
+      "calibration_status": "unvalidated_preview",
+      "original_shot_id": 5,
+      "candidate_id": 5,
+      "release": {
+        "clip_frame_id": 29,
+        "clip_timestamp": 0.967633,
+        "source_frame_id": 1122,
+        "source_timestamp": 37.4374
+      },
+      "keyframe": {
+        "clip_frame_id": 27,
+        "clip_timestamp": 0.9009,
+        "source_frame_id": 1120,
+        "source_timestamp": 37.370666666666665
+      },
+      "point_method": "ankle_x_bbox_y",
+      "source_assets": {
+        "clip_path": "shots/shot_005/clip.mp4",
+        "frames_path": "shots/shot_005/frames.json",
+        "keyframes_path": "shots/shot_005/keyframes.json",
+        "release_frame_path": "shots/shot_005/release_frame.png",
+        "shot_frame_path": "shots/shot_005/shot_frame.png"
+      },
+      "attempt_status": "unreviewed",
+      "outcome": {
+        "label": "make",
+        "method": "make_miss.py 2-of-3 vote (through the hoop, hoop-box change, net motion; thresholds tuned on dev only)",
+        "confidence": "2/3 checks agree",
+        "evidence": [
+          "through the hoop (above -> below within the hoop's width): yes",
+          "hoop box changed after rim contact: no (change 0.01, threshold 0.139)",
+          "net motion: yes (session-normalized 1.90, threshold 1.46)",
+          "2 of 3 checks say make"
+        ]
+      }
+    },
+    {
+      "session": "session_02-2",
+      "shot_id": 6,
+      "source_time_s": 44.77806666666667,
+      "image_x": 974.1166534423828,
+      "image_y": 573.12548828125,
+      "court_x_relative": 0.25054259731551626,
+      "court_y_relative": 0.3164565005171459,
+      "localization_status": "estimated",
+      "outside_fit_hull": true,
+      "outside_template_canvas": false,
+      "outside_half_court": null,
+      "calibration_status": "unvalidated_preview",
+      "original_shot_id": 7,
+      "candidate_id": 7,
+      "release": {
+        "clip_frame_id": 29,
+        "clip_timestamp": 0.967633,
+        "source_frame_id": 1346,
+        "source_timestamp": 44.91153333333333
+      },
+      "keyframe": {
+        "clip_frame_id": 25,
+        "clip_timestamp": 0.834167,
+        "source_frame_id": 1342,
+        "source_timestamp": 44.77806666666667
+      },
+      "point_method": "ankle_x_bbox_y",
+      "source_assets": {
+        "clip_path": "shots/shot_006/clip.mp4",
+        "frames_path": "shots/shot_006/frames.json",
+        "keyframes_path": "shots/shot_006/keyframes.json",
+        "release_frame_path": "shots/shot_006/release_frame.png",
+        "shot_frame_path": "shots/shot_006/shot_frame.png"
+      },
+      "attempt_status": "unreviewed",
+      "outcome": {
+        "label": "miss",
+        "method": "make_miss.py 2-of-3 vote (through the hoop, hoop-box change, net motion; thresholds tuned on dev only)",
+        "confidence": "3/3 checks agree",
+        "evidence": [
+          "through the hoop (above -> below within the hoop's width): no",
+          "hoop box changed after rim contact: no (change 0.01, threshold 0.139)",
+          "net motion: no (session-normalized 0.11, threshold 1.46)",
+          "0 of 3 checks say make"
+        ]
+      }
+    },
+    {
+      "session": "session_02-2",
+      "shot_id": 7,
+      "source_time_s": 55.021633333333334,
+      "image_x": 227.53386306762695,
+      "image_y": 502.3310852050781,
+      "court_x_relative": -0.053254535415749225,
+      "court_y_relative": 0.4632137277443088,
+      "localization_status": "estimated",
+      "outside_fit_hull": true,
+      "outside_template_canvas": false,
+      "outside_half_court": null,
+      "calibration_status": "unvalidated_preview",
+      "original_shot_id": 8,
+      "candidate_id": 8,
+      "release": {
+        "clip_frame_id": 52,
+        "clip_timestamp": 1.735067,
+        "source_frame_id": 1651,
+        "source_timestamp": 55.088366666666666
+      },
+      "keyframe": {
+        "clip_frame_id": 50,
+        "clip_timestamp": 1.668333,
+        "source_frame_id": 1649,
+        "source_timestamp": 55.021633333333334
+      },
+      "point_method": "ankle_x_bbox_y",
+      "source_assets": {
+        "clip_path": "shots/shot_007/clip.mp4",
+        "frames_path": "shots/shot_007/frames.json",
+        "keyframes_path": "shots/shot_007/keyframes.json",
+        "release_frame_path": "shots/shot_007/release_frame.png",
+        "shot_frame_path": "shots/shot_007/shot_frame.png"
+      },
+      "attempt_status": "unreviewed",
+      "outcome": {
+        "label": "miss",
+        "method": "make_miss.py 2-of-3 vote (through the hoop, hoop-box change, net motion; thresholds tuned on dev only)",
+        "confidence": "3/3 checks agree",
+        "evidence": [
+          "through the hoop (above -> below within the hoop's width): no",
+          "hoop box changed after rim contact: no (change 0.00, threshold 0.139)",
+          "net motion: no (session-normalized 0.61, threshold 1.46)",
+          "0 of 3 checks say make"
+        ]
+      }
+    },
+    {
+      "session": "session_02-2",
+      "shot_id": 8,
+      "source_time_s": 61.027633333333334,
+      "image_x": 641.4525108337402,
+      "image_y": 576.1309814453125,
+      "court_x_relative": 0.16725584294342158,
+      "court_y_relative": 0.42288493976745156,
+      "localization_status": "estimated",
+      "outside_fit_hull": true,
+      "outside_template_canvas": false,
+      "outside_half_court": null,
+      "calibration_status": "unvalidated_preview",
+      "original_shot_id": 9,
+      "candidate_id": 9,
+      "release": {
+        "clip_frame_id": 71,
+        "clip_timestamp": 2.369033,
+        "source_frame_id": 1832,
+        "source_timestamp": 61.12773333333333
+      },
+      "keyframe": {
+        "clip_frame_id": 68,
+        "clip_timestamp": 2.268933,
+        "source_frame_id": 1829,
+        "source_timestamp": 61.027633333333334
+      },
+      "point_method": "ankle_x_bbox_y",
+      "source_assets": {
+        "clip_path": "shots/shot_008/clip.mp4",
+        "frames_path": "shots/shot_008/frames.json",
+        "keyframes_path": "shots/shot_008/keyframes.json",
+        "release_frame_path": "shots/shot_008/release_frame.png",
+        "shot_frame_path": "shots/shot_008/shot_frame.png"
+      },
+      "attempt_status": "unreviewed",
+      "outcome": {
+        "label": "make",
+        "method": "make_miss.py 2-of-3 vote (through the hoop, hoop-box change, net motion; thresholds tuned on dev only)",
+        "confidence": "2/3 checks agree",
+        "evidence": [
+          "through the hoop (above -> below within the hoop's width): yes",
+          "hoop box changed after rim contact: yes (change 0.15, threshold 0.139)",
+          "net motion: no (session-normalized 1.39, threshold 1.46)",
+          "2 of 3 checks say make"
+        ]
+      }
+    },
+    {
+      "session": "session_02-2",
+      "shot_id": 9,
+      "source_time_s": 67.40066666666667,
+      "image_x": 433.3026466369629,
+      "image_y": 535.4788208007812,
+      "court_x_relative": 0.05848457959982347,
+      "court_y_relative": 0.43749188001617567,
+      "localization_status": "estimated",
+      "outside_fit_hull": true,
+      "outside_template_canvas": false,
+      "outside_half_court": null,
+      "calibration_status": "unvalidated_preview",
+      "original_shot_id": 10,
+      "candidate_id": 10,
+      "release": {
+        "clip_frame_id": 67,
+        "clip_timestamp": 2.235567,
+        "source_frame_id": 2023,
+        "source_timestamp": 67.50076666666666
+      },
+      "keyframe": {
+        "clip_frame_id": 64,
+        "clip_timestamp": 2.135467,
+        "source_frame_id": 2020,
+        "source_timestamp": 67.40066666666667
+      },
+      "point_method": "ankle_x_bbox_y",
+      "source_assets": {
+        "clip_path": "shots/shot_009/clip.mp4",
+        "frames_path": "shots/shot_009/frames.json",
+        "keyframes_path": "shots/shot_009/keyframes.json",
+        "release_frame_path": "shots/shot_009/release_frame.png",
+        "shot_frame_path": "shots/shot_009/shot_frame.png"
+      },
+      "attempt_status": "unreviewed",
+      "outcome": {
+        "label": "make",
+        "method": "make_miss.py 2-of-3 vote (through the hoop, hoop-box change, net motion; thresholds tuned on dev only)",
+        "confidence": "3/3 checks agree",
+        "evidence": [
+          "through the hoop (above -> below within the hoop's width): yes",
+          "hoop box changed after rim contact: yes (change 0.30, threshold 0.139)",
+          "net motion: yes (session-normalized 1.77, threshold 1.46)",
+          "3 of 3 checks say make"
+        ]
+      }
+    },
+    {
+      "session": "session_02-2",
+      "shot_id": 10,
+      "source_time_s": 75.70896666666667,
+      "image_x": 1018.497802734375,
+      "image_y": 569.93359375,
+      "court_x_relative": 0.25952868455001826,
+      "court_y_relative": 0.2968470386636513,
+      "localization_status": "estimated",
+      "outside_fit_hull": true,
+      "outside_template_canvas": false,
+      "outside_half_court": null,
+      "calibration_status": "unvalidated_preview",
+      "original_shot_id": 11,
+      "candidate_id": 11,
+      "release": {
+        "clip_frame_id": 53,
+        "clip_timestamp": 1.768433,
+        "source_frame_id": 2275,
+        "source_timestamp": 75.90916666666666
+      },
+      "keyframe": {
+        "clip_frame_id": 47,
+        "clip_timestamp": 1.568233,
+        "source_frame_id": 2269,
+        "source_timestamp": 75.70896666666667
+      },
+      "point_method": "ankle_x_bbox_y",
+      "source_assets": {
+        "clip_path": "shots/shot_010/clip.mp4",
+        "frames_path": "shots/shot_010/frames.json",
+        "keyframes_path": "shots/shot_010/keyframes.json",
+        "release_frame_path": "shots/shot_010/release_frame.png",
+        "shot_frame_path": "shots/shot_010/shot_frame.png"
+      },
+      "attempt_status": "unreviewed",
+      "outcome": {
+        "label": "make",
+        "method": "make_miss.py 2-of-3 vote (through the hoop, hoop-box change, net motion; thresholds tuned on dev only)",
+        "confidence": "3/3 checks agree",
+        "evidence": [
+          "through the hoop (above -> below within the hoop's width): yes",
+          "hoop box changed after rim contact: yes (change 0.38, threshold 0.139)",
+          "net motion: yes (session-normalized 1.77, threshold 1.46)",
+          "3 of 3 checks say make"
+        ]
+      }
+    },
+    {
+      "session": "session_02-2",
+      "shot_id": 11,
+      "source_time_s": 86.15273333333333,
+      "image_x": 48.72842788696289,
+      "image_y": 474.564697265625,
+      "court_x_relative": -0.1601949600478553,
+      "court_y_relative": 0.48968009382398653,
+      "localization_status": "uncertain",
+      "outside_fit_hull": true,
+      "outside_template_canvas": false,
+      "outside_half_court": null,
+      "calibration_status": "unvalidated_preview",
+      "original_shot_id": 12,
+      "candidate_id": 12,
+      "release": {
+        "clip_frame_id": 45,
+        "clip_timestamp": 1.5015,
+        "source_frame_id": 2582,
+        "source_timestamp": 86.15273333333333
+      },
+      "keyframe": {
+        "clip_frame_id": 45,
+        "clip_timestamp": 1.5015,
+        "source_frame_id": 2582,
+        "source_timestamp": 86.15273333333333
+      },
+      "point_method": "ankle_x_bbox_y",
+      "source_assets": {
+        "clip_path": "shots/shot_011/clip.mp4",
+        "frames_path": "shots/shot_011/frames.json",
+        "keyframes_path": "shots/shot_011/keyframes.json",
+        "release_frame_path": "shots/shot_011/release_frame.png",
+        "shot_frame_path": "shots/shot_011/shot_frame.png"
+      },
+      "attempt_status": "unreviewed",
+      "outcome": {
+        "label": "make",
+        "method": "make_miss.py 2-of-3 vote (through the hoop, hoop-box change, net motion; thresholds tuned on dev only)",
+        "confidence": "3/3 checks agree",
+        "evidence": [
+          "through the hoop (above -> below within the hoop's width): yes",
+          "hoop box changed after rim contact: yes (change 0.30, threshold 0.139)",
+          "net motion: yes (session-normalized 2.33, threshold 1.46)",
+          "3 of 3 checks say make"
+        ]
+      }
+    },
+    {
+      "session": "session_02-2",
+      "shot_id": 12,
+      "source_time_s": 98.23146666666666,
+      "image_x": 891.4600143432617,
+      "image_y": 574.8898315429688,
+      "court_x_relative": 0.23003978708690687,
+      "court_y_relative": 0.3455217518344152,
+      "localization_status": "estimated",
+      "outside_fit_hull": true,
+      "outside_template_canvas": false,
+      "outside_half_court": null,
+      "calibration_status": "unvalidated_preview",
+      "original_shot_id": 13,
+      "candidate_id": 13,
+      "release": {
+        "clip_frame_id": 70,
+        "clip_timestamp": 2.335667,
+        "source_frame_id": 2948,
+        "source_timestamp": 98.36493333333334
+      },
+      "keyframe": {
+        "clip_frame_id": 66,
+        "clip_timestamp": 2.2022,
+        "source_frame_id": 2944,
+        "source_timestamp": 98.23146666666666
+      },
+      "point_method": "ankle_x_bbox_y",
+      "source_assets": {
+        "clip_path": "shots/shot_012/clip.mp4",
+        "frames_path": "shots/shot_012/frames.json",
+        "keyframes_path": "shots/shot_012/keyframes.json",
+        "release_frame_path": "shots/shot_012/release_frame.png",
+        "shot_frame_path": "shots/shot_012/shot_frame.png"
+      },
+      "attempt_status": "unreviewed",
+      "outcome": {
+        "label": "make",
+        "method": "make_miss.py 2-of-3 vote (through the hoop, hoop-box change, net motion; thresholds tuned on dev only)",
+        "confidence": "3/3 checks agree",
+        "evidence": [
+          "through the hoop (above -> below within the hoop's width): yes",
+          "hoop box changed after rim contact: yes (change 0.21, threshold 0.139)",
+          "net motion: yes (session-normalized 2.01, threshold 1.46)",
+          "3 of 3 checks say make"
+        ]
+      }
+    }
+  ]
+}

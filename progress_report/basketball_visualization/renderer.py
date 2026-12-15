@@ -10,6 +10,8 @@ import av
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+from stage2.outcome_report import OUTCOME_COLORS, extrapolated, joined_shots, read_outcomes
+
 FPS = 30
 SIZE = (1920, 1080)
 BG = (16, 23, 37)
@@ -18,6 +20,8 @@ MUTED = (158, 174, 196)
 ACTIVE = (255, 164, 56)
 PAST = (85, 123, 155)
 COURT = (1264, 210, 624)
+PENDING = (77, 89, 111)
+OUTCOME_RGB = {name: color[::-1] for name, color in OUTCOME_COLORS.items()}
 
 
 def read(path):
@@ -130,11 +134,40 @@ def marker_xy(shot, spec):
     return x + point[0] * size / 1000, y + point[1] * size / 1000
 
 
+def outcome_marker(draw, x, y, label, outside=False, size=9):
+    color = OUTCOME_RGB.get(label, PENDING)
+    box = (x - size, y - size, x + size, y + size)
+    paper = (248, 248, 248)
+    if label == "miss":
+        for line in ((x - size, y - size, x + size, y + size), (x - size, y + size, x + size, y - size)):
+            draw.line(line, fill=paper, width=6)
+            draw.line(line, fill=color, width=3)
+    elif label == "unknown":
+        draw.rectangle(box, fill=paper, outline=color, width=3)
+    else:
+        draw.ellipse(box, fill=paper, outline=color, width=3 if label == "make" else 2)
+        if label == "pending":
+            draw.line((x - size // 2, y, x + size // 2, y), fill=color, width=2)
+    if outside:
+        radius = size + 5
+        boundary = (x - radius, y - radius, x + radius, y + radius)
+        for start in range(0, 360, 60):
+            draw.arc(boundary, start, start + 35, fill=BG, width=1)
+    return color
+
+
+def draw_outcome_legend(draw, x, y, text_font):
+    for offset, label in ((8, "pending"), (141, "make"), (239, "miss"), (329, "unknown")):
+        outcome_marker(draw, x + offset, y + 10, label, size=7)
+        draw.text((x + offset + 15, y), label.capitalize(), font=text_font, fill=TEXT)
+
+
 class Composer:
-    def __init__(self, spec, projection, shots, start, end, diagnostics=None):
+    def __init__(self, spec, projection, shots, start, end, diagnostics=None, *, show_outcomes=False):
         self.spec, self.projection, self.shots = spec, projection, shots
         self.start, self.end = start, end
         self.diagnostics = diagnostics
+        self.show_outcomes = show_outcomes
         self.court = Image.fromarray(spec["image"](False)[:, :, ::-1]).resize(
             (COURT[2], COURT[2]), Image.Resampling.LANCZOS)
         self.fonts = {s: font(s) for s in (18, 22, 23, 28, 40)}
@@ -196,14 +229,17 @@ class Composer:
                 continue
             x, y = xy
             color = ACTIVE if now - shot["release"]["source_timestamp"] < 1 else PAST
-            # Shape encodes reliability independently of the recency color.
-            if shot.get("outside_fit_hull"):
+            if self.show_outcomes:
+                label = shot["outcome"]["label"] if now + 1e-9 >= shot["outcome_time_s"] else "pending"
+                color = outcome_marker(draw, x, y, label, extrapolated(shot))
+            elif shot.get("outside_fit_hull"):
                 draw.polygon([(x, y-14), (x+14, y), (x, y+14), (x-14, y)], fill=color, outline=BG)
             else:
                 draw.ellipse((x-11, y-11, x+11, y+11), fill=color, outline=BG, width=2)
-            if shot.get("localization_status") == "uncertain":
+            uncertain = shot.get("localization_status") == "uncertain"
+            if uncertain and not self.show_outcomes:
                 draw.text((x-5, y-12), "?", font=self.fonts[22], fill=TEXT, stroke_width=1, stroke_fill=BG)
-            label = str(shot["shot_id"])
+            label = str(shot["shot_id"]) + ("?" if uncertain and self.show_outcomes else "")
             label_width = draw.textlength(label, font=self.fonts[22])
             candidates = [(lx, y+dy) for dy in (-15, -43, 13, -71, 41, -99, 69)
                           for lx in (x+17, x-label_width-17)]
@@ -224,18 +260,25 @@ class Composer:
             if abs(ly-y) > 30:
                 draw.line((x, y, lx+label_width/2, ly+13), fill=color, width=1)
             draw.text((lx, ly), label, font=self.fonts[22], fill=BG, stroke_width=1, stroke_fill=(248, 248, 248))
-        draw.text((1264, 852), "Orange: first second | Blue: earlier", font=self.fonts[22], fill=TEXT)
-        draw.text((1264, 888), "Diamond: extrapolated | ?: uncertain", font=self.fonts[22], fill=MUTED)
+        if self.show_outcomes:
+            draw_outcome_legend(draw, 1264, 852, self.fonts[22])
+            draw.text((1264, 888), "Dashed ring: extrapolated | ?: uncertain", font=self.fonts[22], fill=MUTED)
+        else:
+            draw.text((1264, 852), "Orange: first second | Blue: earlier", font=self.fonts[22], fill=TEXT)
+            draw.text((1264, 888), "Diamond: extrapolated | ?: uncertain", font=self.fonts[22], fill=MUTED)
         draw.text((32, 912), "Green: person   Blue: hoop   Orange: observed ball", font=self.fonts[23], fill=TEXT)
         draw.text((32, 952), f"Shots released: {len(shown)} / {len(self.shots)}  |  No drawable position: {unavailable}", font=self.fonts[23], fill=MUTED)
         draw.text((1264, 930), self.spec["label"], font=self.fonts[22], fill=MUTED)
         status = self.projection["calibration_status"]
-        draw.text((32, 1004), f"Calibration: {status}  |  Marker colors show recency, not make/miss", font=self.fonts[22], fill=ACTIVE)
+        footer = "Outcome shown at the end of the saved shot clip" if self.show_outcomes else "Marker colors show recency, not make/miss"
+        draw.text((32, 1004), f"Calibration: {status}  |  {footer}", font=self.fonts[22], fill=ACTIVE)
+        if self.diagnostics and self.show_outcomes:
+            return self.diagnostics.compose(canvas, now, record, show_outcomes=True)
         return self.diagnostics.compose(canvas, now, record) if self.diagnostics else canvas
 
 
 def render_video(video, session, projection_path, output, start=0, end=None, layout="dashboard",
-                 replay_pose=True, model_dir=None, device=None):
+                 replay_pose=True, model_dir=None, device=None, *, outcomes_path=None):
     video, session, projection_path, output = map(Path, (video, session, projection_path, output))
     if output.exists():
         raise FileExistsError(f"Choose a new visualization directory: {output}")
@@ -244,22 +287,38 @@ def render_video(video, session, projection_path, output, start=0, end=None, lay
     count = frame_count(start, end)
     if layout not in ("dashboard", "tracking"):
         raise ValueError(f"Unknown layout: {layout}")
+    positions = projection["shots"]
+    outcome_provenance = {}
+    if outcomes_path is not None:
+        outcomes_path = Path(outcomes_path).resolve()
+        outcomes, outcomes_hash = read_outcomes(outcomes_path, projection["session"], projection["source_manifest_sha256"])
+        positions = joined_shots(projection, outcomes, manifest, spec["fields"])
+        times = {shot["shot_id"]: shot["last_source_timestamp"] for shot in manifest["shots"]}
+        for shot in positions:
+            reveal = times[shot["shot_id"]]
+            if not math.isfinite(reveal) or not (shot["release"]["source_timestamp"] <= reveal <=
+                                                 manifest["metadata"]["duration_seconds"]):
+                raise ValueError(f"Invalid last clip timestamp for shot {shot['shot_id']}")
+            shot["outcome_time_s"] = reveal
+        positions = [shot for shot in positions if shot["attempt_status"] != "invalid"]
+        outcome_provenance = {"outcomes_path": str(outcomes_path), "outcomes_sha256": outcomes_hash,
+                              "outcome_reveal": "last_source_timestamp"}
     diagnostics = None
     if layout == "dashboard":
         from .diagnostics import Diagnostics
         diagnostics = Diagnostics(session, manifest, records, replay_pose=replay_pose,
                                   model_dir=model_dir, device=device, start=start, end=end)
         diagnostics.calibration_status = projection["calibration_status"]
-    shots = sorted((s for s in projection["shots"] if start <= s["release"]["source_timestamp"] < end),
+    shots = sorted((s for s in positions if start <= s["release"]["source_timestamp"] < end),
                    key=lambda s: (s["release"]["source_timestamp"], s["shot_id"]))
-    composer = Composer(spec, projection, shots, start, end, diagnostics)
+    composer = Composer(spec, projection, shots, start, end, diagnostics, show_outcomes=outcomes_path is not None)
     output.mkdir(parents=True, exist_ok=False)
     report = {"schema_version": "1.0", "status": "running", "source_video": str(video.resolve()),
               "source_sha256": manifest["source_sha256"], "manifest_sha256": projection["source_manifest_sha256"],
               "projection_path": str(projection_path.resolve()), "projection_sha256": digest(projection_path),
               "source_range_s": [start, end], "fps": FPS, "resolution": list(SIZE), "audio": False,
               "calibration_status": projection["calibration_status"], "frame_count": count,
-              "duration_s": count / FPS, "shots": [], "layout": layout}
+              "duration_s": count / FPS, "shots": [], "layout": layout, **outcome_provenance}
     if diagnostics:
         report["diagnostics"] = diagnostics.provenance
     report_path = output / "run.json"
@@ -284,6 +343,13 @@ def render_video(video, session, projection_path, output, start=0, end=None, lay
             if not -1e-9 <= error < 1/FPS + 1e-9:
                 raise ValueError("Release synchronization exceeds one output frame")
             event["trigger_error_s"] = error
+        if outcomes_path is not None:
+            reveal = trigger_index(shot["outcome_time_s"], start)
+            drawn = event["position_drawable"] and shot["outcome_time_s"] < end and reveal < count
+            event.update(outcome_label=shot["outcome"]["label"], outcome_reveal_s=shot["outcome_time_s"],
+                         outcome_output_frame=reveal if drawn else None)
+            if drawn:
+                review.update(i for i in (reveal - 1, reveal) if 0 <= i < count)
         report["shots"].append(event)
     save_report()
     try:

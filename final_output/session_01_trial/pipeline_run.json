@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "session": "session_01_trial",
+  "source_video": "/Users/tomtsun/Downloads/session_01.mp4",
+  "status": "completed",
+  "phase": "complete",
+  "source_sha256": "1f3bd6c8bf2448b0146c4e0267435a8e0e14e443ee27ca71462cc1e718447322",
+  "source_manifest_sha256": "f546e9029554b08ce9faac09ac3484f0ef2a30e16f548c5e284411771389728a",
+  "stage1_manifest": "stage1_output/stage1_manifest.json",
+  "stage1_run": "stage1_intermediate/run.json",
+  "shot_count": 14,
+  "model_dir": null,
+  "latest_success": {
+    "projection": "stage2/runs/20261215T161405_479290Z_x71ykmhz/projection/court_projection.json",
+    "report": "stage2/runs/20261215T161405_479290Z_x71ykmhz/report/run.json",
+    "outcomes": "stage2/shot_outcomes.json",
+    "calibration_status": "unvalidated_preview",
+    "final_chart": "final_output/session_01_trial/court_outcomes.png",
+    "results": "stage2/runs/20261215T161405_479290Z_x71ykmhz/report/shot_results.json",
+    "coordinates": "stage2/runs/20261215T161405_479290Z_x71ykmhz/report/shot_results.csv",
+    "chart": "stage2/runs/20261215T161405_479290Z_x71ykmhz/report/court_outcomes.png"
+  },
+  "outcomes": "stage2/shot_outcomes.json",
+  "attempt": "stage2/runs/20261215T161405_479290Z_x71ykmhz",
+  "calibration_diagnostics": "stage2/runs/20261215T161405_479290Z_x71ykmhz/projection/line_validation.json"
+}

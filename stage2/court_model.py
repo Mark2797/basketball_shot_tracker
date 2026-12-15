@@ -385,7 +385,7 @@ def export_projection(handoff, manifest, reference, destination, H, annotation, 
     print(f"Outside calibration hull: {sum(row['outside_fit_hull'] is True for row in rows)}")
     print(f"Results: {destination}")
     print(f"Positions JSON: {destination / 'court_projection.json'}")
-    print(f"Outcome placeholders (existing decisions preserved): {outcomes_path}")
+    print(f"Shared outcomes: {outcomes_path}")
     print(f"Run index: {destination / 'run.json'}")
 
 
@@ -425,10 +425,17 @@ def main():
     reuse.add_argument("source_projection", type=Path)
     reuse.add_argument("destination", type=Path)
     reuse.add_argument("--outcomes", type=Path)
+    report = commands.add_parser("report", help="Join a saved court projection with Make/Miss outcomes")
+    report.add_argument("projection", type=Path)
+    report.add_argument("destination", type=Path)
+    report.add_argument("--outcomes", type=Path, help="Override the outcome JSON path recorded by the projection")
     args = parser.parse_args()
     try:
         if args.command == "annotate":
             annotate(args.handoff, args.annotation_json, args.fit_count, args.check_count, args.template)
+        elif args.command == "report":
+            from .outcome_report import export_report
+            print(export_report(args.projection, args.destination, args.outcomes))
         elif args.command == "reuse-h":
             project(args.handoff, None, args.destination, outcomes_path=args.outcomes,
                     reuse_projection=args.source_projection)

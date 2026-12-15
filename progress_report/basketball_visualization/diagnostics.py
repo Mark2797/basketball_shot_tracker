@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-from .renderer import BG, TEXT, MUTED, ACTIVE, font, read, digest
+from .renderer import BG, TEXT, MUTED, ACTIVE, draw_outcome_legend, font, read, digest
 
 PANEL = (24, 34, 51)
 GREEN = (92, 217, 148)
@@ -266,15 +266,19 @@ class Diagnostics:
         draw.text((right-draw.textlength(label, font=font(15)), 194), label, font=font(15), fill=MUTED)
         return image, (lo, hi, left, top, right, bottom)
 
-    def compose(self, tracking, now, record):
+    def compose(self, tracking, now, record, *, show_outcomes=False):
         canvas = Image.new("RGB", (1920, 1080), BG)
         draw = ImageDraw.Draw(canvas)
         draw.text((32, 22), "BASKETBALL / TRACKING + ANALYSIS + COURT", font=font(34), fill=TEXT)
         draw.text((32, 72), f"Source {now:.3f}s  |  Green: observations  Orange: thresholds / saved fits  White: time", font=font(20), fill=MUTED)
         canvas.paste(tracking.crop((32, 210, 1232, 885)).resize((1120, 630)), (32, 120))
         canvas.paste(tracking.crop((1264, 210, 1888, 834)).resize((600, 600)), (1280, 120))
-        draw.text((1280, 728), "Orange: new | Blue: earlier | Diamond: extrapolated", font=font(18), fill=TEXT)
-        draw.text((1280, 755), "?: uncertain | Colors do not indicate make/miss", font=font(18), fill=MUTED)
+        if show_outcomes:
+            draw_outcome_legend(draw, 1280, 728, font(18))
+            draw.text((1280, 755), "Dashed ring: extrapolated | ?: uncertain", font=font(18), fill=MUTED)
+        else:
+            draw.text((1280, 728), "Orange: new | Blue: earlier | Diamond: extrapolated", font=font(18), fill=TEXT)
+            draw.text((1280, 755), "?: uncertain | Colors do not indicate make/miss", font=font(18), fill=MUTED)
         plots, current = self.panels(now)
         status = shot_progress(current["shot"]["shot_id"] if current else None, self.selected_order)
         draw.text((32, 757), status, font=font(20), fill=TEXT)

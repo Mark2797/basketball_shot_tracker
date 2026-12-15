@@ -1,6 +1,75 @@
-# Stage 2 — Court projection and JSON handoff
+# Stage 2 — Court projection and Make/Miss
 
-**Successful projection now writes both images and JSON.** `court_projection.json` stores H and positions; `shot_outcomes.json` contains separate outcome placeholders. All current labels are `unknown`: Make/Miss classification has not been implemented.
+Stage 2 projects Stage 1 shooting locations onto a 2D half court and predicts
+Make/Miss from the shot clips. The [combined report](#make-miss-half-court-reports)
+shows both results and retains the calibration and localization flags.
+
+## Make/Miss half-court reports
+
+Green circles mark **Make**, red crosses mark **Miss**, and gray squares mark
+**Unknown**. A dashed ring marks extrapolation outside the validation hull when
+available, or outside the fit hull otherwise. A `?` by the shot ID marks an
+uncertain Stage 1 location. Every projected candidate remains in the JSON and
+CSV. Candidates reviewed as invalid and candidates without a drawable position
+are omitted from the chart and counted in its footer.
+
+The six reports below use the checked-in `shot_outcomes.json` files and the
+corresponding `custom_auto_reference_v1` projections. The charts are available
+under the repository's `final_output/<session>/` folders. All six have
+`unvalidated_preview` recorded as `calibration_status` in `shot_results.json`
+and `run.json`.
+
+| Session | Half-court chart | Candidates | Make | Miss |
+|---|---|---:|---:|---:|
+| `session_01` | [PNG](../final_output/session_01/court_outcomes.png) | 14 | 4 | 10 |
+| `session_01-2` | [PNG](../final_output/session_01-2/court_outcomes.png) | 7 | 3 | 4 |
+| `session_02` | [PNG](../final_output/session_02/court_outcomes.png) | 14 | 8 | 6 |
+| `session_02-2` | [PNG](../final_output/session_02-2/court_outcomes.png) | 12 | 8 | 4 |
+| `session_03` | [PNG](../final_output/session_03/court_outcomes.png) | 31 | 17 | 14 |
+| `session_03-2` | [PNG](../final_output/session_03-2/court_outcomes.png) | 10 | 5 | 5 |
+
+### Report from an existing projection
+
+```bash
+session_dir=stage2/stage_2_outputs/session_02
+python -m stage2.court_model report \
+  "$session_dir/runs/custom_auto_reference_v1/court_projection.json" \
+  "$session_dir/runs/custom_auto_outcomes_next"
+```
+
+A report uses the outcome path stored in the projection. Pass `--outcomes PATH`
+to select another outcome file for the same Stage 1 handoff. The tool checks the
+session, exact manifest hash, and shot IDs before writing `shot_results.json`,
+`shot_results.csv`, `court_outcomes.png`, and `run.json` in a new directory.
+Reports for projections created with `--shot-id` include that projected subset.
+
+### Predict, project, and report a Stage 1 handoff
+
+```bash
+handoff=outputs/session_02/stage1_output
+session_dir=stage2/stage_2_outputs/session_02
+outcomes="$session_dir/shot_outcomes_next.json"
+projection="$session_dir/runs/custom_auto_reference_next"
+
+python -m stage2.make_miss predict "$handoff" --outcomes "$outcomes"
+python -m stage2.court_model auto-project "$handoff" "$projection" \
+  --camera camera_1 --outcomes "$outcomes"
+python -m stage2.court_model report "$projection/court_projection.json" \
+  "$session_dir/runs/custom_auto_outcomes_next"
+```
+
+Choose new output paths for each run. For a manually calibrated court, use
+`project` or `reuse-h` with the same `--outcomes` path. Prediction reads the Stage 1
+manifest, each shot's `frames.json`, and its clip. Pass `--raw-detections PATH`
+to supply the matching Stage 1 intermediate cache for additional ball detections.
+Only the labeled evaluation commands require `openpyxl` and the Excel annotations.
+
+Each prediction uses three cues: the ball crossing through the hoop, the change
+in hoop-box area, and motion in the net. The two numeric thresholds are frozen at
+`0.13855` and `1.4605`. Net motion is normalized across the session and is
+unavailable with fewer than two distinct positive scores. Two observed cues
+must agree to label a shot `make` or `miss`. Missing or conflicting evidence
+can produce `unknown`. The confidence field reports agreement between cues.
 
 ## Automatic projection from one reference frame
 
@@ -124,10 +193,30 @@ traces come from the same camera view in the other numbered sessions.
 The right sideline stays out of the fit. Each view scores all four estimates
 against the same sideline reference and detected points selected with A.
 
-The batch summary is in `outputs/court_template/<run_name>/summary.json`.
+The table reports right-sideline P90 error in original-image pixels (lower is
+better). **Bold** indicates that the result passed both gates: sideline P90
+at most 15 px and P90 at most 5 px for each of the four fitted straight markings.
+
+| Session | A: Four straight markings | B: Add three-point arc | C: Add free-throw semicircle | D: Add both arcs |
+|---|---:|---:|---:|---:|
+| `session_01` | 49.9 | 50.1 | **1.8** | 65.5 |
+| `session_01-2` | **14.4** | 59.8 | 15.8 | 55.6 |
+| `session_02` | 18.2 | 115.6 | 33.2 | 130.3 |
+| `session_02-2` | 19.9 | 15.7 | **13.2** | 15.9 |
+| `session_03` | 36.4 | 25.5 | **14.1** | 21.8 |
+| `session_03-2` | 40.5 | **6.4** | **8.0** | **4.5** |
+| **Passed** | **1/6** | **1/6** | **4/6** | **1/6** |
+
+**Selected configuration: C**, the four straight markings plus the observed
+free-throw semicircle. It passed on four of the six videos and improved the
+sideline error over A on four. A alone passed on `session_01-2`, and none
+passed on `session_02`. This selection reflects the six-video comparison
+of court alignment. Shot-location accuracy still needs independent ground truth.
+
+See the [saved comparison report](../outputs/court_template/custom_auto_constraint_comparison_v1/summary.json).
+New batch summaries are written to `outputs/court_template/<run_name>/summary.json`.
 Each session stores a comparison report and four named overlays in its run
-directory. The mode produces diagnostics for the experiment and does not
-replace the default automatic shot projection.
+directory. The standalone `auto-project` command uses the four-straight-marking fit.
 
 ### Multi-frame background and outer-arc fit
 
@@ -178,7 +267,9 @@ In the reviewed runs under `stage2/stage_2_outputs/<session>/runs/custom_lines_r
 ```text
 stage2/
   README.md / README_ch.md         # English / local ignored Chinese guide
-  court_model.py                  # annotate / project CLI
+  court_model.py                  # annotation, projection, and report CLI
+  make_miss.py                    # session prediction and evaluation
+  outcome_report.py               # outcome join, CSV, and half-court chart
   court_annotator.py              # point-selection UI
   custom_court.py                 # current template
   geometry.py                     # loading, H fitting, point transforms
@@ -188,7 +279,7 @@ stage2/
   tests/                          # current and retained legacy tests
   legacy/manual_court.py          # old rectangle prototype, not the main CLI
 stage2/stage_2_outputs/<session>/
-  shot_outcomes.json              # shared outcomes: initially unknown
+  shot_outcomes.json              # shared predicted or reviewed outcomes
   runs/<run_name>/
     run.json                      # index: start here
     calibration.json              # exact annotation snapshot
@@ -252,7 +343,7 @@ ONE video's Stage 1 manifest + reference frame + court annotation
                           |
           ground_contact_point -> H -> relative court position
                           |
-         chart + projection JSON + CSV + shared outcome placeholders
+         chart + projection JSON + CSV + link to shared outcomes
 ```
 
 Each video gets its own H; cross-camera alignment and ORB are not required. The destination is the custom court, not another camera image. Ground points are transformed, not the whole video into a bird's-eye recording.
@@ -267,7 +358,7 @@ Each video gets its own H; cross-camera alignment and ORB are not required. The 
 
 Stage 1 estimates the last grounded pre-takeoff frame or a fallback. The preferred point is `(mean ankle x, person-box bottom y)`; otherwise it uses the person box's bottom center. Unavailable points are null. These are approximate original-image pixels, not measured court coordinates. H does not fix a wrong Stage 1 point.
 
-The new projection JSON also copies small **references** for later classification: `original_shot_id`, `candidate_id`, `release`, `keyframe`, `point_method` and `source_assets` containing `clip_path`, `frames_path`, `keyframes_path`, release/shot image paths. It does **not** currently open those clips or tracking files. Future classification can use `clip.mp4`, the ball/hoop/person observations in `frames.json`, release times and keyframe diagnostics. Asset paths resolve relative to the input manifest's directory; use stored source/clip timestamps rather than nominal-FPS arithmetic.
+The projection JSON retains `original_shot_id`, `candidate_id`, `release`, `keyframe`, `point_method`, and `source_assets` for tracing candidate results. `make_miss predict` consumes the clip and ball/hoop observations directly from the Stage 1 handoff. Asset paths resolve relative to the input manifest's directory. The predictor uses the stored source and clip timestamps.
 
 Keep the complete Stage 1 handoff. No inference rerun is needed. See the [Stage 1 interface](../stage1_pipeline/README.md) and [algorithm description](../stage1/README.md).
 
@@ -395,7 +486,8 @@ For example, with `session=session_02-2`, open `stage2/stage_2_outputs/session_0
 | `court_chart.png` | Numbered positions on the custom template |
 | `source_overlay.png` / `court_lines_overlay.png` | Source points / template lines projected back onto the image |
 | `undistorted_reference.png` | Additional image only when a distortion model is used |
-| Shared `shot_outcomes.json` | Candidate validity and unknown outcome placeholders, kept outside individual runs |
+| Shared `shot_outcomes.json` | Candidate validity and outcomes, kept outside individual projection runs |
+| `shot_results.json`, `shot_results.csv`, `court_outcomes.png` | Combined report with coordinates, outcome evidence, and the Make/Miss chart |
 
 The custom sketch has a top baseline, narrow lane, lower free-throw semicircle and outer arc. Proportions are not measured NBA or other regulation dimensions. H maps to **1000 × 1000 template pixels**. `court_x_relative`/`court_y_relative` have the baseline center as origin, x right, y into court; one unit is the drawn court width, not feet/meters.
 
@@ -408,16 +500,17 @@ The projection records `source_manifest_sha256` (SHA-256 of the exact manifest b
 - `UNVALIDATED PREVIEW - CHECK GATE NOT ENFORCED` appears for manual `--preview-only` runs and automatic runs that export an unvalidated preview. Each run retains its check results.
 - `CUSTOM COURT (RELATIVE)` identifies the custom template. Coordinates are expressed in units of the drawn court width.
 
-## 5. Outcome JSON: implemented placeholders, classifier not implemented
+## 5. Outcome JSON
 
-The initializer now creates the following **real output**; this excerpt includes only the first candidate:
+If the projection has no outcome file yet, it initializes one with `unknown`
+labels. This example shows the shared format for one candidate.
 
 ```json
 {
   "schema_version": "1.0",
   "session": "session_01",
   "source_manifest_sha256": "095db2a9bd4306473a8a023ed6c81ce82ff783e7023b8b2f19730b4ad1240647",
-  "source_manifest_path": "../stage1_output/stage1_manifest.json",
+  "source_manifest_path": "../../../outputs/session_01/stage1_output/stage1_manifest.json",
   "source_assets_path_base": "source_manifest_directory",
   "shots": [
     {
@@ -441,18 +534,28 @@ The initializer now creates the following **real output**; this excerpt includes
 | `schema_version`, `session`, `source_manifest_sha256` | Outcome format and exact Stage 1 input version |
 | `source_manifest_path`, `source_assets_path_base` | Locate source assets; here the manifest path is relative to the outcome file's directory |
 | `shot_id`, `original_shot_id`, `candidate_id` | Retained ID and earlier extraction/detection identities when available |
-| `attempt_status` | Starts `unreviewed`; future review may set `valid` or `invalid` |
-| `outcome.label` | Starts `unknown`; future classification may set `make` or `miss` |
-| `outcome.method`, `outcome.confidence` | Start null; later record model/version or review method and an optional meaningful score |
-| `outcome.evidence` | Starts empty; later cite clip/tracking references and source/clip times or frame IDs |
+| `attempt_status` | `unreviewed`, `valid`, or `invalid` |
+| `outcome.label` | `unknown`, `make`, or `miss` |
+| `outcome.method`, `outcome.confidence` | Prediction or review method and the reported agreement, when available |
+| `outcome.evidence` | Cue measurements, thresholds, and reasons for unavailable evidence |
 
 Outcomes include **all retained Stage 1 candidates**, even if a run uses `--shot-id`. Reprojection using the same source version never rewrites an existing matching outcome file, preserving labels, evidence and even file formatting. A different manifest hash or candidate list is rejected; choose a new `--outcomes` path instead. Source versions are identified by exact bytes, so reformatting the input manifest also creates a different hash.
 
-Join position and outcome records by **(source_manifest_sha256, session, shot_id)**. Location reliability, candidate validity and outcome are independent: a missing position need not prevent outcome judgment, and an invalid candidate is not a Miss. Do not infer a score or outcome from missing detections. Keep evaluation ground truth in separate files, not model-prediction fields. No Make/Miss classifier or outcome editor is implemented yet.
+The report joins position and outcome records by **(source_manifest_sha256, session, shot_id)**. The outcome file records prediction and attempt review status separately. The chart omits candidates reviewed as invalid. Evaluation ground truth stays in the annotation files.
 
 ## 6. What remains / evaluation
 
-Review floor-point identities and outer-arc/template mismatch before claiming accurate court calibration. Complete the other development views, estimate radial k1 from real straight lines and compare raw/corrected results with identical court annotations. The restricted model fixes the principal point at image center and `fx=fy=max(width,height)`; it is not measured phone intrinsics. Then implement Make/Miss classification and final evaluation.
+Review floor-point identities and the outer-arc/template mismatch before claiming accurate court calibration. Complete the other development views, estimate radial k1 from real straight lines and compare raw/corrected results with identical court annotations.
+
+The saved classifier achieved **85.0% (34/40)** on the fixed held-out sessions
+and **89.2%** on average over ten session-level splits. With abstention enabled
+and the optional raw cache supplied, the held-out result is **85.0% (34/40)**
+among classified, labeled attempts, with **one Unknown among 41 candidates**.
+The Unknown had no matched annotation. On development data it achieved
+**97.8% (44/45)** among classified, labeled attempts, with two Unknowns among
+47 candidates. Run `python -m stage2.make_miss --splits 10` for the original split
+experiment or `python -m stage2.make_miss --abstain` for coverage and accuracy
+using the new predictor.
 
 Development: `session_01`, `session_01-2`, `session_02`, `session_02-2`. Final evaluation: `session_03`, `session_03-2` after pipeline rules are frozen. Do not use their shot truth to select templates, thresholds or methods. Stage 1 records prior inspection of unlabeled test outputs; see [results and limitations](../STAGE1_RESULTS.md).
 
@@ -460,7 +563,8 @@ Development: `session_01`, `session_01-2`, `session_02`, `session_02-2`. Final e
 
 | File or folder | Purpose |
 |---|---|
-| `court_model.py` | CLI for annotation, projection, and reusing H |
+| `court_model.py` | CLI for annotation, projection, reusing H, and combined reports |
+| `make_miss.py`, `outcome_report.py` | Make/Miss inference, evaluation, and result charts |
 | `court_annotator.py`, `custom_court.py` | Manual annotation interface and custom court template |
 | `geometry.py`, `artifacts.py` | Load Stage 1 data, transform coordinates, and save projections and outcomes |
 | `annotations/` | Manual calibration files for fitting H. To reuse H directly, use the source run’s `court_projection.json`. |

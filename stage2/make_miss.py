@@ -1,13 +1,21 @@
 import argparse
 import csv
 import json
+import math
 import random
 import statistics as st
+import sys
+from collections import Counter
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import cv2
 import numpy as np
-import openpyxl
+
+if __package__:
+    from .artifacts import outcome_document, relative_path, source_provenance, write_new
+else:
+    from artifacts import outcome_document, relative_path, source_provenance, write_new
 
 ROOT = Path(__file__).resolve().parents[1]
 DEV = ["session_01", "session_01-2", "session_02", "session_02-2"]
@@ -28,6 +36,9 @@ AREA_WINDOW = 1.0
 MIN_CONF = 0.4
 WIN_X, WIN_UP, WIN_DOWN = 5.0, 7.0, 5.0
 MAX_JUMP = 2.5
+DEV_THRESHOLDS = (0.13855, 1.4605)
+PREDICTION_METHOD = "make_miss vote with abstention v1"
+LEGACY_METHOD = "make_miss.py 2-of-3 vote (through the hoop, hoop-box change, net motion; thresholds tuned on dev only)"
 
 
 def area(b):
@@ -43,6 +54,8 @@ def seconds(t):
 
 
 def load_labels(session):
+    import openpyxl
+
     path = ROOT / "data" / "annotations" / f"{session}.mp4_log.xlsx"
     if not path.exists():
         return []
@@ -67,7 +80,10 @@ def match_shots(shots, labels):
 
 def hoop_box(frames):
     boxes = [f["hoop"]["bbox"] for f in frames if (f.get("hoop") or {}).get("bbox")]
-    return [st.median(b[i] for b in boxes) for i in range(4)] if boxes else None
+    if not boxes:
+        return None
+    hoop = [st.median(b[i] for b in boxes) for i in range(4)]
+    return hoop if all(map(math.isfinite, hoop)) and hoop[2] > hoop[0] and hoop[3] > hoop[1] else None
 
 
 def raw_detections(session):
@@ -160,44 +176,64 @@ def through_hoop(track, hoop):
     return False
 
 
-def hoop_change(frames, track, t0):
+def hoop_change(frames, track, t0, *, require_full_window=False):
     raw = [(f["source_timestamp"], f["hoop"]["raw_bbox"]) for f in frames
            if (f.get("hoop") or {}).get("raw_bbox") and f["hoop"].get("status") not in ("fallback", "missing")]
-    base = [b for t, b in raw if t < t0] or [b for _, b in raw[:10]]
+    base = [b for t, b in raw if t < t0]
+    if not base and not require_full_window:
+        base = [b for _, b in raw[:10]]
     near = [o for o in track if o["v"] >= -0.1 and abs(o["u"]) < 1.0]
     if not base or not near:
-        return 0.0
+        return None
     a0 = st.median(area(b) for b in base)
     tc = near[0]["t"]
-    return max((abs(area(b) - a0) / a0 for t, b in raw if tc - 0.05 <= t <= tc + AREA_WINDOW), default=0.0)
+    if a0 <= 0:
+        return None
+    if require_full_window and (frames[-1]["source_timestamp"] < tc + AREA_WINDOW or
+                                not any(tc < t <= tc + AREA_WINDOW for t, _ in raw)):
+        return None
+    return max((abs(area(b) - a0) / a0 for t, b in raw if tc - 0.05 <= t <= tc + AREA_WINDOW),
+               default=None)
 
 
-def net_motion(clip, frames, hoop, balls, t_from):
-    x1, x2 = int(hoop[0]), int(hoop[2])
-    y1, y2 = int(hoop[1] + NET_TOP * (hoop[3] - hoop[1])), int(hoop[3])
+def net_motion(clip, frames, hoop, balls, t_from, *, require_full_window=False):
+    x1, x2 = max(0, int(hoop[0])), int(hoop[2])
+    y1, y2 = max(0, int(hoop[1] + NET_TOP * (hoop[3] - hoop[1]))), int(hoop[3])
+    if x2 <= x1 or y2 <= y1 or not Path(clip).is_file():
+        return None
     times = {f["clip_frame_id"]: f["source_timestamp"] for f in frames}
     cap = cv2.VideoCapture(str(clip))
     prev, values, cid = None, [], 0
-    while True:
-        ok, img = cap.read()
-        if not ok:
-            break
-        gray = cv2.GaussianBlur(cv2.cvtColor(img[y1:y2, x1:x2], cv2.COLOR_BGR2GRAY), (3, 3), 0).astype(np.float32)
-        if prev is not None and gray.shape == prev.shape:
-            diff = np.abs(gray - prev)
-            mask = np.ones_like(diff, dtype=bool)
-            b = balls.get(cid) or balls.get(cid - 1)
-            if b:
-                mask[max(0, int(b[1]) - 6 - y1):max(0, int(b[3]) + 6 - y1),
-                     max(0, int(b[0]) - 6 - x1):max(0, int(b[2]) + 6 - x1)] = False
-            if mask.mean() > 0.3:
-                values.append((times.get(cid), float(diff[mask].mean())))
-        prev, cid = gray, cid + 1
-    cap.release()
+    try:
+        while cid in times:
+            ok, img = cap.read()
+            if not ok:
+                break
+            crop = img[y1:y2, x1:x2]
+            if not crop.size:
+                return None
+            gray = cv2.GaussianBlur(cv2.cvtColor(crop, cv2.COLOR_BGR2GRAY), (3, 3), 0).astype(np.float32)
+            if prev is not None and gray.shape == prev.shape:
+                diff = np.abs(gray - prev)
+                mask = np.ones_like(diff, dtype=bool)
+                b = balls.get(cid) or balls.get(cid - 1)
+                if b:
+                    mask[max(0, int(b[1]) - 6 - y1):max(0, int(b[3]) + 6 - y1),
+                         max(0, int(b[0]) - 6 - x1):max(0, int(b[2]) + 6 - x1)] = False
+                if mask.mean() > 0.3:
+                    values.append((times[cid], float(diff[mask].mean())))
+            prev, cid = gray, cid + 1
+    finally:
+        cap.release()
     values = [(t, v) for t, v in values if t is not None]
-    early = [v for t, v in values if t < t_from - 0.5] or [v for _, v in values]
+    early = [v for t, v in values if t < t_from - 0.5]
+    window = [v for t, v in values if t_from <= t <= t_from + NET_WINDOW]
+    if require_full_window and (not early or not window or times.get(cid - 1, -math.inf) < t_from + NET_WINDOW):
+        return None
+    if not early:
+        early = [v for _, v in values]
     noise = st.median(early) if early else 0.0
-    peak = max((v for t, v in values if t_from <= t <= t_from + NET_WINDOW), default=0.0)
+    peak = max(window, default=0.0)
     return peak / (noise + 0.25)
 
 
@@ -214,6 +250,160 @@ def otsu(values):
     return split
 
 
+def measure_shot(shot, frames, raw, clip, *, require_full_window=False):
+    signals = {"through_hoop": None, "hoop_change": None, "net_score": None}
+    if not frames:
+        return signals
+    release = (shot.get("release") or {}).get("source_timestamp")
+    if require_full_window and (release is None or not math.isfinite(release) or
+                                not frames[0]["source_timestamp"] <= release <= frames[-1]["source_timestamp"]):
+        return signals
+    t0 = frames[0]["source_timestamp"] if release is None else release
+    hoop = hoop_box(frames)
+    if hoop is None:
+        return signals
+    track = track_ball(frames, raw, hoop, t0)
+    entry = rim_entry(track)
+    near = [o for o in track if -1.5 < o["v"] < 1.5 and abs(o["u"]) < 1.5]
+    t_rim = entry["t"] if entry else (near[0]["t"] if near else None)
+    crossed = through_hoop(track, hoop)
+    if crossed or not require_full_window:
+        signals["through_hoop"] = crossed
+    elif t_rim is not None and track[0]["t"] < t_rim and frames[-1]["source_timestamp"] >= t_rim + THROUGH_WINDOW:
+        # A visible ball exiting the rim region supports a negative vote.
+        # A track that disappears at the rim leaves crossing unobserved.
+        if any(t_rim < o["t"] <= t_rim + THROUGH_WINDOW and
+               (o["v"] >= 1.0 or (o["v"] >= 0 and abs(o["u"]) >= SPAN_OUT)) for o in track):
+            signals["through_hoop"] = False
+    change = hoop_change(frames, track, t0, require_full_window=require_full_window)
+    if change is not None:
+        signals["hoop_change"] = round(change, 4)
+    if t_rim is not None:
+        balls = {o["cid"]: o["bbox"] for o in track}
+        motion = net_motion(clip, frames, hoop, balls, t_rim, require_full_window=require_full_window)
+        if motion is not None:
+            signals["net_score"] = round(motion, 3)
+    return signals
+
+
+def handoff_asset(handoff, value):
+    path = (handoff / value).resolve()
+    if not path.is_relative_to(handoff):
+        raise ValueError(f"Stage 1 asset is outside the handoff: {value}")
+    return path
+
+
+def prediction_raw(path, manifest):
+    if path is None:
+        return {}
+    document = json.loads(path.read_text(encoding="utf-8"))
+    if document.get("metadata") != manifest["metadata"]:
+        raise ValueError("Raw detection metadata does not match the Stage 1 manifest")
+    run_path = path.with_name("run.json")
+    if path.name == "raw_detections.json" and run_path.is_file():
+        run = json.loads(run_path.read_text(encoding="utf-8"))
+        if run.get("source_sha256") != manifest.get("source_sha256"):
+            raise ValueError("Raw detection run does not match the Stage 1 source video hash")
+    by_frame = {record["frame_id"]: record for record in document["frames"]}
+    if len(by_frame) != len(document["frames"]):
+        raise ValueError("Raw detections have duplicate frame IDs")
+    return by_frame
+
+
+def measure_session(handoff, manifest, raw, *, require_full_window=True):
+    rows = []
+    for shot in manifest["shots"]:
+        path = handoff_asset(handoff, shot["frames_path"])
+        frames = []
+        if path.is_file():
+            sidecar = json.loads(path.read_text(encoding="utf-8"))
+            if sidecar.get("shot_id") != shot["shot_id"]:
+                raise ValueError(f"Stage 1 shot ID does not match {path}")
+            frames = sidecar["frames"]
+        for frame in frames:
+            candidate_frame = raw.get(frame["source_frame_id"])
+            if candidate_frame is not None and not math.isclose(
+                    candidate_frame["timestamp"], frame["source_timestamp"], rel_tol=0, abs_tol=2e-6):
+                raise ValueError(f"Raw detection timestamp does not match Stage 1 at frame {frame['source_frame_id']}")
+        clip = handoff_asset(handoff, shot["clip_path"])
+        rows.append(measure_shot(shot, frames, raw, clip, require_full_window=require_full_window))
+    return rows
+
+
+def session_net_reference(rows):
+    positive = [row["net_score"] for row in rows if row["net_score"] is not None and row["net_score"] > 0]
+    return otsu(positive) if len(set(positive)) >= 2 else None
+
+
+def observed_outcome(row, net_reference):
+    through, change, net = row["through_hoop"], row["hoop_change"], row["net_score"]
+    hoop_threshold, net_threshold = DEV_THRESHOLDS
+    normalized = round(net / net_reference, 4) if net is not None and net_reference is not None else None
+    checks = (through, change >= hoop_threshold if change is not None else None,
+              normalized >= net_threshold if normalized is not None else None)
+    make = checks.count(True)
+    miss = checks.count(False)
+    observed = make + miss
+    label = "make" if make >= 2 else "miss" if miss >= 2 else "unknown"
+    crossing_note = {None: "unavailable (rim track or time coverage missing)", True: "yes", False: "no"}
+    evidence = [f"Through the hoop: {crossing_note[through]}"]
+    evidence.append(f"Hoop box change: {change:.4f} (threshold {hoop_threshold})" if change is not None else
+                    "Hoop box change: unavailable (baseline, rim contact or post-contact boxes missing)")
+    evidence.append(f"Net motion: {normalized:.4f} session-normalized (threshold {net_threshold})"
+                    if normalized is not None else
+                    "Net motion: unavailable (decoded time window or session reference missing)")
+    evidence.append(f"{make} make, {miss} miss, {3 - observed} unavailable")
+    return {"label": label, "method": PREDICTION_METHOD,
+            "confidence": f"{max(make, miss)}/{observed} observed checks agree" if label != "unknown" else None,
+            "evidence": evidence}
+
+
+def predict_handoff(handoff, path, raw_path=None, *, legacy=False):
+    handoff = Path(handoff).resolve()
+    path = Path(path)
+    if path.exists():
+        raise FileExistsError(f"Choose a new --outcomes path: {path}")
+    manifest = json.loads((handoff / "stage1_manifest.json").read_text(encoding="utf-8"))
+    if manifest.get("schema_version") != "1.0":
+        raise ValueError("Expected Stage 1 manifest schema 1.0")
+    provenance = source_provenance(handoff, manifest, path.parent)
+    document = outcome_document(path, handoff, manifest, handoff.parent.name, provenance["source_manifest_sha256"])
+    raw_path = Path(raw_path) if raw_path is not None else None
+    rows = measure_session(handoff, manifest, prediction_raw(raw_path, manifest), require_full_window=not legacy)
+    if legacy:
+        rows = [legacy_signals(row) for row in rows]
+        net_reference = normalize_legacy_net(rows)
+    else:
+        net_reference = session_net_reference(rows)
+    if source_provenance(handoff, manifest, path.parent) != provenance:
+        raise ValueError("Stage 1 manifest changed while prediction was running")
+    document["prediction"] = {"method": LEGACY_METHOD if legacy else PREDICTION_METHOD,
+                              "thresholds": dict(zip(("hoop_change", "net_motion"), DEV_THRESHOLDS)),
+                              "session_net_reference": net_reference,
+                              "raw_detections_path": relative_path(raw_path, path.parent) if raw_path else None}
+    for shot, row in zip(document["shots"], rows):
+        shot["outcome"] = legacy_outcome(row, DEV_THRESHOLDS) if legacy else observed_outcome(row, net_reference)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=".outcome-", dir=path.parent) as temp:
+        pending = Path(temp) / path.name
+        write_new(pending, document)
+        path.hardlink_to(pending)
+    return document
+
+
+def legacy_signals(signals):
+    return {"through_hoop": bool(signals["through_hoop"]), "hoop_change": signals["hoop_change"] or 0.0,
+            "net_score": signals["net_score"] or 0.0}
+
+
+def normalize_legacy_net(rows):
+    scores = [row["net_score"] for row in rows if row["net_score"]]
+    reference = otsu(scores) if scores else 1.0
+    for row in rows:
+        row["net_norm"] = round(row["net_score"] / reference, 4)
+    return reference
+
+
 def collect(sessions):
     rows = []
     for session in sessions:
@@ -224,28 +414,14 @@ def collect(sessions):
         raw = raw_detections(session)
         for i, shot in enumerate(manifest["shots"]):
             frames = json.loads((root / shot["frames_path"]).read_text())["frames"]
-            t0 = shot["release"]["source_timestamp"] if shot.get("release") else frames[0]["source_timestamp"]
+            signals = measure_shot(shot, frames, raw, root / shot["clip_path"])
             row = {"session": session, "split": "dev" if session in DEV else "heldout", "shot_id": shot["shot_id"],
                    "truth": labels[matches[i]]["label"] if i in matches else ("Unmatched" if labels else "Unknown"),
-                   "through_hoop": False, "hoop_change": 0.0, "net_score": 0.0}
-            hoop = hoop_box(frames)
-            if hoop:
-                track = track_ball(frames, raw, hoop, t0)
-                entry = rim_entry(track)
-                near = [o for o in track if -1.5 < o["v"] < 1.5 and abs(o["u"]) < 1.5]
-                t_rim = entry["t"] if entry else (near[0]["t"] if near else None)
-                row["through_hoop"] = through_hoop(track, hoop)
-                row["hoop_change"] = round(hoop_change(frames, track, t0), 4)
-                if t_rim is not None:
-                    balls = {o["cid"]: o["bbox"] for o in track}
-                    row["net_score"] = round(net_motion(root / shot["clip_path"], frames, hoop, balls, t_rim), 3)
+                   **legacy_signals(signals)}
             rows.append(row)
     for session in sessions:
         in_session = [r for r in rows if r["session"] == session]
-        scores = [r["net_score"] for r in in_session if r["net_score"]]
-        ref = otsu(scores) if scores else 1.0
-        for r in in_session:
-            r["net_norm"] = round(r["net_score"] / ref, 4)
+        normalize_legacy_net(in_session)
     return rows
 
 
@@ -289,8 +465,13 @@ def evidence(r, k):
             f"{sum((through, hoop, net))} of 3 checks say make"]
 
 
+def legacy_outcome(row, thresholds):
+    votes = sum(checks(row, thresholds))
+    return {"label": predict(row, thresholds).lower(), "method": LEGACY_METHOD,
+            "confidence": f"{max(votes, 3 - votes)}/3 checks agree", "evidence": evidence(row, thresholds)}
+
+
 def write_outcomes(rows, k):
-    method = "make_miss.py 2-of-3 vote (through the hoop, hoop-box change, net motion; thresholds tuned on dev only)"
     for session in sorted({r["session"] for r in rows}):
         path = ROOT / "stage2" / "stage_2_outputs" / session / "shot_outcomes.json"
         if not path.exists():
@@ -301,9 +482,7 @@ def write_outcomes(rows, k):
         for shot in doc["shots"]:
             r = by_id.get(shot["shot_id"])
             if r:
-                votes = sum(checks(r, k))
-                shot["outcome"] = {"label": predict(r, k).lower(), "method": method,
-                                   "confidence": f"{max(votes, 3 - votes)}/3 checks agree", "evidence": evidence(r, k)}
+                shot["outcome"] = legacy_outcome(r, k)
         path.write_text(json.dumps(doc, indent=2) + "\n")
         print(f"  wrote {path.relative_to(ROOT)}")
 
@@ -319,15 +498,69 @@ def show_k(k):
     return f"hoop {k[0]:.3f}, net {k[1]:.2f}"
 
 
-def main():
+def evaluate_abstention(sessions):
+    results = {"dev": Counter(), "heldout": Counter()}
+    for session in sessions:
+        root = ROOT / "outputs" / session / "stage1_output"
+        manifest = json.loads((root / "stage1_manifest.json").read_text(encoding="utf-8"))
+        labels = load_labels(session)
+        matches = match_shots(manifest["shots"], labels)
+        raw_path = root.parent / "stage1_intermediate" / "raw_detections.json"
+        rows = measure_session(root, manifest, prediction_raw(raw_path if raw_path.is_file() else None, manifest))
+        reference = session_net_reference(rows)
+        counts = results["dev" if session in DEV else "heldout"]
+        for i, row in enumerate(rows):
+            prediction = observed_outcome(row, reference)["label"]
+            counts["candidates"] += 1
+            counts["unknown"] += prediction == "unknown"
+            truth = labels[matches[i]]["label"].lower() if i in matches else None
+            if truth in ("make", "miss"):
+                counts["labeled"] += 1
+                counts["decided"] += prediction != "unknown"
+                counts["correct"] += prediction == truth
+    for split, counts in results.items():
+        if not counts["candidates"]:
+            continue
+        unknown = counts["unknown"] / counts["candidates"]
+        accuracy = f"{counts['correct'] / counts['decided']:.1%}" if counts["decided"] else "n/a"
+        print(f"{split}: unknown {unknown:.1%} ({counts['unknown']}/{counts['candidates']} candidates), "
+              f"accuracy on decided {accuracy} ({counts['correct']}/{counts['decided']}; "
+              f"{counts['labeled']} labeled attempts)")
+
+
+def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] == "predict":
+        parser = argparse.ArgumentParser(prog="%(prog)s predict",
+                                         description="Predict Make/Miss for one Stage 1 handoff.")
+        parser.add_argument("handoff", type=Path)
+        parser.add_argument("--outcomes", type=Path, required=True, help="New output JSON path")
+        parser.add_argument("--raw-detections", type=Path, help="Optional raw detection cache from this Stage 1 run")
+        args = parser.parse_args(argv[1:])
+        try:
+            document = predict_handoff(args.handoff, args.outcomes, args.raw_detections)
+        except (ValueError, OSError, cv2.error) as error:
+            parser.exit(1, f"Error: {error}\n")
+        counts = Counter(shot["outcome"]["label"] for shot in document["shots"])
+        print(f"{document['session']}: {counts['make']} make, {counts['miss']} miss, "
+              f"{counts['unknown']} unknown. Saved {args.outcomes}")
+        return
+
     parser = argparse.ArgumentParser(description="Make/miss classifier: 2-of-3 vote (through the hoop, hoop-box change, net motion).")
     parser.add_argument("--dev-only", action="store_true", help="only process and score the development sessions")
     parser.add_argument("--loso", action="store_true", help="leave-one-session-out evaluation")
     parser.add_argument("--splits", type=int, metavar="N", help="mean accuracy over N random session-level splits (tune on 4, test on 2)")
     parser.add_argument("--write-outcomes", action="store_true", help="fill stage2/stage_2_outputs/<session>/shot_outcomes.json")
-    args = parser.parse_args()
+    parser.add_argument("--abstain", action="store_true", help="evaluate the new predictor and report Unknown coverage")
+    parser.epilog = "Use 'predict --help' to classify a new Stage 1 handoff."
+    args = parser.parse_args(argv)
 
     sessions = DEV if args.dev_only else DEV + HELDOUT
+    if args.abstain:
+        if args.loso or args.splits is not None or args.write_outcomes:
+            parser.error("--abstain evaluates the frozen thresholds without writing outcomes")
+        evaluate_abstention(sessions)
+        return
     print(f"Running the 2-of-3 vote on {len(sessions)} sessions...")
     rows = collect(sessions)
 

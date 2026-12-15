@@ -1,17 +1,19 @@
 """Compare reference-frame fits on one fixed, held-out sideline per session."""
 
+from pathlib import Path
+from shutil import copyfile
 from tempfile import TemporaryDirectory
 
 import cv2
 import numpy as np
 
-from .artifacts import write_new
+from .artifacts import relative_path, write_new
 from .auto_arc import find_free_throw_arc
 from .auto_court import reference_person_box
 from .auto_project import _overlapping_samples, _p90, _reference_sources
-from .court_lines import DEFAULT_MAX_PX, evidence_image, save_image
+from .court_lines import DEFAULT_MAX_PX, evidence_image, read_json, reference_hash, save_image
 from .custom_court import MODEL
-from .geometry import transform
+from .geometry import load_handoff, transform
 from .line_geometry import line_errors, refine_homography
 
 COMBINATIONS = {
@@ -22,6 +24,55 @@ COMBINATIONS = {
 }
 ERRORS = (ValueError, OSError, np.linalg.LinAlgError, cv2.error)
 STRAIGHT_MAX_PX = 5
+
+
+def project_saved_c(handoff, manifest, destination, *, project_root, outcomes_path):
+    """Apply the saved C fit only to the source video and reference frame it was fitted on."""
+    from .court_model import export_projection
+
+    runs_root = project_root / "stage2" / "stage_2_outputs"
+    for comparison_path in sorted(runs_root.glob(
+            "session_*/runs/custom_auto_constraint_comparison_v1/constraint_comparison.json")):
+        baseline_path = comparison_path.parent.parent / "custom_auto_reference_v1" / "court_projection.json"
+        baseline = read_json(baseline_path)
+        if baseline["source_video_sha256"] != manifest["source_sha256"]:
+            continue
+        saved_handoff = (baseline_path.parent / baseline["source_manifest_path"]).resolve().parent
+        saved_manifest, saved_reference = load_handoff(saved_handoff)
+        if saved_manifest["reference_frame"]["source_frame_id"] != manifest["reference_frame"]["source_frame_id"]:
+            continue
+        _, reference = load_handoff(handoff)
+        if (reference_hash(saved_handoff, saved_manifest) != baseline["annotation"]["reference_sha256"]
+                or not np.array_equal(reference, saved_reference)):
+            continue
+
+        comparison = read_json(comparison_path)
+        if comparison["groups"]["A"]["source_to_court_homography"] != baseline["source_to_court_homography"]:
+            raise ValueError(f"Saved C calibration does not match its baseline: {comparison_path}")
+        group = comparison["groups"]["C"]
+        passed = group["status"] == "passed"
+        straight = baseline["held_out_line_validation"]["observations"]
+        semicircle = comparison["evidence"]["free_throw_arc"]["points_image"]
+        sideline = comparison["evidence"]["right_sideline"]["points_image"]
+        points = [point for marking in straight.values() if marking["role"] == "fit" for point in marking["image"]]
+        fit = [(point, None) for point in points + semicircle]
+        annotation = {**baseline["annotation"], "session": Path(handoff).parent.name,
+                      "method": "saved_constraint_c", "reference_sha256": reference_hash(handoff, manifest),
+                      "calibration_source": relative_path(comparison_path, destination),
+                      "calibration_source_session": comparison["session"]}
+        check_gate = {"enforced": passed, "passed": passed, "feature": "right_sideline",
+                      "threshold_image_px": comparison["sideline_p90_limit_image_px"],
+                      "straight_threshold_image_px": comparison["straight_p90_limit_image_px"]}
+        export_projection(
+            handoff, manifest, reference, destination, np.asarray(group["source_to_court_homography"]),
+            annotation, [], fit, fit, "automatic_sideline_check_passed" if passed else "unvalidated_preview",
+            check_gate, [], [], outcomes_path=outcomes_path, preview_only=not passed,
+            line_validation=group, validation_points=np.asarray(sideline) if passed else None, quiet=True,
+        )
+        write_new(destination / "line_validation.json", group)
+        copyfile(comparison_path.parent / group["overlay"], destination / "line_validation_overlay.png")
+        return True
+    return False
 
 
 def _detect_semicircle(target):

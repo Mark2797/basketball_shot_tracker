@@ -13,7 +13,7 @@ import numpy as np
 from PIL import Image
 
 from progress_report.basketball_visualization.renderer import (
-    ACTIVE, Composer, digest, frame_count, load_inputs,
+    ACTIVE, OUTCOME_RGB, PENDING, Composer, digest, frame_count, load_inputs,
     marker_xy, render_video, trigger_index, validate_range, visible_shots,
 )
 from progress_report.basketball_visualization.cli import execute, parser
@@ -149,6 +149,38 @@ class RenderingTests(unittest.TestCase):
             validate_range(0, 2, 1)
         self.assertEqual(frame_count(0, 1), 30)
         self.assertEqual(trigger_index(.1, 0), 3)
+
+    def test_outcome_switches_from_pending_at_last_clip_frame(self):
+        for shot, projection, reveal in zip(self.manifest["shots"], self.projection["shots"], (.15, .25)):
+            shot["last_source_timestamp"] = reveal
+            projection["session"] = self.session.name
+        write(self.manifest_path, self.manifest)
+        self.projection["source_manifest_sha256"] = digest(self.manifest_path)
+        write(self.projection_path, self.projection)
+        outcomes = self.root / "outcomes.json"
+        write(outcomes, {"schema_version": "1.0", "session": self.session.name,
+                         "source_manifest_sha256": self.projection["source_manifest_sha256"], "shots": [
+                             {"shot_id": shot["shot_id"], "attempt_status": "unreviewed", "outcome": {"label": "make"}}
+                             for shot in self.manifest["shots"]]})
+        out = self.root / "revealed"
+        render_video(self.video, self.session, self.projection_path, out, 0, .19, layout="tracking", outcomes_path=outcomes)
+        result = json.loads((out / "run.json").read_bytes())
+        self.assertEqual(result["outcomes_sha256"], digest(outcomes))
+        self.assertEqual(result["shots"][0]["outcome_output_frame"], 5)
+        self.assertTrue((out / "preview_000004.jpg").is_file())
+        self.assertTrue((out / "preview_000005.jpg").is_file())
+
+        shot = {**self.projection["shots"][0], "outcome_time_s": .15, "outcome": {"label": "make"}}
+        spec = template_spec(self.projection["court_model"])
+        composer = Composer(spec, self.projection, [shot], 0, .19, show_outcomes=True)
+        source = Image.new("RGB", (160, 120))
+        x, y = map(round, marker_xy(shot, spec))
+        self.assertEqual(composer.render(source, self.records[0], 4).getpixel((x, y)), PENDING)
+        self.assertEqual(composer.render(source, self.records[0], 5).getpixel((x, y - 8)), OUTCOME_RGB["make"])
+        cropped = self.root / "pending"
+        render_video(self.video, self.session, self.projection_path, cropped, 0, .15,
+                     layout="tracking", outcomes_path=outcomes)
+        self.assertIsNone(json.loads((cropped / "run.json").read_bytes())["shots"][0]["outcome_output_frame"])
 
     def dashboard_fixture(self):
         for row in self.records:
