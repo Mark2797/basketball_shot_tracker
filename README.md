@@ -5,7 +5,45 @@ from a fixed camera. One command produces a shot chart, a per-attempt table
 and a synchronized dashboard video. Each attempt includes its release time,
 estimated shooting position and Make/Miss decision.
 
-[Quick start](#quick-start) · [Outputs](#outputs) · [Method](#method) · [Evaluation](#evaluation) · [Results](#results) · [Limitations](#limitations) · [Repository guide](#repository-guide)
+[Quick start](#quick-start) · [Directory structure](#directory-structure) · [Outputs](#outputs) · [Method](#method) · [Evaluation](#evaluation) · [Results](#results) · [Limitations](#limitations) · [Repository guide](#repository-guide)
+
+## Directory structure
+
+Start with [tracker_pipeline/run.py](tracker_pipeline/run.py), browse the six
+sessions in [outputs/](outputs/), or compare predictions with manual annotations
+in [evaluation/results/](evaluation/results/).
+
+```text
+basketball_shot_tracker/
+├── tracker_pipeline/          # Standalone application
+│   ├── run.py                 # Command-line entry point
+│   ├── requirements.txt       # Runtime dependencies
+│   ├── models/                # Bundled YOLO weights and cached action model
+│   ├── stage1/                # Tracking and shot detection
+│   ├── stage2/                # Court calibration and Make/Miss classification
+│   ├── visualization/         # Shot chart and dashboard video
+│   └── utils/                 # Shared runtime helpers
+├── data/
+│   ├── raw/                   # Original videos (local only)
+│   └── annotations/           # Manual logs, hand-drawn maps and keyframes
+├── outputs/<session>/         # One folder per input video
+│   ├── final/                 # Dashboard, shot chart, CSV and JSON
+│   ├── run.json               # Run settings and status
+│   └── intermediate/          # Per-stage artifacts (local only)
+├── evaluation/
+│   ├── evaluate.py            # Compare predictions with manual labels
+│   ├── baseline.json          # Original results for regression checks
+│   └── results/               # Metrics and side-by-side comparisons
+├── tests/                     # Unit and regression tests
+├── stage1/                    # Original tracking research and notebooks
+├── stage1_pipeline/           # Standalone Stage 1 exporter
+├── stage2/                    # Calibration and outcome experiments
+└── progress_report/           # Original dashboard development
+```
+
+The tracker runs the code inside `tracker_pipeline/stage1/` and
+`tracker_pipeline/stage2/`. Changes to the top-level research folders
+do not affect the tracker until you port them into `tracker_pipeline/`.
 
 ## Quick start
 
@@ -275,11 +313,6 @@ This is a per-shot flag, separate from the session-level arc check.
 
 | Path | Purpose |
 |---|---|
-| [tracker_pipeline/](tracker_pipeline/) | Standalone application, runtime requirements and bundled YOLO weights |
-| [data/](data/) | Local videos under `raw/` and manual logs under `annotations/` |
-| [outputs/](outputs/) | Six sessions with final files and run records. Local intermediates are excluded from Git |
-| [evaluation/](evaluation/) | Evaluation code and frozen regression baseline |
-| [evaluation/results/](evaluation/results/) | Published metrics, confusion matrix, per-shot matches and both comparison charts |
 | [tests/](tests/) | Automated checks and six-session regression comparison |
 | [stage1/](stage1/README.md) and [stage1_pipeline/](stage1_pipeline/README.md) | Original research, validation notebooks and standalone Stage 1 exporter |
 | [stage2/](stage2/README.md) | Court calibration experiments and outcome research |
