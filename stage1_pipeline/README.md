@@ -10,7 +10,7 @@ Stage 1 converts a basketball shooting-practice video into individual shot clips
 - **Need to process a new video?** Follow the [Quick start](#2-quick-start).
 - **Need to improve a particular result?** See [Intermediate data and reuse opportunities](#6-intermediate-data-and-reuse-opportunities) and [When to rerun inference](#8-when-to-rerun-inference).
 
-**Related documentation:** [Final results and known issues](../STAGE1_RESULTS.md) · [Technical design and complete schemas](../stage1/README.md)
+**Related documentation:** [Final results and known issues](../stage1/STAGE1_RESULTS.md) · [Technical design and complete schemas](../stage1/README.md)
 
 ## Contents
 
@@ -41,7 +41,7 @@ Stage 1 converts a basketball shooting-practice video into individual shot clips
 Run from the project root, with the project Python environment active (validated using Python 3.12 and Apple Silicon/MPS).
 
 ```bash
-python -m pip install -r requirements.txt
+python -m pip install -r stage1/requirements.txt
 python -m stage1_pipeline.stage1_exporter --help
 ```
 
@@ -327,7 +327,7 @@ This is a proposed integration workflow, not a claim that Stage 2 algorithms are
 
 *Actual Notebook 06 output. These points are in image coordinates, not a calibrated court chart.*
 
-Before interpreting downstream counts, review [Section 9](#9-final-results-at-a-glance) and the [results report](../STAGE1_RESULTS.md) for known false positives, missed attempts, incomplete clips and uncertain localizations.
+Before interpreting downstream counts, review [Section 9](#9-final-results-at-a-glance) and the [results report](../stage1/STAGE1_RESULTS.md) for known false positives, missed attempts, incomplete clips and uncertain localizations.
 
 ## 8. When to rerun inference
 
@@ -361,7 +361,7 @@ On the recorded six-session run, Stage 1 took about 78 minutes, mostly object de
 
 All 88 exported candidates have a ground point (77 estimated, 11 uncertain). The equal totals of 88 manual attempts and 88 candidates conceal one false positive and one missed attempt. Availability is not localization accuracy. On 21 manually annotated shots from two development videos, release MAE is 0.90 frames, pre-takeoff MAE is 2.38 frames, and mean image-space ground error is 11.72 px. These are not held-out localization accuracy measurements.
 
-Before building the final chart, review the false positive in `session_03`, the missed attempt and two partial clips in `session_03-2`, and the uncertain locations. See [STAGE1_RESULTS.md](../STAGE1_RESULTS.md) for exact IDs and limitations. The held-out split was excluded from the final parameter-selection experiments, although earlier unlabeled outputs were inspected. Do not use its annotations to tune Stage 1 after evaluation.
+Before building the final chart, review the false positive in `session_03`, the missed attempt and two partial clips in `session_03-2`, and the uncertain locations. See [STAGE1_RESULTS.md](../stage1/STAGE1_RESULTS.md) for exact IDs and limitations. The held-out split was excluded from the final parameter-selection experiments, although earlier unlabeled outputs were inspected. Do not use its annotations to tune Stage 1 after evaluation.
 
 ## 10. Validation, retention and troubleshooting
 

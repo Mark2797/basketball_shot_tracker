@@ -1,0 +1,654 @@
+{
+  "matches": [
+    {
+      "prediction": {
+        "start": 9.376033333333334,
+        "end": 14.3143,
+        "label": "make",
+        "shot_id": 1,
+        "x": 0.16557964089882526,
+        "y": 0.3016587936635056,
+        "extrapolated": false,
+        "uncertain": false
+      },
+      "annotation": {
+        "row": 2,
+        "start": 10.0,
+        "end": 13.0,
+        "label": "make"
+      },
+      "overlap_seconds": 4.0,
+      "correct": true
+    },
+    {
+      "prediction": {
+        "start": 15.081733333333334,
+        "end": 20.02,
+        "label": "make",
+        "shot_id": 2,
+        "x": -0.1324042671045691,
+        "y": 0.24101333032804842,
+        "extrapolated": true,
+        "uncertain": true
+      },
+      "annotation": {
+        "row": 3,
+        "start": 17.0,
+        "end": 19.0,
+        "label": "make"
+      },
+      "overlap_seconds": 3.0,
+      "correct": true
+    },
+    {
+      "prediction": {
+        "start": 20.754066666666667,
+        "end": 25.992633333333334,
+        "label": "make",
+        "shot_id": 3,
+        "x": 0.15537889869807867,
+        "y": 0.2486764736624544,
+        "extrapolated": false,
+        "uncertain": false
+      },
+      "annotation": {
+        "row": 4,
+        "start": 23.0,
+        "end": 25.0,
+        "label": "make"
+      },
+      "overlap_seconds": 2.992633333333334,
+      "correct": true
+    },
+    {
+      "prediction": {
+        "start": 27.360666666666667,
+        "end": 32.29893333333333,
+        "label": "make",
+        "shot_id": 4,
+        "x": -0.1307544303902834,
+        "y": 0.2655544247265289,
+        "extrapolated": true,
+        "uncertain": false
+      },
+      "annotation": {
+        "row": 5,
+        "start": 28.0,
+        "end": 31.0,
+        "label": "miss"
+      },
+      "overlap_seconds": 4.0,
+      "correct": false
+    },
+    {
+      "prediction": {
+        "start": 32.999633333333335,
+        "end": 37.9379,
+        "label": "miss",
+        "shot_id": 5,
+        "x": 0.15289156392180417,
+        "y": 0.32089665241095855,
+        "extrapolated": false,
+        "uncertain": false
+      },
+      "annotation": {
+        "row": 6,
+        "start": 34.0,
+        "end": 37.0,
+        "label": "miss"
+      },
+      "overlap_seconds": 3.937899999999999,
+      "correct": true
+    },
+    {
+      "prediction": {
+        "start": 37.27056666666667,
+        "end": 43.209833333333336,
+        "label": "make",
+        "shot_id": 6,
+        "x": -0.1256210592005276,
+        "y": 0.3240144226237959,
+        "extrapolated": true,
+        "uncertain": false
+      },
+      "annotation": {
+        "row": 7,
+        "start": 38.0,
+        "end": 42.0,
+        "label": "make"
+      },
+      "overlap_seconds": 5.0,
+      "correct": true
+    },
+    {
+      "prediction": {
+        "start": 48.5485,
+        "end": 53.48676666666667,
+        "label": "make",
+        "shot_id": 7,
+        "x": 0.15833950004981728,
+        "y": 0.3760217017441088,
+        "extrapolated": true,
+        "uncertain": false
+      },
+      "annotation": {
+        "row": 8,
+        "start": 49.0,
+        "end": 53.0,
+        "label": "make"
+      },
+      "overlap_seconds": 4.486766666666668,
+      "correct": true
+    },
+    {
+      "prediction": {
+        "start": 59.526133333333334,
+        "end": 65.23183333333333,
+        "label": "miss",
+        "shot_id": 8,
+        "x": -0.1219671407392129,
+        "y": 0.39879463773222934,
+        "extrapolated": true,
+        "uncertain": false
+      },
+      "annotation": {
+        "row": 9,
+        "start": 61.0,
+        "end": 64.0,
+        "label": "miss"
+      },
+      "overlap_seconds": 4.0,
+      "correct": true
+    },
+    {
+      "prediction": {
+        "start": 68.7687,
+        "end": 74.00726666666667,
+        "label": "miss",
+        "shot_id": 9,
+        "x": 0.14909828560779878,
+        "y": 0.41089338996222274,
+        "extrapolated": true,
+        "uncertain": false
+      },
+      "annotation": {
+        "row": 10,
+        "start": 70.0,
+        "end": 73.0,
+        "label": "miss"
+      },
+      "overlap_seconds": 4.0,
+      "correct": true
+    },
+    {
+      "prediction": {
+        "start": 75.2752,
+        "end": 80.24683333333333,
+        "label": "miss",
+        "shot_id": 10,
+        "x": 0.1525145289109485,
+        "y": 0.41275914621497733,
+        "extrapolated": true,
+        "uncertain": false
+      },
+      "annotation": {
+        "row": 11,
+        "start": 77.0,
+        "end": 80.0,
+        "label": "miss"
+      },
+      "overlap_seconds": 3.2468333333333277,
+      "correct": true
+    },
+    {
+      "prediction": {
+        "start": 83.01626666666667,
+        "end": 88.52176666666666,
+        "label": "make",
+        "shot_id": 11,
+        "x": -0.19701055725977987,
+        "y": 0.32387809464292683,
+        "extrapolated": true,
+        "uncertain": false
+      },
+      "annotation": {
+        "row": 12,
+        "start": 84.0,
+        "end": 87.0,
+        "label": "miss"
+      },
+      "overlap_seconds": 4.0,
+      "correct": false
+    },
+    {
+      "prediction": {
+        "start": 91.02426666666666,
+        "end": 96.4964,
+        "label": "make",
+        "shot_id": 12,
+        "x": 0.2747089872922211,
+        "y": 0.46136935957222464,
+        "extrapolated": true,
+        "uncertain": false
+      },
+      "annotation": {
+        "row": 13,
+        "start": 92.0,
+        "end": 95.0,
+        "label": "make"
+      },
+      "overlap_seconds": 4.0,
+      "correct": true
+    },
+    {
+      "prediction": {
+        "start": 102.26883333333333,
+        "end": 107.57413333333334,
+        "label": "make",
+        "shot_id": 13,
+        "x": -0.18656400325019193,
+        "y": 0.286933616746523,
+        "extrapolated": true,
+        "uncertain": false
+      },
+      "annotation": {
+        "row": 14,
+        "start": 103.0,
+        "end": 106.0,
+        "label": "make"
+      },
+      "overlap_seconds": 4.0,
+      "correct": true
+    },
+    {
+      "prediction": {
+        "start": 110.27683333333333,
+        "end": 115.68223333333333,
+        "label": "make",
+        "shot_id": 14,
+        "x": 0.267330211960162,
+        "y": 0.2521604228753021,
+        "extrapolated": true,
+        "uncertain": false
+      },
+      "annotation": {
+        "row": 15,
+        "start": 111.0,
+        "end": 114.0,
+        "label": "miss"
+      },
+      "overlap_seconds": 4.0,
+      "correct": false
+    },
+    {
+      "prediction": {
+        "start": 115.38193333333334,
+        "end": 120.3202,
+        "label": "miss",
+        "shot_id": 15,
+        "x": 0.2419335064856682,
+        "y": 0.35058094874924134,
+        "extrapolated": true,
+        "uncertain": false
+      },
+      "annotation": {
+        "row": 16,
+        "start": 117.0,
+        "end": 119.0,
+        "label": "miss"
+      },
+      "overlap_seconds": 3.0,
+      "correct": true
+    },
+    {
+      "prediction": {
+        "start": 126.25946666666667,
+        "end": 131.7316,
+        "label": "miss",
+        "shot_id": 16,
+        "x": -0.24002115985047473,
+        "y": 0.4691408964640905,
+        "extrapolated": true,
+        "uncertain": false
+      },
+      "annotation": {
+        "row": 17,
+        "start": 127.0,
+        "end": 130.0,
+        "label": "miss"
+      },
+      "overlap_seconds": 4.0,
+      "correct": true
+    },
+    {
+      "prediction": {
+        "start": 131.5314,
+        "end": 137.2371,
+        "label": "make",
+        "shot_id": 17,
+        "x": -0.25625251892209366,
+        "y": 0.460752708624086,
+        "extrapolated": true,
+        "uncertain": true
+      },
+      "annotation": {
+        "row": 18,
+        "start": 132.0,
+        "end": 136.0,
+        "label": "make"
+      },
+      "overlap_seconds": 5.0,
+      "correct": true
+    },
+    {
+      "prediction": {
+        "start": 144.27746666666667,
+        "end": 149.9498,
+        "label": "make",
+        "shot_id": 18,
+        "x": 0.006555868115807218,
+        "y": 0.43363786783127695,
+        "extrapolated": true,
+        "uncertain": false
+      },
+      "annotation": {
+        "row": 19,
+        "start": 146.0,
+        "end": 149.0,
+        "label": "make"
+      },
+      "overlap_seconds": 3.9498000000000104,
+      "correct": true
+    },
+    {
+      "prediction": {
+        "start": 155.42193333333333,
+        "end": 160.3602,
+        "label": "make",
+        "shot_id": 19,
+        "x": 0.016301949983409763,
+        "y": 0.43719586490691864,
+        "extrapolated": true,
+        "uncertain": false
+      },
+      "annotation": {
+        "row": 20,
+        "start": 157.0,
+        "end": 159.0,
+        "label": "make"
+      },
+      "overlap_seconds": 3.0,
+      "correct": true
+    },
+    {
+      "prediction": {
+        "start": 163.3632,
+        "end": 168.9688,
+        "label": "miss",
+        "shot_id": 20,
+        "x": 0.02297628261601997,
+        "y": 0.44057771476506125,
+        "extrapolated": true,
+        "uncertain": false
+      },
+      "annotation": {
+        "row": 21,
+        "start": 164.0,
+        "end": 167.0,
+        "label": "miss"
+      },
+      "overlap_seconds": 4.0,
+      "correct": true
+    },
+    {
+      "prediction": {
+        "start": 166.79996666666668,
+        "end": 171.73823333333334,
+        "label": "make",
+        "shot_id": 21,
+        "x": 0.025891623512143396,
+        "y": 0.25801403905933384,
+        "extrapolated": false,
+        "uncertain": false
+      },
+      "annotation": {
+        "row": 22,
+        "start": 169.0,
+        "end": 171.0,
+        "label": "make"
+      },
+      "overlap_seconds": 2.7382333333333406,
+      "correct": true
+    },
+    {
+      "prediction": {
+        "start": 175.50866666666667,
+        "end": 180.64713333333333,
+        "label": "miss",
+        "shot_id": 22,
+        "x": 0.3060788246237995,
+        "y": 0.4496544635412294,
+        "extrapolated": true,
+        "uncertain": false
+      },
+      "annotation": {
+        "row": 23,
+        "start": 177.0,
+        "end": 180.0,
+        "label": "miss"
+      },
+      "overlap_seconds": 3.647133333333329,
+      "correct": true
+    },
+    {
+      "prediction": {
+        "start": 180.8807,
+        "end": 185.9858,
+        "label": "miss",
+        "shot_id": 24,
+        "x": 0.3045375313388196,
+        "y": 0.44426569021132184,
+        "extrapolated": true,
+        "uncertain": false
+      },
+      "annotation": {
+        "row": 24,
+        "start": 182.0,
+        "end": 185.0,
+        "label": "make"
+      },
+      "overlap_seconds": 3.985800000000012,
+      "correct": false
+    },
+    {
+      "prediction": {
+        "start": 192.75923333333333,
+        "end": 197.76423333333332,
+        "label": "miss",
+        "shot_id": 25,
+        "x": 0.24898161164130822,
+        "y": 0.2566085232370019,
+        "extrapolated": true,
+        "uncertain": false
+      },
+      "annotation": {
+        "row": 25,
+        "start": 194.0,
+        "end": 197.0,
+        "label": "miss"
+      },
+      "overlap_seconds": 3.7642333333333227,
+      "correct": true
+    },
+    {
+      "prediction": {
+        "start": 196.52966666666666,
+        "end": 202.43556666666666,
+        "label": "make",
+        "shot_id": 26,
+        "x": 0.2462413573777318,
+        "y": 0.2679364847067553,
+        "extrapolated": true,
+        "uncertain": false
+      },
+      "annotation": {
+        "row": 26,
+        "start": 198.0,
+        "end": 201.0,
+        "label": "make"
+      },
+      "overlap_seconds": 4.0,
+      "correct": true
+    },
+    {
+      "prediction": {
+        "start": 204.5043,
+        "end": 210.97743333333332,
+        "label": "make",
+        "shot_id": 27,
+        "x": 0.24041247261226065,
+        "y": 0.32629942780259064,
+        "extrapolated": true,
+        "uncertain": false
+      },
+      "annotation": {
+        "row": 27,
+        "start": 206.0,
+        "end": 209.0,
+        "label": "make"
+      },
+      "overlap_seconds": 4.0,
+      "correct": true
+    },
+    {
+      "prediction": {
+        "start": 211.0108,
+        "end": 216.28273333333334,
+        "label": "miss",
+        "shot_id": 28,
+        "x": 0.22738283119681924,
+        "y": 0.2736592429795856,
+        "extrapolated": false,
+        "uncertain": true
+      },
+      "annotation": {
+        "row": 28,
+        "start": 212.0,
+        "end": 215.0,
+        "label": "miss"
+      },
+      "overlap_seconds": 4.0,
+      "correct": true
+    },
+    {
+      "prediction": {
+        "start": 220.75386666666665,
+        "end": 226.0258,
+        "label": "make",
+        "shot_id": 29,
+        "x": -0.317215978788172,
+        "y": 0.20787153651153473,
+        "extrapolated": true,
+        "uncertain": false
+      },
+      "annotation": {
+        "row": 29,
+        "start": 222.0,
+        "end": 225.0,
+        "label": "make"
+      },
+      "overlap_seconds": 4.0,
+      "correct": true
+    },
+    {
+      "prediction": {
+        "start": 227.26036666666667,
+        "end": 232.99943333333334,
+        "label": "miss",
+        "shot_id": 30,
+        "x": -0.3441016589102863,
+        "y": 0.18300787061360912,
+        "extrapolated": true,
+        "uncertain": false
+      },
+      "annotation": {
+        "row": 30,
+        "start": 229.0,
+        "end": 232.0,
+        "label": "miss"
+      },
+      "overlap_seconds": 3.999433333333343,
+      "correct": true
+    },
+    {
+      "prediction": {
+        "start": 233.26636666666667,
+        "end": 238.1379,
+        "label": "miss",
+        "shot_id": 31,
+        "x": -0.31283775961460014,
+        "y": 0.39803678639002216,
+        "extrapolated": true,
+        "uncertain": false
+      },
+      "annotation": {
+        "row": 31,
+        "start": 235.0,
+        "end": 238.0,
+        "label": "miss"
+      },
+      "overlap_seconds": 3.137900000000002,
+      "correct": true
+    }
+  ],
+  "false_positives": [
+    {
+      "start": 179.7796,
+      "end": 182.74923333333334,
+      "label": "miss",
+      "shot_id": 23,
+      "x": 0.31010719786566787,
+      "y": 0.44266134312896727,
+      "extrapolated": true,
+      "uncertain": true
+    }
+  ],
+  "false_negatives": [],
+  "session": "session_03",
+  "split": "held_out",
+  "calibration_status": "unvalidated_preview",
+  "prediction_sha256": "23a6d9cd4a0d428ce460bf138b9452799e02efa91afb533dcfdf1e2dc730ebf7",
+  "annotation_sha256": "efb64e8d1d628278a6703ec03b11bcf12b0cf4967e61fba9a5be6b27f08390b3",
+  "annotation_file": "session_03.mp4_log.xlsx",
+  "metrics": {
+    "actual": 30,
+    "detected": 31,
+    "actual_make": 15,
+    "actual_miss": 15,
+    "predicted_make": 17,
+    "predicted_miss": 14,
+    "tp": 30,
+    "fp": 1,
+    "fn": 0,
+    "correct": 26,
+    "precision": 0.967741935483871,
+    "recall": 1.0,
+    "f1": 0.9836065573770492,
+    "classification_accuracy": 0.8666666666666667,
+    "end_to_end_accuracy": 0.8666666666666667,
+    "confusion_matrix": {
+      "make": {
+        "make": 14,
+        "miss": 1
+      },
+      "miss": {
+        "make": 3,
+        "miss": 12
+      }
+    }
+  },
+  "sketch": {
+    "file": "session_03.mp4.pdf",
+    "sha256": "872952282db90e6d30c8e4a69fc90c79c0c3ec4bb7701401ba794997f1a07a22"
+  }
+}

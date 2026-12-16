@@ -1,0 +1,183 @@
+{
+  "matches": [
+    {
+      "prediction": {
+        "start": 0.0,
+        "end": 5.3053,
+        "label": "make",
+        "shot_id": 1,
+        "x": -0.29662818892962467,
+        "y": 0.385937170718859,
+        "extrapolated": true,
+        "uncertain": false
+      },
+      "annotation": {
+        "row": 2,
+        "start": 1.0,
+        "end": 4.0,
+        "label": "make"
+      },
+      "overlap_seconds": 4.0,
+      "correct": true
+    },
+    {
+      "prediction": {
+        "start": 6.439766666666666,
+        "end": 11.378033333333333,
+        "label": "miss",
+        "shot_id": 2,
+        "x": -0.1279023594352884,
+        "y": 0.3616575098815462,
+        "extrapolated": true,
+        "uncertain": false
+      },
+      "annotation": {
+        "row": 3,
+        "start": 8.0,
+        "end": 11.0,
+        "label": "miss"
+      },
+      "overlap_seconds": 3.3780333333333328,
+      "correct": true
+    },
+    {
+      "prediction": {
+        "start": 11.144466666666666,
+        "end": 16.082733333333334,
+        "label": "miss",
+        "shot_id": 3,
+        "x": 0.19417567590242507,
+        "y": 0.2872399965537794,
+        "extrapolated": false,
+        "uncertain": false
+      },
+      "annotation": {
+        "row": 4,
+        "start": 13.0,
+        "end": 15.0,
+        "label": "miss"
+      },
+      "overlap_seconds": 3.0,
+      "correct": true
+    },
+    {
+      "prediction": {
+        "start": 21.021,
+        "end": 26.493133333333333,
+        "label": "miss",
+        "shot_id": 4,
+        "x": -0.04813537300972984,
+        "y": 0.5366638398023418,
+        "extrapolated": true,
+        "uncertain": true
+      },
+      "annotation": {
+        "row": 5,
+        "start": 23.0,
+        "end": 25.0,
+        "label": "miss"
+      },
+      "overlap_seconds": 3.0,
+      "correct": true
+    },
+    {
+      "prediction": {
+        "start": 34.40103333333333,
+        "end": 39.3393,
+        "label": "make",
+        "shot_id": 5,
+        "x": 0.09152975154927895,
+        "y": 0.1232207581498498,
+        "extrapolated": false,
+        "uncertain": false
+      },
+      "annotation": {
+        "row": 6,
+        "start": 36.0,
+        "end": 39.0,
+        "label": "make"
+      },
+      "overlap_seconds": 3.3393000000000015,
+      "correct": true
+    },
+    {
+      "prediction": {
+        "start": 42.008633333333336,
+        "end": 46.9469,
+        "label": "make",
+        "shot_id": 6,
+        "x": -0.09952883312752799,
+        "y": 0.3505544816523204,
+        "extrapolated": false,
+        "uncertain": false
+      },
+      "annotation": {
+        "row": 7,
+        "start": 43.0,
+        "end": 46.0,
+        "label": "make"
+      },
+      "overlap_seconds": 3.9468999999999994,
+      "correct": true
+    },
+    {
+      "prediction": {
+        "start": 48.782066666666665,
+        "end": 54.22083333333333,
+        "label": "miss",
+        "shot_id": 7,
+        "x": 0.3215310525873153,
+        "y": 0.12563135504368333,
+        "extrapolated": false,
+        "uncertain": false
+      },
+      "annotation": {
+        "row": 8,
+        "start": 51.0,
+        "end": 54.0,
+        "label": "miss"
+      },
+      "overlap_seconds": 3.2208333333333314,
+      "correct": true
+    }
+  ],
+  "false_positives": [],
+  "false_negatives": [],
+  "session": "session_01-2",
+  "split": "development",
+  "calibration_status": "unvalidated_preview",
+  "prediction_sha256": "d1324bde234fd92446d124eb7a639a21b7c36d5a1c2d8244ce4c3524b5bdc22e",
+  "annotation_sha256": "763aac3f5c13a76afd30981ab8919e5fb982a72920f964fb28a9bb0307f96d36",
+  "annotation_file": "session_01-2.mp4_log.xlsx",
+  "metrics": {
+    "actual": 7,
+    "detected": 7,
+    "actual_make": 3,
+    "actual_miss": 4,
+    "predicted_make": 3,
+    "predicted_miss": 4,
+    "tp": 7,
+    "fp": 0,
+    "fn": 0,
+    "correct": 7,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "classification_accuracy": 1.0,
+    "end_to_end_accuracy": 1.0,
+    "confusion_matrix": {
+      "make": {
+        "make": 3,
+        "miss": 0
+      },
+      "miss": {
+        "make": 0,
+        "miss": 4
+      }
+    }
+  },
+  "sketch": {
+    "file": "session_01-2.mp4.pdf",
+    "sha256": "8e18b2e5144020d3d7679477fd7f3e11dc9099a84a9816683ae8bb23b5cfa3bb"
+  }
+}

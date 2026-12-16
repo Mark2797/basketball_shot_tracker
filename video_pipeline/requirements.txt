@@ -1,7 +1,0 @@
-torch==2.9.0
-torchvision==0.24.0
-ultralytics==8.4.226
-numpy
-opencv-python
-av
-Pillow

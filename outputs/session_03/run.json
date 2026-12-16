@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "session": "session_03",
+  "metadata": {
+    "source_video": "session_03.mp4",
+    "width": 1920,
+    "height": 1080,
+    "fps": 29.974228629314087,
+    "total_frames": 7139,
+    "duration_seconds": 238.17126666666667,
+    "codec": "h264"
+  },
+  "status": "completed",
+  "configuration": {
+    "camera": "camera_1",
+    "reference_frame_id": 0,
+    "requested_device": "mps",
+    "classifier": "two_class_vote",
+    "calibration": "fixed_view_automatic_court_lines"
+  },
+  "stages": {
+    "verify_models": {
+      "status": "completed",
+      "elapsed_seconds": 0.9992176670348272
+    },
+    "track_and_detect_shots": {
+      "status": "completed",
+      "elapsed_seconds": 1624.9858596670092
+    },
+    "calibrate_court": {
+      "status": "completed",
+      "elapsed_seconds": 0.1659361249767244
+    },
+    "classify_shots": {
+      "status": "completed",
+      "elapsed_seconds": 5.671381499967538
+    },
+    "export_results": {
+      "status": "completed",
+      "elapsed_seconds": 0.0131903329747729
+    },
+    "render_video": {
+      "status": "completed",
+      "elapsed_seconds": 426.20480829203734
+    }
+  },
+  "artifacts": {
+    "shot_results.csv": "final/shot_results.csv",
+    "court_outcomes.png": "final/court_outcomes.png",
+    "shot_results.json": "final/shot_results.json",
+    "basketball.mp4": "final/basketball.mp4"
+  },
+  "phase": "complete",
+  "model_sha256": {
+    "basketball_yolov8.pt": "72c1e7c64cc6054db3dc5429385630f81c2136f5935fed546e6887bfe158d306",
+    "yolo11m-pose.pt": "29b17eaf3a3117cbea906090dbedf9159f7c6a49db58ec8b99ed2dfde1cf6eb2",
+    "yolo11m.pt": "d5ffc1a674953a08e11a8d21e022781b1b23a19b730afc309290bd9fb5305b95",
+    "mvit_v2_s-ae3be167.pth": "ae3be16733081f6d1cd40e4ab980ca23d6df6dc6486d15ada05a5e8ab8c9b975"
+  },
+  "versions": {
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "ultralytics": "8.4.226",
+    "numpy": "2.5.5",
+    "opencv-python": "5.1.0.95",
+    "av": "19.0.2",
+    "pillow": "13.0.0"
+  },
+  "source_sha256": "e2a27c71553dc524e2d092cd13470e6773a625da743c945de122f7e0ec5011d5",
+  "shot_count": 31,
+  "device": "mps",
+  "calibration_status": "unvalidated_preview",
+  "summary": {
+    "make": 17,
+    "miss": 14,
+    "unknown": 0,
+    "attempts": 31,
+    "invalid": 0,
+    "fg_percent": 54.84,
+    "position_not_drawable": 0
+  },
+  "elapsed_seconds": 2058.045961250027
+}

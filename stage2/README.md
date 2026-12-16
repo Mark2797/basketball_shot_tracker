@@ -1,7 +1,7 @@
 # Stage 2 — Court projection and Make/Miss
 
 Stage 2 projects Stage 1 shooting locations onto a 2D half court and predicts
-Make/Miss from the shot clips. The [combined report](#make-miss-half-court-reports)
+Make/Miss from the shot clips. The [combined report](#makemiss-half-court-reports)
 shows both results and retains the calibration and localization flags.
 
 ## Make/Miss half-court reports
@@ -13,20 +13,20 @@ uncertain Stage 1 location. Every projected candidate remains in the JSON and
 CSV. Candidates reviewed as invalid and candidates without a drawable position
 are omitted from the chart and counted in its footer.
 
-The six reports below use the checked-in `shot_outcomes.json` files and the
-corresponding `custom_auto_reference_v1` projections. The charts are available
-under the repository's `final_output/<session>/` folders. All six have
+The six charts below come from the standalone tracker in
+`outputs/<session>/final/`. They match the original Stage 2 chart checksums
+in the [regression baseline](../evaluation/baseline.json). All six have
 `unvalidated_preview` recorded as `calibration_status` in `shot_results.json`
 and `run.json`.
 
 | Session | Half-court chart | Candidates | Make | Miss |
 |---|---|---:|---:|---:|
-| `session_01` | [PNG](../final_output/session_01/court_outcomes.png) | 14 | 4 | 10 |
-| `session_01-2` | [PNG](../final_output/session_01-2/court_outcomes.png) | 7 | 3 | 4 |
-| `session_02` | [PNG](../final_output/session_02/court_outcomes.png) | 14 | 8 | 6 |
-| `session_02-2` | [PNG](../final_output/session_02-2/court_outcomes.png) | 12 | 8 | 4 |
-| `session_03` | [PNG](../final_output/session_03/court_outcomes.png) | 31 | 17 | 14 |
-| `session_03-2` | [PNG](../final_output/session_03-2/court_outcomes.png) | 10 | 5 | 5 |
+| `session_01` | [PNG](../outputs/session_01/final/court_outcomes.png) | 14 | 4 | 10 |
+| `session_01-2` | [PNG](../outputs/session_01-2/final/court_outcomes.png) | 7 | 3 | 4 |
+| `session_02` | [PNG](../outputs/session_02/final/court_outcomes.png) | 14 | 8 | 6 |
+| `session_02-2` | [PNG](../outputs/session_02-2/final/court_outcomes.png) | 12 | 8 | 4 |
+| `session_03` | [PNG](../outputs/session_03/final/court_outcomes.png) | 31 | 17 | 14 |
+| `session_03-2` | [PNG](../outputs/session_03-2/final/court_outcomes.png) | 10 | 5 | 5 |
 
 ### Report from an existing projection
 
@@ -213,7 +213,7 @@ sideline error over A on four. A alone passed on `session_01-2`, and none
 passed on `session_02`. This selection reflects the six-video comparison
 of court alignment. Shot-location accuracy still needs independent ground truth.
 
-See the [saved comparison report](../outputs/court_template/custom_auto_constraint_comparison_v1/summary.json).
+See the [saved session 01 comparison](stage_2_outputs/session_01/runs/custom_auto_constraint_comparison_v1/constraint_comparison.json) for the per-view measurements.
 New batch summaries are written to `outputs/court_template/<run_name>/summary.json`.
 Each session stores a comparison report and four named overlays in its run
 directory. The standalone `auto-project` command uses the four-straight-marking fit.
@@ -557,7 +557,7 @@ The Unknown had no matched annotation. On development data it achieved
 experiment or `python -m stage2.make_miss --abstain` for coverage and accuracy
 using the new predictor.
 
-Development: `session_01`, `session_01-2`, `session_02`, `session_02-2`. Final evaluation: `session_03`, `session_03-2` after pipeline rules are frozen. Do not use their shot truth to select templates, thresholds or methods. Stage 1 records prior inspection of unlabeled test outputs; see [results and limitations](../STAGE1_RESULTS.md).
+Development: `session_01`, `session_01-2`, `session_02`, `session_02-2`. Final evaluation: `session_03`, `session_03-2` after pipeline rules are frozen. Do not use their shot truth to select templates, thresholds or methods. Stage 1 records prior inspection of unlabeled test outputs; see [results and limitations](../stage1/STAGE1_RESULTS.md).
 
 ## 7. Main workflow files
 

@@ -4,7 +4,7 @@
 
 Stage 1 is a recall-oriented, coarse-to-fine shot detection and localization system for continuous single-shooter basketball practice footage. It delivers original-resolution shot clips and approximate image-space shooting locations to Stage 2. The latter handles Make/Miss, court calibration, homography and the final shot chart.
 
-[Run the production pipeline and consume its outputs](../stage1_pipeline/README.md) · [Final results and review cases](../STAGE1_RESULTS.md) · [Final validation notebook](notebooks/06_final_validation.ipynb)
+[Run the production pipeline and consume its outputs](../stage1_pipeline/README.md) · [Final results and review cases](STAGE1_RESULTS.md) · [Final validation notebook](notebooks/06_final_validation.ipynb)
 
 ## Contents
 
@@ -264,7 +264,7 @@ One-to-one event-anchor matching uses annotated shot intervals; strict and ±0.5
 
 *Actual Notebook 06 timeline for the held-out session `session_03-2`, which contains one missed attempt. Full interval coverage and detection are separate metrics.*
 
-See [STAGE1_RESULTS.md](../STAGE1_RESULTS.md) for session-level results, uncertainty IDs, runtime and review cases. Do not tune the frozen pipeline to these held-out errors.
+See [STAGE1_RESULTS.md](STAGE1_RESULTS.md) for session-level results, uncertainty IDs, runtime and review cases. Do not tune the frozen pipeline to these held-out errors.
 
 ## 8. Output contract and schemas
 

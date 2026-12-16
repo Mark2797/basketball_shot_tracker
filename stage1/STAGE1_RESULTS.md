@@ -2,7 +2,7 @@
 
 **CSCI 5561 — Basketball Shot Tracker | Stage 2 Handoff | December 5, 2026**
 
-[Production quick start and output guide](stage1_pipeline/README.md) · [Technical design and schema](stage1/README.md) · [Final validation notebook](stage1/notebooks/06_final_validation.ipynb)
+[Production quick start and output guide](../stage1_pipeline/README.md) · [Technical design and schema](README.md) · [Final validation notebook](notebooks/06_final_validation.ipynb)
 
 ## 1. Results at a Glance
 
@@ -57,7 +57,7 @@ All six practice videos were processed from their original MP4 files using the f
 | session_03-2 | 7 | 3 | 0 |
 | **Total** | **77** | **11** | **0** |
 
-![Localization status per session from the final validation notebook](stage1/diagrams/final_localization_status.png)
+![Localization status per session from the final validation notebook](diagrams/final_localization_status.png)
 
 All 88 exported candidates have a release frame, a pre-takeoff frame (or proxy), and an image-space ground contact point. Localization availability is 100%; 87.50% are marked `estimated` and 12.50% are marked `uncertain`. These flags describe heuristic reliability, not verified correctness. Release is supported for 84/88 candidates; pre-takeoff is supported for 77/88. Counts include the false-positive candidate.
 
@@ -75,7 +75,7 @@ Only `session_01` and `session_01-2` have manually annotated release frames, pre
 
 Combined values are weighted by the number of annotations. Errors are measured in the source video timeline and original 1920 × 1080 image coordinates. No precise keyframe or ground-point accuracy is established for the remaining four videos, including the held-out set.
 
-![Estimated shooting locations on the actual session 01 reference frame](stage1/diagrams/final_session01_locations.png)
+![Estimated shooting locations on the actual session 01 reference frame](diagrams/final_session01_locations.png)
 
 *Example from final Notebook 06. These are estimated image-space locations, not a calibrated court chart or a new accuracy measurement.*
 
@@ -88,7 +88,7 @@ Combined values are weighted by the number of annotations. Errors are measured i
 | session_03-2 | Exported shot 5; manual interval 27–31 s | Clip ends at 30.695 s, approximately 0.305 s before the annotated end. |
 | session_03-2 | Exported shot 7; manual interval 42–46 s | Clip starts at 42.412 s, approximately 0.412 s after the annotated start. |
 
-![Actual held-out detection timeline for session 03-2](stage1/diagrams/final_session03_2_timeline.png)
+![Actual held-out detection timeline for session 03-2](diagrams/final_session03_2_timeline.png)
 
 *Final Notebook 06 timeline. Event anchors and annotated time intervals are different quantities.*
 
@@ -119,6 +119,6 @@ Seven candidates have uncertain pre-takeoff estimates only; four have both uncer
 - Total recorded production runtime: approximately 78.46 minutes across all six videos (MPS), including 35.81 min for object detection and 30.75 min for action recognition. This is recorded elapsed time, not a hardware-independent throughput guarantee.
 - The local notebook reported all six sessions validated and all 446 referenced assets present and hash-verified. Detection and keyframe accuracy use separate manual annotations; structural validation alone cannot establish accuracy.
 
-For output formats, integration and reuse instructions, refer to the [production README](stage1_pipeline/README.md). For algorithm details and full schemas, refer to the [technical README](stage1/README.md).
+For output formats, integration and reuse instructions, refer to the [production README](../stage1_pipeline/README.md). For algorithm details and full schemas, refer to the [technical README](README.md).
 
 Stage 1 is frozen. The known limitations above are retained as part of the final evaluation rather than tuning the pipeline using the held-out labels.

@@ -8,3 +8,14 @@ stage1/test/test_phase4_models/models/MViTv2_B_32x3_k400_f304025456.pyth
 # Local Chinese documentation
 /README_ch.md
 /stage2/README_ch.md
+
+# Standalone tracker runtime
+/outputs/*/intermediate/
+/tracker_pipeline/outputs/
+/tracker_pipeline/models/*.pth
+/tracker_pipeline/models/*.partial
+
+# Local experiments and alternate runs
+/evaluation/runs/
+/rerun/
+/alternate/

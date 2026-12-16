@@ -1,8 +1,7 @@
 # Progress Report Renderer
 
 The [project overview](../README.md) shows the complete video-to-report workflow.
-Use the [single-video guide](../video_pipeline/README.md#render-the-synchronized-progress-report)
-to render the Make/Miss dashboard from a completed pipeline run.
+The [standalone tracker](../README.md#quick-start) renders the Make/Miss dashboard automatically.
 
 This guide documents the renderer internals, dashboard evidence, and the
 `progress_report.render_basketball` commands for existing Stage 1 and projection
@@ -300,5 +299,5 @@ with mocked pose inference. Real rendering additionally exercises the saved
 pose checkpoint; use `--skip-pose` for rendering without model inference.
 
 See [Stage 1 production usage](../stage1_pipeline/README.md),
-[Stage 1 design](../stage1/README.md), [Stage 1 results](../STAGE1_RESULTS.md),
+[Stage 1 design](../stage1/README.md), [Stage 1 results](../stage1/STAGE1_RESULTS.md),
 and [Stage 2 calibration/projection](../stage2/README.md).
