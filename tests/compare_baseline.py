@@ -50,7 +50,7 @@ def close(a, b):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("root", nargs="?", type=Path, default=REPO / "outputs")
+    parser.add_argument("root", nargs="?", type=Path, default=REPO / "outputs" / "legacy_fixed_view")
     args = parser.parse_args()
     baseline = json.loads((REPO / "evaluation/baseline.json").read_bytes())
     failed = False

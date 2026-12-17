@@ -1,4 +1,4 @@
-"""Fixed production settings for the two supported gym views."""
+"""Production model settings."""
 from pathlib import Path
 
 MODELS = Path(__file__).resolve().parent / "models"
@@ -9,7 +9,3 @@ MODEL_HASHES = {
     "yolo11m.pt": "d5ffc1a674953a08e11a8d21e022781b1b23a19b730afc309290bd9fb5305b95",
     MViT_FILE: "ae3be16733081f6d1cd40e4ab980ca23d6df6dc6486d15ada05a5e8ab8c9b975",
 }
-
-
-def camera_profile(stem):
-    return "camera_2" if stem.endswith("-2") else "camera_1"

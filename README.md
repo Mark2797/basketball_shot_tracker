@@ -7,6 +7,10 @@ estimated shooting position and Make/Miss decision.
 
 [Quick start](#quick-start) · [Directory structure](#directory-structure) · [Outputs](#outputs) · [Method](#method) · [Evaluation](#evaluation) · [Results](#results) · [Limitations](#limitations) · [Repository guide](#repository-guide)
 
+## Current court calibration
+
+The standalone tracker detects the court layout and estimates a new homography from the reference frame of each input video, supporting different camera positions and viewing angles. The camera is assumed to remain stationary throughout each individual recording. It fits the homography to court markings and checks held-out sidelines or the three-point arc before exporting positions. The six-session Stage 2 replay passed all six checks and projected all 88 saved candidates. See the [current half-court charts](outputs/auto_calibration_half_courts/) and the [Stage 2 method, results, and limitations](stage2/README.md#current-calibration--automatic-court-geometry-standalone-tracker). Earlier calibration experiments and baseline results are retained in the Stage 2 guide.
+
 ## Directory structure
 
 Start with [tracker_pipeline/run.py](tracker_pipeline/run.py), browse the six
@@ -67,17 +71,9 @@ for video in data/raw/session_*.mp4; do
 done
 ```
 
-Before running, choose a filename that
-matches the camera view.
-
-| Gym view | Filename convention | Example |
-|---|---|---|
-| First view | Any stem without a trailing `-2` | `session_01.mp4` |
-| Second view | Stem ends in `-2` | `session_01-2.mp4` |
-
-The suffix selects where to search for court markings. The tracker estimates
-the homography from frame zero of that single video. No manual labels or
-historical calibration files are needed.
+The tracker estimates the homography from frame zero of the input video.
+Court geometry is inferred from the image, without manual labels or saved
+homographies.
 
 ### Standalone installation
 
@@ -159,10 +155,10 @@ flowchart TD
    combines ball-to-hoop geometry with MViTv2-S action scores, extracts shot
    clips and suppresses duplicates. Pose and tracking signals estimate release
    and the shooter's last grounded position before takeoff.
-2. **Map locations.** The selected camera profile narrows the search for the
-   baseline, both lane lines and the free-throw line. Their intersections give
-   an initial homography, refined against observed paint. The three-point arc
-   serves as a separate alignment check. Coordinates use the width of the
+2. **Map locations.** The tracker finds candidate court layouts from image lines
+   and fits a homography to the baseline, lane lines, free-throw line and, when
+   visible, free-throw arc. Sidelines and the three-point arc are held out of
+   fitting and used to check alignment. Coordinates use the width of the
    [court sketch](original_sketch.png) as one unit. The baseline center is the
    origin, with x increasing rightward and y increasing into the court.
 3. **Classify outcomes.** The trajectory through the hoop, change in the hoop
@@ -237,7 +233,7 @@ files remain available in Git at commit `1c20c1e`. Check the six published
 sessions from the repository root.
 
 ```bash
-python tests/compare_baseline.py outputs
+python tests/compare_baseline.py outputs/legacy_fixed_view
 ```
 
 This checks source hashes, chart bytes, shot timing, labels and projected
@@ -249,9 +245,7 @@ measures reproducibility. The Excel evaluation measures performance.
 
 All six original MP4 files were processed from frame zero through dashboard
 rendering on Apple MPS. The six runs took about 98 minutes in total.
-The [current evaluation](evaluation/results/) pairs the resulting
-JSON files with the manual Excel logs. All six sessions passed the regression
-comparison, including byte-for-byte agreement on the court charts.
+The [historical evaluation](evaluation/results/) pairs the original JSON files with the manual Excel logs. The original results passed the regression comparison. Current Stage 2 charts and shot tables now live in `outputs/<session>/final/`. The original charts and tables are archived in `outputs/legacy_fixed_view/<session>/final/`. The dashboard MP4s and published evaluation comparisons still use the historical projection.
 
 [Summary CSV](evaluation/results/summary.csv) · [Detailed metrics](evaluation/results/summary.json) · [Confusion matrix](evaluation/results/confusion_matrix.png)
 
@@ -276,11 +270,26 @@ had an extra candidate, shot 23, classified as Miss. [Session 03-2](evaluation/r
 missed the annotated attempt at 70–73 seconds. Among the 87 matched shots,
 three makes were classified as misses and five misses as makes.
 
-**Location quality.** All six projections have `unvalidated_preview` status.
-The Excel panels share predicted positions. Use the hand-drawn maps for
-visual review. A dashed ring means that the estimated ground point falls
-outside the convex hull of the pixels used to fit the four straight markings.
-This is a per-shot flag, separate from the session-level arc check.
+**Location quality.** The archived fixed-view charts were the baseline.
+All six were marked `unvalidated_preview` and 64 of 88 predicted ground points
+were outside the fit hull. A Stage 2 replay using the same 88 archived Stage 1
+candidates passed a marking check in all six sessions. All 88 had coordinates
+and outcome labels matched the baseline.
+
+| Session | Passing marking | P90 (source px) | Outside fit hull | Outside fit + check hull |
+|---|---|---:|---:|---:|
+| `session_01` | Three-point arc | 14.7 | 10/14 | 3/14 |
+| `session_01-2` | Left sideline | 1.5 | 5/7 | 4/7 |
+| `session_02` | Left sideline | 3.0 | 12/14 | 10/14 |
+| `session_02-2` | Left sideline | 3.0 | 10/12 | 9/12 |
+| `session_03` | Left sideline | 1.5 | 29/31 | 4/31 |
+| `session_03-2` | Left sideline | 3.0 | 7/10 | 5/10 |
+| **Total** | | | **73/88** | **35/88** |
+
+`outside_fit_hull` uses fitting samples only and supports comparison with the
+baseline. `outside_validation_hull` adds samples from passing check markings.
+The current chart and dashboard use the latter to mark extrapolation. Both
+fields describe spatial coverage in the reference image. The [new half-court charts](outputs/auto_calibration_half_courts/) and the [old/new comparison](outputs/shot_zone_comparison/shot_zone_comparison.png) are available alongside the historical baseline.
 
 ### Technical references
 
@@ -290,12 +299,13 @@ This is a per-shot flag, separate from the session-level arc check.
 
 ## Limitations
 
-- The two camera profiles use fixed search regions. Changes in camera tilt,
-  zoom, framing or court markings can prevent a fit or select incorrect lines.
-  A filename selects the view even if the image content differs.
-- The court template follows an approximate sketch. A successful arc check
-  measures alignment, and independent position labels would be needed to
-  measure location accuracy.
+- A homography is estimated anew for each input video. The camera is assumed
+  to remain stationary throughout each individual recording. Panning or zooming
+  during a recording, cropping, occlusion, faint paint, or ambiguous line layouts
+  can make a mapping unreliable or prevent calibration.
+- The court template follows an approximate sketch. A passing held-out marking
+  checks local alignment. Measuring shot-location accuracy requires independent
+  ground-point labels, including for shots inside the coverage hull.
 - Calibration quality and outcome classification are separate. The shot table
   can retain a Make/Miss result even when it cannot show a position.
 - Development sessions were used to select parameters. The held-out split
@@ -304,8 +314,8 @@ This is a per-shot flag, separate from the session-level arc check.
 
 | Calibration status | Interpretation |
 |---|---|
-| `automatic_arc_check_passed` | Straight markings and the independent arc pass the image-space checks |
-| `unvalidated_preview` | The straight fit succeeded but the arc check failed or lacked evidence. Treat plotted locations as provisional |
+| `automatic_court_check_passed` | At least one held-out marking passed the image-space check and the layout was unambiguous |
+| `unvalidated_preview` | Historical output with a fit that lacked a passing arc check. The current pipeline withholds coordinates when validation fails |
 | `failed` | No usable calibration. Court coordinates remain null |
 | `skipped_no_shots` | No retained attempts. The chart and table are empty and FG% is undefined |
 

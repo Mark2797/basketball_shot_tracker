@@ -233,7 +233,7 @@ class Composer:
             if self.show_outcomes:
                 label = shot["outcome"]["label"] if now + 1e-9 >= shot["outcome_time_s"] else "pending"
                 color = outcome_marker(draw, x, y, label, extrapolated(shot))
-            elif shot.get("outside_fit_hull"):
+            elif extrapolated(shot):
                 draw.polygon([(x, y-14), (x+14, y), (x, y+14), (x-14, y)], fill=color, outline=BG)
             else:
                 draw.ellipse((x-11, y-11, x+11, y+11), fill=color, outline=BG, width=2)
@@ -338,7 +338,8 @@ def render_video(video, session, projection_path, output, start=0, end=None, lay
                  "status": "shown" if trigger < count else "after_last_output_frame",
                  "position_drawable": marker_xy(shot, spec) is not None,
                  "localization_status": shot["localization_status"],
-                 "outside_fit_hull": shot.get("outside_fit_hull")}
+                 "outside_fit_hull": shot.get("outside_fit_hull"),
+                 "outside_validation_hull": shot.get("outside_validation_hull")}
         if trigger < count:
             error = start + trigger/FPS - event["release_s"]
             if not -1e-9 <= error < 1/FPS + 1e-9:

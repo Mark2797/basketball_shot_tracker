@@ -13,7 +13,7 @@ if not __package__:
     sys.path.insert(0, str(folder.parent))
     __package__ = folder.name
 
-from .config import MODELS, MODEL_HASHES, camera_profile
+from .config import MODELS, MODEL_HASHES
 
 
 @contextmanager
@@ -65,10 +65,9 @@ def run_pipeline(video, output="outputs", device="auto"):
     tracking = stage1 / "tracking"
     calibration = work / "stage2" / "court_calibration"
     outcomes = work / "stage2" / "make_miss" / "shot_outcomes.json"
-    camera = camera_profile(session)
     record = dict(schema_version="1.0", session=session, metadata=metadata, status="running",
-                  configuration=dict(camera=camera, reference_frame_id=0, requested_device=device,
-                                     classifier="two_class_vote", calibration="fixed_view_automatic_court_lines"),
+                  configuration=dict(reference_frame_id=0, requested_device=device,
+                                     classifier="two_class_vote", calibration="automatic_court_geometry"),
                   stages={}, artifacts={})
     started = perf_counter()
     try:
@@ -82,10 +81,10 @@ def run_pipeline(video, output="outputs", device="auto"):
             record.update(source_sha256=manifest["source_sha256"], shot_count=len(manifest["shots"]),
                           device=json.loads((tracking / "run.json").read_bytes())["resolved_device"])
         with stage(record, index, "calibrate_court", 3):
-            projection = project_reference(handoff, calibration, session=session, camera=camera)
+            projection = project_reference(handoff, calibration, session=session)
             status = json.loads(projection.read_bytes())["calibration_status"]
             record["calibration_status"] = status
-            print(f"{camera} | {status}", flush=True)
+            print(status, flush=True)
         with stage(record, index, "classify_shots", 4):
             predict_handoff(handoff, outcomes, tracking / "raw_detections.json", session=session)
         with stage(record, index, "export_results", 5):
@@ -109,7 +108,7 @@ def run_pipeline(video, output="outputs", device="auto"):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("--video", required=True, type=Path, help="Input video. Use a -2 filename suffix for camera 2.")
+    parser.add_argument("--video", required=True, type=Path, help="Input video.")
     parser.add_argument("--output", default=Path("outputs"), type=Path, help="Output root (default: ./outputs)")
     parser.add_argument("--device", choices=("auto", "cpu", "cuda", "mps"), default="auto", help="Device (default: auto)")
     args = parser.parse_args(argv)

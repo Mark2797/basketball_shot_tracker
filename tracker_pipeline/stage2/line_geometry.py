@@ -46,6 +46,14 @@ def line_errors(homography, observations):
     return result
 
 
+def _resample(polyline, spacing):
+    distance = np.r_[0, np.cumsum(np.linalg.norm(np.diff(polyline, axis=0), axis=1))]
+    if distance[-1] < 2 * spacing:
+        return np.empty((0, 2))
+    ticks = np.linspace(0, distance[-1], max(3, int(distance[-1] / spacing) + 1))
+    return np.column_stack([np.interp(ticks, distance, axis) for axis in polyline.T])
+
+
 def _matrix(parameters):
     return np.r_[parameters + np.array([1, 0, 0, 0, 1, 0, 0, 0]), 1].reshape(3, 3)
 

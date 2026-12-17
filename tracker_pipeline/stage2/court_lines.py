@@ -5,7 +5,6 @@ import cv2
 import numpy as np
 
 from .line_geometry import SEGMENTS, projected_segments
-DEFAULT_MAX_PX = 15.0
 FIT_COLOR = (65, 190, 65)
 CHECK_COLOR = (255, 170, 20)
 MODEL_COLOR = (40, 210, 250)

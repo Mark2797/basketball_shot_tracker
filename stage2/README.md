@@ -4,6 +4,51 @@ Stage 2 projects Stage 1 shooting locations onto a 2D half court and predicts
 Make/Miss from the shot clips. The [combined report](#makemiss-half-court-reports)
 shows both results and retains the calibration and localization flags.
 
+## Current calibration — automatic court geometry (standalone tracker)
+
+The production implementation is in [tracker_pipeline/stage2/auto_court_geometry.py](../tracker_pipeline/stage2/auto_court_geometry.py), called by [tracker_pipeline/run.py](../tracker_pipeline/run.py). It estimates a new image-to-court homography from the reference frame of each input video, supporting different camera positions and viewing angles. The camera is assumed to remain stationary throughout each individual recording. Court layouts are inferred from detected paint lines and geometric constraints; the video filename is only the session name. No fixed `SEARCH_BANDS`, camera profiles, manual points, or saved homographies are required.
+
+```bash
+python tracker_pipeline/run.py --video /path/to/practice.mp4 --output outputs
+```
+
+### Fitting and validation
+
+1. Detect candidate straight markings and rank possible court layouts using their geometry. Matching Stage 1 person and hoop detections can mask occlusions and help rank candidates.
+2. Fit the baseline between the lane sides, both lane sides, the free-throw line and, when usable, the free-throw semicircle. Refine the homography using observed paint centers and the relative court template.
+3. Check the left/right sidelines and outer three-point arc using observations excluded from homography fitting. Require at least one passing marking and reject competing ambiguous layouts. Thresholds are 4 px for fitted straight markings, 6 px for the fitted free-throw arc, and 10 px for checks in the working image (longest side 1280 px); diagnostics convert them to source-image pixels.
+
+The projection status is `automatic_court_check_passed` on acceptance, `failed` on rejection, or `skipped_no_shots` for an empty handoff. Rejected calibrations retain diagnostics and Make/Miss results with null court coordinates. The historical `unvalidated_preview` status belongs to earlier versions. Inspect `intermediate/stage2/court_calibration/line_validation.json`, `line_validation_overlay.png`, and `court_projection.json` after a standalone run.
+
+### Current six-session results
+
+The current chart, CSV and JSON are published together in `outputs/<session>/final/`. Dashboard videos and published evaluation comparisons still use the historical projection. The archived baseline chart and tables are in `outputs/legacy_fixed_view/<session>/final/`.
+
+Stage 2 was replayed from identical saved Stage 1 reference frames, tracking data, and 88 candidates. All six passed a held-out marking check and all 88 have drawable positions. Make/Miss labels matched the historical baseline. This replay did not rerun Stage 1 or render the dashboard from original videos.
+
+| Session | Current chart | Passing marking | P90 (px) | Old fit hull outside | New fit hull outside | New joint hull outside |
+|---|---|---|---:|---:|---:|---:|
+| `session_01` | [PNG](../outputs/auto_calibration_half_courts/session_01_half_court.png) | Three-point arc | 14.7 | 7/14 | 10/14 | 3/14 |
+| `session_01-2` | [PNG](../outputs/auto_calibration_half_courts/session_01-2_half_court.png) | Left sideline | 1.5 | 3/7 | 5/7 | 4/7 |
+| `session_02` | [PNG](../outputs/auto_calibration_half_courts/session_02_half_court.png) | Left sideline | 3.0 | 13/14 | 12/14 | 10/14 |
+| `session_02-2` | [PNG](../outputs/auto_calibration_half_courts/session_02-2_half_court.png) | Left sideline | 3.0 | 11/12 | 10/12 | 9/12 |
+| `session_03` | [PNG](../outputs/auto_calibration_half_courts/session_03_half_court.png) | Left sideline | 1.5 | 26/31 | 29/31 | 4/31 |
+| `session_03-2` | [PNG](../outputs/auto_calibration_half_courts/session_03-2_half_court.png) | Left sideline | 3.0 | 4/10 | 7/10 | 5/10 |
+| **Total** | | | | **64/88** | **73/88** | **35/88** |
+
+The three-point arc or sideline columns identify the strongest passing check. All six source-image check thresholds were 15 px. The [old/new zone comparison](../outputs/shot_zone_comparison/shot_zone_comparison.png) shows that only three shots changed zones under the same sketch boundaries (session_03, IDs 16, 17, 31). The [per-shot CSV](../outputs/shot_zone_comparison/shot_zone_comparison.csv) includes the relative coordinate shifts.
+
+### Current limitations
+
+- A new homography is estimated for each input video. The camera is assumed to remain stationary throughout that recording. Panning or zooming during recording, lens distortion, occlusions, weak paint, cropping, and competing court markings can reduce reliability or prevent calibration.
+- The four straight features must be supported; the court layout search, geometric priors, and fixed relative template constrain the range of usable views. Generalization beyond the six real sessions and a synthetic alternate-view test remains unmeasured.
+- `outside_fit_hull` flags extrapolation beyond fitted samples. The shorter baseline used by the new fit explains the increase from 64 to 73; `outside_validation_hull` adds passing check samples, leaving 35 outside. The chart uses the latter for dashed rings. These are spatial support indicators; the actual position error is unknown.
+- A passing held-out marking measures local template alignment. The template is approximate, positions are relative to its width, and independent ground-point truth is needed to measure spatial accuracy.
+
+## Historical Stage 2 workflows and results
+
+The sections below preserve the earlier fixed-view calibration, manual annotation, alternative constraints, and research tools under `stage2/`. Their camera-profile arguments, preview statuses, output paths, and experiments describe their respective versions. The production entry point above uses the current automatic geometry implementation.
+
 ## Make/Miss half-court reports
 
 Green circles mark **Make**, red crosses mark **Miss**, and gray squares mark
@@ -14,19 +59,18 @@ CSV. Candidates reviewed as invalid and candidates without a drawable position
 are omitted from the chart and counted in its footer.
 
 The six charts below come from the standalone tracker in
-`outputs/<session>/final/`. They match the original Stage 2 chart checksums
+`outputs/legacy_fixed_view/<session>/final/`. They match the original Stage 2 chart checksums
 in the [regression baseline](../evaluation/baseline.json). All six have
-`unvalidated_preview` recorded as `calibration_status` in `shot_results.json`
-and `run.json`.
+`unvalidated_preview` recorded as `calibration_status` in `shot_results.json`.
 
 | Session | Half-court chart | Candidates | Make | Miss |
 |---|---|---:|---:|---:|
-| `session_01` | [PNG](../outputs/session_01/final/court_outcomes.png) | 14 | 4 | 10 |
-| `session_01-2` | [PNG](../outputs/session_01-2/final/court_outcomes.png) | 7 | 3 | 4 |
-| `session_02` | [PNG](../outputs/session_02/final/court_outcomes.png) | 14 | 8 | 6 |
-| `session_02-2` | [PNG](../outputs/session_02-2/final/court_outcomes.png) | 12 | 8 | 4 |
-| `session_03` | [PNG](../outputs/session_03/final/court_outcomes.png) | 31 | 17 | 14 |
-| `session_03-2` | [PNG](../outputs/session_03-2/final/court_outcomes.png) | 10 | 5 | 5 |
+| `session_01` | [PNG](../outputs/legacy_fixed_view/session_01/final/court_outcomes.png) | 14 | 4 | 10 |
+| `session_01-2` | [PNG](../outputs/legacy_fixed_view/session_01-2/final/court_outcomes.png) | 7 | 3 | 4 |
+| `session_02` | [PNG](../outputs/legacy_fixed_view/session_02/final/court_outcomes.png) | 14 | 8 | 6 |
+| `session_02-2` | [PNG](../outputs/legacy_fixed_view/session_02-2/final/court_outcomes.png) | 12 | 8 | 4 |
+| `session_03` | [PNG](../outputs/legacy_fixed_view/session_03/final/court_outcomes.png) | 31 | 17 | 14 |
+| `session_03-2` | [PNG](../outputs/legacy_fixed_view/session_03-2/final/court_outcomes.png) | 10 | 5 | 5 |
 
 ### Report from an existing projection
 
@@ -207,7 +251,7 @@ at most 15 px and P90 at most 5 px for each of the four fitted straight markings
 | `session_03-2` | 40.5 | **6.4** | **8.0** | **4.5** |
 | **Passed** | **1/6** | **1/6** | **4/6** | **1/6** |
 
-**Selected configuration: C**, the four straight markings plus the observed
+**Selected configuration in this historical experiment: C**, the four straight markings plus the observed
 free-throw semicircle. It passed on four of the six videos and improved the
 sideline error over A on four. A alone passed on `session_01-2`, and none
 passed on `session_02`. This selection reflects the six-video comparison
