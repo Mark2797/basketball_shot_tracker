@@ -1,4 +1,4 @@
-"""Standalone entry point, non-spatial reports and original chart baselines."""
+"""Standalone entry point, non-spatial reports and published chart baselines."""
 import csv
 import hashlib
 import json
@@ -43,10 +43,12 @@ class TrackerTests(TestCase):
         repo = Path(__file__).resolve().parents[1]
         data = json.loads((repo / "evaluation/baseline.json").read_bytes())
         self.assertEqual(len(data["sessions"]), 6)
+        outputs = repo / "outputs"
+        reports = repo / "evaluation/results"
         for session, baseline in data["sessions"].items():
-            path = repo / "outputs" / "legacy_fixed_view" / session / "final" / "court_outcomes.png"
+            path = outputs / session / "final" / "court_outcomes.png"
             self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), baseline["chart_sha256"])
-            results = repo / "evaluation/results" / session
+            results = reports / session
             for artifact in ("court_outcomes_comparison.png", "handdrawn_comparison.png", "evaluation.json"):
                 self.assertTrue((results / artifact).is_file())
             report = json.loads((results / "evaluation.json").read_bytes())

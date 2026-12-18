@@ -9,7 +9,11 @@ estimated shooting position and Make/Miss decision.
 
 ## Current court calibration
 
-The standalone tracker detects the court layout and estimates a new homography from the reference frame of each input video, supporting different camera positions and viewing angles. The camera is assumed to remain stationary throughout each individual recording. It fits the homography to court markings and checks held-out sidelines or the three-point arc before exporting positions. The six-session Stage 2 replay passed all six checks and projected all 88 saved candidates. See the [current half-court charts](outputs/auto_calibration_half_courts/) and the [Stage 2 method, results, and limitations](stage2/README.md#current-calibration--automatic-court-geometry-standalone-tracker). Earlier calibration experiments and baseline results are retained in the Stage 2 guide.
+The tracker estimates a homography from the first frame of each recording.
+Keep the camera stationary and the court markings in view. The filename only
+names the session. All [six full runs](#results) passed a court marking check
+and produced positions for all 88 attempts. See the [Stage 2 guide](stage2/README.md)
+for the geometry, validation criteria and limits.
 
 ## Directory structure
 
@@ -36,8 +40,9 @@ basketball_shot_tracker/
 │   └── intermediate/          # Per-stage artifacts (local only)
 ├── evaluation/
 │   ├── evaluate.py            # Compare predictions with manual labels
-│   ├── baseline.json          # Original results for regression checks
-│   └── results/               # Metrics and side-by-side comparisons
+│   ├── baseline.json          # Six-session regression baseline
+│   ├── results/               # Metrics and side-by-side comparisons
+│   └── runs/                  # Optional custom evaluations (local only)
 ├── tests/                     # Unit and regression tests
 ├── stage1/                    # Original tracking research and notebooks
 ├── stage1_pipeline/           # Standalone Stage 1 exporter
@@ -171,7 +176,7 @@ flowchart TD
    to its predicted outcome at the end of its clip.
 
 Green circles indicate makes and red crosses indicate misses. A dashed ring
-marks a projection beyond the fitted region. A question mark identifies an
+marks a position outside the combined fit and validation hull. A question mark identifies an
 uncertain ground-position estimate. Both markers may apply to the same shot.
 
 ## Evaluation
@@ -227,27 +232,43 @@ to review the source intervals and spreadsheet rows.
 
 ### Regression comparison
 
-The [frozen baseline](evaluation/baseline.json) stores the original chart
-hashes, shot timings, outcomes, coordinates and homographies. The historical
-files remain available in Git at commit `1c20c1e`. Check the six published
-sessions from the repository root.
+**Standalone verification.** We reran both held-out recordings
+(`session_03` and `session_03-2`) on the same Mac using MPS, a separate
+copy of `tracker_pipeline/` and a fresh Python 3.12.16 environment installed
+with `uv` from the tracker requirements. All eight files under the two
+`final/` directories had the same SHA-256 hashes as the published files, including both
+dashboard videos. The 41 shot records and both homographies matched exactly.
+Run logs and intermediate JSON files can differ because they record execution
+times and hashes of those records. Other hardware or encoders may produce
+different video bytes.
+
+The [frozen baseline](evaluation/baseline.json) records the full MPS runs
+with the calibration code from commit `306f88b`. The check compares source
+and chart hashes, shot IDs and timing, Make/Miss labels, calibration status,
+coordinates and both coverage flags. It also checks the homography when
+local intermediates are available. Coordinates and matrix entries have an
+absolute tolerance of 1e-8.
 
 ```bash
-python tests/compare_baseline.py outputs/legacy_fixed_view
+python tests/compare_baseline.py          # Published outputs
+python tests/compare_baseline.py rerun    # After running all six videos into rerun/
 ```
 
-This checks source hashes, chart bytes, shot timing, labels and projected
-coordinates. If retained, the homographies are compared too. The absolute
-tolerance for coordinates and matrix elements is 1e-8. This comparison
-measures reproducibility. The Excel evaluation measures performance.
+When comparing different calibration versions, use the following command
+to check only the source videos, shot IDs, timing and Make/Miss labels.
+Review changes to positions and coverage separately.
+
+```bash
+python tests/compare_baseline.py outputs --non-spatial
+```
 
 ## Results
 
 All six original MP4 files were processed from frame zero through dashboard
 rendering on Apple MPS. The six runs took about 98 minutes in total.
-The [historical evaluation](evaluation/results/) pairs the original JSON files with the manual Excel logs. The original results passed the regression comparison. Current Stage 2 charts and shot tables now live in `outputs/<session>/final/`. The original charts and tables are archived in `outputs/legacy_fixed_view/<session>/final/`. The dashboard MP4s and published evaluation comparisons still use the historical projection.
-
-[Summary CSV](evaluation/results/summary.csv) · [Detailed metrics](evaluation/results/summary.json) · [Confusion matrix](evaluation/results/confusion_matrix.png)
+The chart, dashboard and shot tables for each session use the same projection.
+The [evaluation](evaluation/results/) matches these predictions to the original
+Excel logs. Use the hand-drawn comparisons for a visual check of shooting locations.
 
 | Session | Manual | Detected | Actual makes | Predicted makes | Correct / matched | Files |
 |---|---:|---:|---:|---:|---:|---|
@@ -270,11 +291,9 @@ had an extra candidate, shot 23, classified as Miss. [Session 03-2](evaluation/r
 missed the annotated attempt at 70–73 seconds. Among the 87 matched shots,
 three makes were classified as misses and five misses as makes.
 
-**Location quality.** The archived fixed-view charts were the baseline.
-All six were marked `unvalidated_preview` and 64 of 88 predicted ground points
-were outside the fit hull. A Stage 2 replay using the same 88 archived Stage 1
-candidates passed a marking check in all six sessions. All 88 had coordinates
-and outcome labels matched the baseline.
+**Court alignment.** Each session passed at least one independent marking
+check at a P90 threshold of 15 source pixels. The table lists the strongest
+passing marking and the number of shots outside each coverage region.
 
 | Session | Passing marking | P90 (source px) | Outside fit hull | Outside fit + check hull |
 |---|---|---:|---:|---:|
@@ -288,8 +307,15 @@ and outcome labels matched the baseline.
 
 `outside_fit_hull` uses fitting samples only and supports comparison with the
 baseline. `outside_validation_hull` adds samples from passing check markings.
-The current chart and dashboard use the latter to mark extrapolation. Both
-fields describe spatial coverage in the reference image. The [new half-court charts](outputs/auto_calibration_half_courts/) and the [old/new comparison](outputs/shot_zone_comparison/shot_zone_comparison.png) are available alongside the historical baseline.
+The chart, dashboard and evaluation use the latter for dashed rings.
+Compared with the fixed-view results at commit `07cc190`, shots outside the
+fit hull increased from 64 to 73. Including the passing check samples leaves
+35 outside. A change in coverage alone cannot establish better location accuracy.
+
+All 88 shot IDs, timings and outcome labels were unchanged. The median position
+shift was 0.48% of the sketch width. In [session 03](evaluation/results/session_03/handdrawn_comparison.png),
+shots 16, 17 and 31 moved from outside to inside the drawn three-point arc.
+The hand-drawn maps lack shot IDs, so these zone changes remain unverified.
 
 ### Technical references
 
@@ -299,6 +325,8 @@ fields describe spatial coverage in the reference image. The [new half-court cha
 
 ## Limitations
 
+- The six real recordings cover two camera views. A synthetic test exercises
+  another perspective. Performance at new real camera angles remains unmeasured.
 - A homography is estimated anew for each input video. The camera is assumed
   to remain stationary throughout each individual recording. Panning or zooming
   during a recording, cropping, occlusion, faint paint, or ambiguous line layouts

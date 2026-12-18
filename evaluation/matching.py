@@ -62,7 +62,12 @@ def read_predictions(content, session):
         if (x is not None or y is not None) and not all(
                 type(v) in (int, float) and math.isfinite(v) for v in (x, y)):
             raise ValueError(f"Invalid coordinates for shot {sid}")
-        shots.append(dict(shot, shot_id=sid, x=x, y=y, extrapolated=bool(row.get("outside_fit_hull")),
+        # Older exports only measured the hull of the fitted markings.
+        fit = row.get("outside_fit_hull")
+        validation = row.get("outside_validation_hull", fit)
+        shots.append(dict(shot, shot_id=sid, x=x, y=y, outside_fit_hull=fit,
+                          outside_validation_hull=row.get("outside_validation_hull"),
+                          extrapolated=validation is True,
                           uncertain=row.get("localization_status") == "uncertain"))
     return shots, data["calibration_status"]
 

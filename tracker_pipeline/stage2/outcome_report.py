@@ -159,7 +159,7 @@ def write_csv(path, report):
               "outside_validation_hull", "outside_template_canvas", "outside_half_court", "calibration_status",
               "attempt_status", "outcome_label", "outcome_method", "outcome_confidence", "outcome_evidence")
     with path.open("x", newline="", encoding="utf-8") as stream:
-        writer = csv.DictWriter(stream, fieldnames=fields, extrasaction="ignore")
+        writer = csv.DictWriter(stream, fieldnames=fields, extrasaction="ignore", lineterminator="\n")
         writer.writeheader()
         for row in report["shots"]:
             outcome = row["outcome"]

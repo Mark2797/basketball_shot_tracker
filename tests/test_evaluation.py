@@ -47,6 +47,26 @@ class EvaluationTests(TestCase):
         self.assertEqual(pooled["classification_accuracy"], 1)
         self.assertEqual(pooled["end_to_end_accuracy"], 0.5)
 
+    def test_coverage_matches_chart_and_dashboard(self):
+        from tracker_pipeline.stage2.outcome_report import extrapolated
+
+        for flags, expected in [
+            ({"outside_fit_hull": True}, True),
+            ({"outside_fit_hull": True, "outside_validation_hull": False}, False),
+            ({"outside_fit_hull": True, "outside_validation_hull": True}, True),
+            ({"outside_fit_hull": None, "outside_validation_hull": None}, False),
+        ]:
+            with self.subTest(flags=flags):
+                row = dict(shot_id=1, first_source_timestamp=0, last_source_timestamp=1,
+                           outcome={"label": "make"}, **flags)
+                data = dict(schema_version="1.0", session="practice", shots=[row],
+                            calibration_status="test")
+                shots, _ = read_predictions(json.dumps(data), "practice")
+                self.assertIs(shots[0]["extrapolated"], expected)
+                self.assertIs(extrapolated(row), expected)
+                for field in flags:
+                    self.assertIs(shots[0][field], flags[field])
+
     def test_malformed_inputs(self):
         book = Workbook()
         book.active.append(["Start Time", "End Time", "Make/Miss"])

@@ -12,36 +12,35 @@
   },
   "status": "completed",
   "configuration": {
-    "camera": "camera_2",
     "reference_frame_id": 0,
     "requested_device": "mps",
     "classifier": "two_class_vote",
-    "calibration": "fixed_view_automatic_court_lines"
+    "calibration": "automatic_court_geometry"
   },
   "stages": {
     "verify_models": {
       "status": "completed",
-      "elapsed_seconds": 1.0643700000364333
+      "elapsed_seconds": 1.0819595000357367
     },
     "track_and_detect_shots": {
       "status": "completed",
-      "elapsed_seconds": 344.0062853329582
+      "elapsed_seconds": 330.1584319170215
     },
     "calibrate_court": {
       "status": "completed",
-      "elapsed_seconds": 0.15322412498062477
+      "elapsed_seconds": 0.9325346670229919
     },
     "classify_shots": {
       "status": "completed",
-      "elapsed_seconds": 1.1428711659973487
+      "elapsed_seconds": 1.1187340420437977
     },
     "export_results": {
       "status": "completed",
-      "elapsed_seconds": 0.006252333987504244
+      "elapsed_seconds": 0.006107374967541546
     },
     "render_video": {
       "status": "completed",
-      "elapsed_seconds": 81.80151970800944
+      "elapsed_seconds": 82.78865733300336
     }
   },
   "artifacts": {
@@ -69,7 +68,7 @@
   "source_sha256": "fcb5e7e95692a2905bf4c3a31a628a749665a94b4f2cb862b54cd4e068f5f24c",
   "shot_count": 7,
   "device": "mps",
-  "calibration_status": "unvalidated_preview",
+  "calibration_status": "automatic_court_check_passed",
   "summary": {
     "make": 3,
     "miss": 4,
@@ -79,5 +78,5 @@
     "fg_percent": 42.86,
     "position_not_drawable": 0
   },
-  "elapsed_seconds": 428.1784840420005
+  "elapsed_seconds": 416.09152566699777
 }

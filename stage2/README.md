@@ -22,21 +22,28 @@ The projection status is `automatic_court_check_passed` on acceptance, `failed` 
 
 ### Current six-session results
 
-The current chart, CSV and JSON are published together in `outputs/<session>/final/`. Dashboard videos and published evaluation comparisons still use the historical projection. The archived baseline chart and tables are in `outputs/legacy_fixed_view/<session>/final/`.
-
-Stage 2 was replayed from identical saved Stage 1 reference frames, tracking data, and 88 candidates. All six passed a held-out marking check and all 88 have drawable positions. Make/Miss labels matched the historical baseline. This replay did not rerun Stage 1 or render the dashboard from original videos.
+The standalone tracker processed all six source videos from frame zero through
+dashboard rendering. The current chart, CSV, JSON and MP4 share the same
+projection in `outputs/<session>/final/`. All six sessions passed a held-out
+marking check. All 88 candidates have drawable positions and retained their
+original Make/Miss labels. The [evaluation](../evaluation/results/) includes
+both the Excel and hand-drawn comparisons.
 
 | Session | Current chart | Passing marking | P90 (px) | Old fit hull outside | New fit hull outside | New joint hull outside |
 |---|---|---|---:|---:|---:|---:|
-| `session_01` | [PNG](../outputs/auto_calibration_half_courts/session_01_half_court.png) | Three-point arc | 14.7 | 7/14 | 10/14 | 3/14 |
-| `session_01-2` | [PNG](../outputs/auto_calibration_half_courts/session_01-2_half_court.png) | Left sideline | 1.5 | 3/7 | 5/7 | 4/7 |
-| `session_02` | [PNG](../outputs/auto_calibration_half_courts/session_02_half_court.png) | Left sideline | 3.0 | 13/14 | 12/14 | 10/14 |
-| `session_02-2` | [PNG](../outputs/auto_calibration_half_courts/session_02-2_half_court.png) | Left sideline | 3.0 | 11/12 | 10/12 | 9/12 |
-| `session_03` | [PNG](../outputs/auto_calibration_half_courts/session_03_half_court.png) | Left sideline | 1.5 | 26/31 | 29/31 | 4/31 |
-| `session_03-2` | [PNG](../outputs/auto_calibration_half_courts/session_03-2_half_court.png) | Left sideline | 3.0 | 4/10 | 7/10 | 5/10 |
+| `session_01` | [PNG](../outputs/session_01/final/court_outcomes.png) | Three-point arc | 14.7 | 7/14 | 10/14 | 3/14 |
+| `session_01-2` | [PNG](../outputs/session_01-2/final/court_outcomes.png) | Left sideline | 1.5 | 3/7 | 5/7 | 4/7 |
+| `session_02` | [PNG](../outputs/session_02/final/court_outcomes.png) | Left sideline | 3.0 | 13/14 | 12/14 | 10/14 |
+| `session_02-2` | [PNG](../outputs/session_02-2/final/court_outcomes.png) | Left sideline | 3.0 | 11/12 | 10/12 | 9/12 |
+| `session_03` | [PNG](../outputs/session_03/final/court_outcomes.png) | Left sideline | 1.5 | 26/31 | 29/31 | 4/31 |
+| `session_03-2` | [PNG](../outputs/session_03-2/final/court_outcomes.png) | Left sideline | 3.0 | 4/10 | 7/10 | 5/10 |
 | **Total** | | | | **64/88** | **73/88** | **35/88** |
 
-The three-point arc or sideline columns identify the strongest passing check. All six source-image check thresholds were 15 px. The [old/new zone comparison](../outputs/shot_zone_comparison/shot_zone_comparison.png) shows that only three shots changed zones under the same sketch boundaries (session_03, IDs 16, 17, 31). The [per-shot CSV](../outputs/shot_zone_comparison/shot_zone_comparison.csv) includes the relative coordinate shifts.
+The table shows the strongest passing check in each session. All six
+thresholds were 15 source pixels. Compared with the fixed-view outputs at
+commit `07cc190`, the median shift was 0.48% of the sketch width and the
+maximum was 2.55%. Only shots 16, 17 and 31 in session_03 crossed the drawn
+three-point arc. All three moved inside it. Their true zones remain unverified.
 
 ### Current limitations
 
@@ -58,19 +65,18 @@ uncertain Stage 1 location. Every projected candidate remains in the JSON and
 CSV. Candidates reviewed as invalid and candidates without a drawable position
 are omitted from the chart and counted in its footer.
 
-The six charts below come from the standalone tracker in
-`outputs/legacy_fixed_view/<session>/final/`. They match the original Stage 2 chart checksums
-in the [regression baseline](../evaluation/baseline.json). All six have
-`unvalidated_preview` recorded as `calibration_status` in `shot_results.json`.
+The charts below are the current standalone results, with hashes recorded in
+the [regression baseline](../evaluation/baseline.json). Each session has
+`automatic_court_check_passed` in its final JSON.
 
 | Session | Half-court chart | Candidates | Make | Miss |
 |---|---|---:|---:|---:|
-| `session_01` | [PNG](../outputs/legacy_fixed_view/session_01/final/court_outcomes.png) | 14 | 4 | 10 |
-| `session_01-2` | [PNG](../outputs/legacy_fixed_view/session_01-2/final/court_outcomes.png) | 7 | 3 | 4 |
-| `session_02` | [PNG](../outputs/legacy_fixed_view/session_02/final/court_outcomes.png) | 14 | 8 | 6 |
-| `session_02-2` | [PNG](../outputs/legacy_fixed_view/session_02-2/final/court_outcomes.png) | 12 | 8 | 4 |
-| `session_03` | [PNG](../outputs/legacy_fixed_view/session_03/final/court_outcomes.png) | 31 | 17 | 14 |
-| `session_03-2` | [PNG](../outputs/legacy_fixed_view/session_03-2/final/court_outcomes.png) | 10 | 5 | 5 |
+| `session_01` | [PNG](../outputs/session_01/final/court_outcomes.png) | 14 | 4 | 10 |
+| `session_01-2` | [PNG](../outputs/session_01-2/final/court_outcomes.png) | 7 | 3 | 4 |
+| `session_02` | [PNG](../outputs/session_02/final/court_outcomes.png) | 14 | 8 | 6 |
+| `session_02-2` | [PNG](../outputs/session_02-2/final/court_outcomes.png) | 12 | 8 | 4 |
+| `session_03` | [PNG](../outputs/session_03/final/court_outcomes.png) | 31 | 17 | 14 |
+| `session_03-2` | [PNG](../outputs/session_03-2/final/court_outcomes.png) | 10 | 5 | 5 |
 
 ### Report from an existing projection
 
