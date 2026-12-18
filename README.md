@@ -5,7 +5,7 @@ from a fixed camera. One command produces a shot chart, a per-attempt table
 and a synchronized dashboard video. Each attempt includes its release time,
 estimated shooting position and Make/Miss decision.
 
-[Quick start](#quick-start) · [Directory structure](#directory-structure) · [Outputs](#outputs) · [Method](#method) · [Evaluation](#evaluation) · [Cross-platform verification](#cross-platform-verification) · [Results](#results) · [Limitations](#limitations) · [Repository guide](#repository-guide)
+[Dataset](#dataset) · [Quick start](#quick-start) · [Directory structure](#directory-structure) · [Outputs](#outputs) · [Method](#method) · [Evaluation](#evaluation) · [Cross-platform verification](#cross-platform-verification) · [Results](#results) · [Limitations](#limitations) · [Repository guide](#repository-guide)
 
 ## Results at a glance
 
@@ -39,7 +39,7 @@ basketball_shot_tracker/
 │   ├── visualization/         # Shot chart and dashboard video
 │   └── utils/                 # Shared runtime helpers
 ├── data/
-│   ├── raw/                   # Original videos (local only)
+│   ├── raw/                   # Original videos (download from Google Drive)
 │   └── annotations/           # Manual logs, hand-drawn maps and keyframes
 ├── outputs/<session>/         # One folder per input video
 │   ├── final/                 # Dashboard, shot chart, CSV and JSON
@@ -62,6 +62,18 @@ The tracker runs the code inside `tracker_pipeline/stage1/` and
 `tracker_pipeline/stage2/`. Changes to the top-level research folders
 do not affect the tracker until you port them into `tracker_pipeline/`.
 
+## Dataset
+
+[Download the six original MP4 recordings from Google Drive](https://drive.google.com/drive/folders/1G8k4KXVhvwhHfaFVpFIvEdHZfq0Im7Nu?usp=sharing) (about 1.04 GB total). Anyone with the link can download them without signing in.
+
+To reproduce the published runs, extract the download and place the six MP4
+files directly in `data/raw/`, keeping their original names. For example,
+the first recording should be at `data/raw/session_01.mp4`.
+
+The [manual annotations](data/annotations/) and [published outputs](outputs/)
+are included in the repository. You can [evaluate the saved predictions](#evaluation)
+without downloading the videos.
+
 ## Quick start
 
 Use Python 3.12. Run the commands below from the repository root.
@@ -75,9 +87,9 @@ python -m pip install -r tracker_pipeline/requirements.txt
 python tracker_pipeline/run.py --video /path/to/practice.mp4
 ```
 
-Replace the sample path with a real video. The six original recordings are
-local files and are excluded from Git. With those recordings available, run
-the following from the project root to reproduce all six sessions in a new directory.
+Replace the sample path with your own video. To reproduce all six sessions,
+follow the [dataset instructions](#dataset) and run this loop from the project
+root. It saves the new results in `rerun/` and preserves the published outputs.
 
 ```bash
 for video in data/raw/session_*.mp4; do
