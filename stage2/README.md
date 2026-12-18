@@ -4,6 +4,8 @@ Stage 2 projects Stage 1 shooting locations onto a 2D half court and predicts
 Make/Miss from the shot clips. The [combined report](#makemiss-half-court-reports)
 shows both results and retains the calibration and localization flags.
 
+The saved experiments retain the numeric calibration results for all six sessions. For visual review, see the full set of `custom_auto_reference_v1` overlays and the example trials for `session_01`. Some historical run indexes list additional diagnostic images that are only available after rerunning the corresponding experiment.
+
 ## Current calibration — automatic court geometry (standalone tracker)
 
 The production implementation is in [tracker_pipeline/stage2/auto_court_geometry.py](../tracker_pipeline/stage2/auto_court_geometry.py), called by [tracker_pipeline/run.py](../tracker_pipeline/run.py). It estimates a new image-to-court homography from the reference frame of each input video, supporting different camera positions and viewing angles. The camera is assumed to remain stationary throughout each individual recording. Court layouts are inferred from detected paint lines and geometric constraints; the video filename is only the session name. No fixed `SEARCH_BANDS`, camera profiles, manual points, or saved homographies are required.

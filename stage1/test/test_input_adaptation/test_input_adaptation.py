@@ -508,7 +508,7 @@ def run_case(path, folder, device, gt, modules):
     VideoProcessor,ObjectDetector,ObjectTracker,ActionRecognizer,ShotDetector = modules
     video = VideoProcessor(path)
     start = time.perf_counter()
-    detector = ObjectDetector(model_dir=STAGE1/'models',device=device)
+    detector = ObjectDetector(model_dir=ROOT/'tracker_pipeline'/'models',device=device)
     detector_load = time.perf_counter()-start
     start = time.perf_counter()
     try:
@@ -657,7 +657,7 @@ def main():
             except PackageNotFoundError:
                 overall['versions'][package]=None
         overall['module_sha256']={x:sha256(STAGE1/x) for x in ('video_processor.py','object_detector.py','object_tracker.py','action_recognizer.py','shot_detector.py')}
-        overall['detector_weights_sha256']={x:sha256(STAGE1/'models'/x) for x in ('yolo11m.pt','basketball_yolov8.pt')}
+        overall['detector_weights_sha256']={x:sha256(ROOT/'tracker_pipeline'/'models'/x) for x in ('yolo11m.pt','basketball_yolov8.pt')}
         if not args.smoke_test:
             annotations=args.annotations or ROOT/'data/annotations'/f'{source.name}_log.xlsx'
             if not annotations.is_file(): parser.error(f'Annotations not found: {annotations}')

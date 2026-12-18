@@ -692,9 +692,9 @@ def main(argv=None):
                            detection_seconds=None,actual_inference_device=None,
                            cache_note="Metadata and decoded frame timestamps checked; legacy cache has no source hash, so content identity is not proven.")
         else:
-            detector=ObjectDetector(model_dir=STAGE1_DIR/"models",device=args.device)
+            detector=ObjectDetector(model_dir=ROOT / "tracker_pipeline" / "models",device=args.device)
             summary["actual_inference_device"]=str(detector.device)
-            summary["model_sha256"]={name:sha256(STAGE1_DIR/"models"/name) for name in ("yolo11m.pt","basketball_yolov8.pt")}
+            summary["model_sha256"]={name:sha256(ROOT / "tracker_pipeline" / "models"/name) for name in ("yolo11m.pt","basketball_yolov8.pt")}
             tick=time.perf_counter()
             raw=detector.process_video(video=video,start_time=args.start,end_time=args.end,progress_every=150)
             summary["detection_seconds"]=time.perf_counter()-tick

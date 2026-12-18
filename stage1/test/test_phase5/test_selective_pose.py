@@ -241,7 +241,7 @@ def main():
     p.add_argument('--development-annotations',type=Path)
     p.add_argument('--pose-cache',type=Path,required=True)
     p.add_argument('--device',default='mps')
-    p.add_argument('--pose-weights',type=Path,default=base.ROOT/'stage1'/'models'/'yolo11m-pose.pt')
+    p.add_argument('--pose-weights',type=Path,default=base.ROOT/'tracker_pipeline'/'models'/'yolo11m-pose.pt')
     p.add_argument('--cache-only',action='store_true')
     p.add_argument('--output',type=Path)
     args=p.parse_args()

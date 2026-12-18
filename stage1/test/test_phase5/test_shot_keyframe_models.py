@@ -388,7 +388,7 @@ def load_pose_cache(path,data):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--development-run',type=Path,required=True); p.add_argument('--development-cache',type=Path,required=True); p.add_argument('--development-annotations',type=Path)
-    p.add_argument('--device',default='mps'); p.add_argument('--pose-weights',default=str(ROOT/'stage1'/'models'/'yolo11m-pose.pt'))
+    p.add_argument('--device',default='mps'); p.add_argument('--pose-weights',default=str(ROOT/'tracker_pipeline'/'models'/'yolo11m-pose.pt'))
     group=p.add_mutually_exclusive_group(); group.add_argument('--skip-pose',action='store_true'); group.add_argument('--pose-cache',type=Path)
     p.add_argument('--output',type=Path)
     args=p.parse_args()

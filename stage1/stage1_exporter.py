@@ -14,7 +14,7 @@ import tempfile
 from time import perf_counter
 
 from .shot_extractor import load_json, save_json, TIMESTAMP_TOLERANCE
-from .shot_frame_estimator import load_session, frame_ref
+from .shot_frame_estimator import DEFAULT_MODEL_DIR, load_session, frame_ref
 from .shot_deduplicator import deduplicate_shots
 
 SCHEMA_VERSION = '1.0'
@@ -291,7 +291,7 @@ def run_pipeline(input_path, output_dir, *, model_dir=None, device=None, referen
     src = Path(input_path).expanduser().resolve()
     out = Path(output_dir).expanduser().resolve()
     models = (Path(model_dir).expanduser().resolve() if model_dir is not None else
-              Path(__file__).resolve().parent/'models')
+              DEFAULT_MODEL_DIR)
     if not src.is_file():
         raise FileNotFoundError(src)
     if out.exists():
@@ -369,7 +369,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--input', type=Path, help='Source video file')
     parser.add_argument('--output', type=Path, help='New output directory (must not exist)')
-    parser.add_argument('--model-dir', type=Path, help='Directory with three YOLO checkpoints; default: package/models')
+    parser.add_argument('--model-dir', type=Path, help='Directory with three YOLO checkpoints; default: tracker_pipeline/models')
     parser.add_argument('--device', help='mps, cuda, cpu, etc.; default: automatic')
     parser.add_argument('--no-deduplication', action='store_true', help='Disable Phase 5C for baseline ablation')
     parser.add_argument('--reference-frame-id', type=int, default=0, help='Zero-based source frame for court calibration')

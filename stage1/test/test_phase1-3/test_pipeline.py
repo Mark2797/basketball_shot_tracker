@@ -563,7 +563,7 @@ def main(argv=None):
         dump_json(summary, output / "summary.json")
         video = VideoProcessor(source)
         logger.info("Video metadata: %s", video.get_metadata())
-        detector = ObjectDetector(model_dir=STAGE1_DIR / "models", device=args.device)
+        detector = ObjectDetector(model_dir=ROOT / "tracker_pipeline" / "models", device=args.device)
         logger.info("Detector device: %s", detector.device)
         tick = time.perf_counter()
         raw = detector.process_video(video=video, start_time=args.start,

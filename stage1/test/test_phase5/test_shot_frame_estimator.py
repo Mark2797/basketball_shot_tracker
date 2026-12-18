@@ -97,7 +97,7 @@ def main():
     p.add_argument('--development-cache', type=Path, required=True)
     p.add_argument('--pose-cache', type=Path, required=True)
     p.add_argument('--annotation', type=Path)
-    p.add_argument('--model-dir', type=Path, default=ROOT/'stage1'/'models')
+    p.add_argument('--model-dir', type=Path, default=ROOT/'tracker_pipeline'/'models')
     p.add_argument('--device', default=None)
     p.add_argument('--cache-only', action='store_true')
     p.add_argument('--output-dir', type=Path)

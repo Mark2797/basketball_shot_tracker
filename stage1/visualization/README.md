@@ -4,7 +4,7 @@ Render individual, editing-ready diagnostic clips from **one retained shot in th
 
 ## 1. Choose a shot
 
-Run from the project root. Use the existing project Python environment (NumPy, OpenCV, PyAV, PyTorch and Ultralytics); FFmpeg and FFprobe must be installed (`brew install ffmpeg` on macOS). The pose checkpoint is `stage1_pipeline/models/yolo11m-pose.pt` by default.
+Run from the project root. Use the existing project Python environment (NumPy, OpenCV, PyAV, PyTorch and Ultralytics); FFmpeg and FFprobe must be installed (`brew install ffmpeg` on macOS). The pose checkpoint is `tracker_pipeline/models/yolo11m-pose.pt` by default.
 
 Rank shots using the **actual final frame sidecars** on your machine:
 

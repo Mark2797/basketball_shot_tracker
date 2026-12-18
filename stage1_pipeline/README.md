@@ -45,7 +45,7 @@ python -m pip install -r stage1/requirements.txt
 python -m stage1_pipeline.stage1_exporter --help
 ```
 
-The production dependencies are PyAV (with `libx264`), NumPy, OpenCV, PyTorch, Torchvision and Ultralytics. The three YOLO checkpoints must be in `stage1_pipeline/models/` or a directory supplied with `--model-dir`:
+The production dependencies are PyAV (with `libx264`), NumPy, OpenCV, PyTorch, Torchvision and Ultralytics. When copying this exporter outside the repository, pass the checkpoint directory with `--model-dir`. The three YOLO checkpoints must be in `tracker_pipeline/models/` or a directory supplied with `--model-dir`:
 
 | Model | Purpose |
 | --- | --- |
@@ -380,7 +380,7 @@ The final handoff remains valid without intermediate files. When sharing data wi
 
 ### Troubleshooting
 
-- Missing checkpoint: verify `stage1_pipeline/models/` or `--model-dir`.
+- Missing checkpoint: verify `tracker_pipeline/models/` or `--model-dir`.
 - Existing output path: choose a new path; automatic resume is not implemented.
 - Failed execution: inspect `stage1_intermediate/run.json` for status, timing and the last completed phase.
 - Inference-time YOLO NMS warnings refer to box suppression, not Phase 5C shot deduplication. Check output validation and detection quality if warnings recur.

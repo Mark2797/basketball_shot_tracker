@@ -35,6 +35,22 @@ The design separates expensive pretrained inference from lightweight geometry, t
 | `shot_deduplicator.py` | Dual-anchor temporal NMS |
 | `stage1_exporter.py` | Orchestration, validation and portable export |
 
+The development scripts, notebooks and Stage 1 exporter share the three YOLO checkpoints in `tracker_pipeline/models/`. Historical experiment folders retain measurements and selected images. To replay every clip or validate a complete handoff, generate a fresh export from the original video.
+
+The [frame archive](experiment_frames.zip) preserves the original per-frame observations from 437 historical shot folders. To restore their original paths, run `python -m zipfile -e stage1/experiment_frames.zip .` from a clean repository root. Extraction overwrites matching files. The archive contains only the frame records. The final tracker generates its own assets and does not need this archive.
+
+The [Phase 5 prediction archive](phase5_predictions.zip) contains six detailed prediction files for the fitting and robustness experiments. The per-shot and comparison CSVs remain beside each experiment. To inspect the original JSON, run `python -m zipfile -e stage1/phase5_predictions.zip .` from a clean repository root.
+
+The early tracking benchmarks retain their summaries, frame comparisons and diagnostic plots. Rerun the benchmark to regenerate the full comparison videos and detector caches. Notebooks 04 and 05 use the saved Session 01 tracking data and action timelines.
+
+Only the historical Phase 4 action benchmarks need the following additional weights. Save each download under `stage1/test/test_phase4_models/models/` using the local filename below. Verify its SHA-256 before loading it.
+
+| Local filename | Source | SHA-256 |
+|---|---|---|
+| `shot_detection_v1.pt` | [Basketball Sports AI v1](https://raw.githubusercontent.com/LittleFish-Coder/basketball-sports-ai/master/model_pt/shot_detection_v1.pt) | `f32906071fd7baa0c861edda8532fba3fb570050c963d6ef28a28daa2c5d6dbb` |
+| `shot_detection_v2.pt` | [Basketball Sports AI v2](https://raw.githubusercontent.com/LittleFish-Coder/basketball-sports-ai/master/model_pt/shot_detection_v2.pt) | `5b52a65dcc1410a85558ccf046720c8732430ec4c9ece4c9f3bd43f83ce6ccfb` |
+| `nbaction.pt` | [NBAction best.pt](https://raw.githubusercontent.com/lin-simon/NBAction/main/best.pt) | `03ddfc448be4725b431bedb22c5a4f8a124725dc36d977f29174dce8d2dcf995` |
+
 `stage1/` contains the development implementation, notebooks and experiments. `stage1_pipeline/` is the standalone production package; it does not depend on the development folder, test outputs or annotations at runtime.
 
 ## 2. Phase 1 — Video processing

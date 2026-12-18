@@ -167,7 +167,7 @@ def run(args):
     from stage1_pipeline import shot_deduplicator as nms
     from stage1_pipeline.video_processor import VideoProcessor
     source=(root/args.source_root).resolve();raw=(root/'data/raw').resolve();ann=(root/'data/annotations').resolve()
-    models=(args.model_dir or root/'stage1_pipeline/models').resolve()
+    models=(args.model_dir or root/'tracker_pipeline/models').resolve()
     dest=(args.output_dir or root/'outputs_phase4_ablation'/datetime.now().strftime('%Y%m%d_%H%M%S_%f')).resolve()
     require(not dest.exists() and all(not dest.is_relative_to(p) and not p.is_relative_to(dest) for p in (source,raw,ann,models)), 'Choose a new, separate output directory')
     reference=(args.benchmark_dir or root/'stage1/test/test_phase4/outputs/phase4_simplified/20261205_134455_770318').resolve()

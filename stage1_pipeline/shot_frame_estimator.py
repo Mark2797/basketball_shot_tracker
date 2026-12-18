@@ -17,6 +17,8 @@ import numpy as np
 
 from .shot_extractor import load_json, save_json, TIMESTAMP_TOLERANCE
 
+DEFAULT_MODEL_DIR = Path(__file__).resolve().parents[1] / 'tracker_pipeline' / 'models'
+
 # Frozen, previously evaluated parameters. The offset is used ONLY when no
 # supported release fit or transition peak exists; learned on session_01.
 ANCHOR_TO_RELEASE_FALLBACK = 1.0343666666666689
@@ -462,7 +464,7 @@ class ShotFrameEstimator:
     the two directories later. No input clips or sidecars are modified.
     """
     def __init__(self, model_dir=None, device=None):
-        self.model_path = (Path(model_dir) if model_dir is not None else Path(__file__).resolve().parent/'models')/'yolo11m-pose.pt'
+        self.model_path = (Path(model_dir) if model_dir is not None else DEFAULT_MODEL_DIR)/'yolo11m-pose.pt'
         self.device = device
         self._model = None
 
