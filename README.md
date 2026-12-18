@@ -5,7 +5,7 @@ from a fixed camera. One command produces a shot chart, a per-attempt table
 and a synchronized dashboard video. Each attempt includes its release time,
 estimated shooting position and Make/Miss decision.
 
-[Quick start](#quick-start) · [Directory structure](#directory-structure) · [Outputs](#outputs) · [Method](#method) · [Evaluation](#evaluation) · [Results](#results) · [Limitations](#limitations) · [Repository guide](#repository-guide)
+[Quick start](#quick-start) · [Directory structure](#directory-structure) · [Outputs](#outputs) · [Method](#method) · [Evaluation](#evaluation) · [Cross-platform verification](#cross-platform-verification) · [Results](#results) · [Limitations](#limitations) · [Repository guide](#repository-guide)
 
 ## Current court calibration
 
@@ -56,8 +56,9 @@ do not affect the tracker until you port them into `tracker_pipeline/`.
 
 ## Quick start
 
-Use Python 3.12 on macOS or Linux. From the repository root, create a virtual
-environment and install the tracker dependencies.
+Use Python 3.12. Run the commands below from the repository root.
+
+### macOS and Linux
 
 ```bash
 python3.12 -m venv .venv
@@ -79,6 +80,26 @@ done
 The tracker estimates the homography from frame zero of the input video.
 Court geometry is inferred from the image, without manual labels or saved
 homographies.
+
+### Windows with NVIDIA CUDA
+
+Use PowerShell with `uv` installed and an NVIDIA driver compatible with the
+PyTorch CUDA build. The two verified runs used an RTX 4070 SUPER, PyTorch
+`2.15.0+cu132` and Torchvision `0.29.2+cu132`.
+
+```powershell
+uv venv --python 3.12 .venv
+uv pip install --python .venv\Scripts\python.exe --torch-backend=auto -r tracker_pipeline\requirements.txt
+.\.venv\Scripts\python.exe -c "import torch; print(torch.__version__); assert torch.cuda.is_available(); print(torch.cuda.get_device_name(0))"
+```
+
+Reuse the environment for later runs. With the two recordings in `data\raw`,
+write results to a fresh `rerun` directory.
+
+```powershell
+.\.venv\Scripts\python.exe tracker_pipeline\run.py --video data\raw\session_03.mp4 --output rerun --device cuda
+.\.venv\Scripts\python.exe tracker_pipeline\run.py --video data\raw\session_03-2.mp4 --output rerun --device cuda
+```
 
 ### Standalone installation
 
@@ -136,6 +157,8 @@ already have exported the shot table.
 
 Keep the intermediate files for recalibration, debugging or matrix comparison.
 The final JSON is sufficient to score a session after the working files are removed.
+The six published sessions used about 5.5 GiB for the full output tree,
+including both candidate and retained clips. Git excludes the intermediate files.
 
 ## Method
 
@@ -160,6 +183,11 @@ flowchart TD
    combines ball-to-hoop geometry with MViTv2-S action scores, extracts shot
    clips and suppresses duplicates. Pose and tracking signals estimate release
    and the shooter's last grounded position before takeoff.
+   For the six recordings, Stage 1 converts limited-range YUV420P to BGR
+   with fixed rounding and records the reference pixel SHA-256 in the manifest.
+   The clip encoder preserves native YUV samples with lossless H.264 (CRF 0)
+   and source-relative frame timing. This avoids adding compression noise to
+   the net motion signal. Other input formats may require pixel conversion.
 2. **Map locations.** The tracker finds candidate court layouts from image lines
    and fits a homography to the baseline, lane lines, free-throw line and, when
    visible, free-throw arc. Sidelines and the three-point arc are held out of
@@ -232,18 +260,8 @@ to review the source intervals and spreadsheet rows.
 
 ### Regression comparison
 
-**Standalone verification.** We reran both held-out recordings
-(`session_03` and `session_03-2`) on the same Mac using MPS, a separate
-copy of `tracker_pipeline/` and a fresh Python 3.12.16 environment installed
-with `uv` from the tracker requirements. All eight files under the two
-`final/` directories had the same SHA-256 hashes as the published files, including both
-dashboard videos. The 41 shot records and both homographies matched exactly.
-Run logs and intermediate JSON files can differ because they record execution
-times and hashes of those records. Other hardware or encoders may produce
-different video bytes.
-
-The [frozen baseline](evaluation/baseline.json) records the full MPS runs
-with the calibration code from commit `306f88b`. The check compares source
+The [frozen baseline](evaluation/baseline.json) records the six Apple MPS
+runs of tracker commit `912cc1c` (Phase 23). The check compares source
 and chart hashes, shot IDs and timing, Make/Miss labels, calibration status,
 coordinates and both coverage flags. It also checks the homography when
 local intermediates are available. Coordinates and matrix entries have an
@@ -262,10 +280,35 @@ Review changes to positions and coverage separately.
 python tests/compare_baseline.py outputs --non-spatial
 ```
 
+## Cross-platform verification
+
+Two complete runs on each platform used identical input videos and model
+weights. The table covers only `session_03` and `session_03-2`. Times are
+wall-clock durations from the run logs, including dashboard rendering.
+
+| Recording | Apple MPS | Windows RTX 4070 SUPER | Makes / attempts on both | Correct / matched on both |
+|---|---:|---:|---:|---:|
+| `session_03` | 33m 47s | 23m 43s | 17/31 | 26/30 |
+| `session_03-2` | 11m 01s | 7m 25s | 5/10 | 8/10 |
+| **Combined** | **44m 48s** | **31m 08s** | **22/41** | **34/40** |
+
+Windows took 30.5% less time overall (1.44× speedup). Stage 1 took 18m 07s
+on CUDA and 35m 58s on MPS. Dashboard rendering took 12m 32s on Windows
+and 8m 31s on Mac. These timings describe the two tested systems.
+
+Both first-frame images and all 41 retained clips had identical SHA-256
+hashes across platforms. Calibration passed with the same P90 errors to
+one decimal place (1.5 and 3.0 pixels). All release frames, Make/Miss
+labels and coverage flags agreed. For shot 3 of `session_03-2`, the shooting
+keyframe was 495 on Mac and 496 on Windows. The largest projected position
+difference was 0.204% of the sketch width. The strict Mac baseline detects
+such differences, including changes to chart bytes. For cross-platform
+comparisons, review the per-shot values alongside the evaluation metrics.
+
 ## Results
 
 All six original MP4 files were processed from frame zero through dashboard
-rendering on Apple MPS. The six runs took about 98 minutes in total.
+rendering on Apple MPS. The six runs took about 102 minutes in total.
 The chart, dashboard and shot tables for each session use the same projection.
 The [evaluation](evaluation/results/) matches these predictions to the original
 Excel logs. Use the hand-drawn comparisons for a visual check of shooting locations.
@@ -275,21 +318,21 @@ Excel logs. Use the hand-drawn comparisons for a visual check of shooting locati
 | `session_01` | 14 | 14 | 4 | 4 | 14/14 | [Chart](outputs/session_01/final/court_outcomes.png) · [Video](outputs/session_01/final/basketball.mp4) · [Shots](outputs/session_01/final/shot_results.csv) · [Hand-drawn](evaluation/results/session_01/handdrawn_comparison.png) · [Excel](evaluation/results/session_01/court_outcomes_comparison.png) |
 | `session_01-2` | 7 | 7 | 3 | 3 | 7/7 | [Chart](outputs/session_01-2/final/court_outcomes.png) · [Video](outputs/session_01-2/final/basketball.mp4) · [Shots](outputs/session_01-2/final/shot_results.csv) · [Hand-drawn](evaluation/results/session_01-2/handdrawn_comparison.png) · [Excel](evaluation/results/session_01-2/court_outcomes_comparison.png) |
 | `session_02` | 14 | 14 | 9 | 8 | 13/14 | [Chart](outputs/session_02/final/court_outcomes.png) · [Video](outputs/session_02/final/basketball.mp4) · [Shots](outputs/session_02/final/shot_results.csv) · [Hand-drawn](evaluation/results/session_02/handdrawn_comparison.png) · [Excel](evaluation/results/session_02/court_outcomes_comparison.png) |
-| `session_02-2` | 12 | 12 | 7 | 8 | 11/12 | [Chart](outputs/session_02-2/final/court_outcomes.png) · [Video](outputs/session_02-2/final/basketball.mp4) · [Shots](outputs/session_02-2/final/shot_results.csv) · [Hand-drawn](evaluation/results/session_02-2/handdrawn_comparison.png) · [Excel](evaluation/results/session_02-2/court_outcomes_comparison.png) |
+| `session_02-2` | 12 | 12 | 7 | 9 | 10/12 | [Chart](outputs/session_02-2/final/court_outcomes.png) · [Video](outputs/session_02-2/final/basketball.mp4) · [Shots](outputs/session_02-2/final/shot_results.csv) · [Hand-drawn](evaluation/results/session_02-2/handdrawn_comparison.png) · [Excel](evaluation/results/session_02-2/court_outcomes_comparison.png) |
 | `session_03` | 30 | 31 | 15 | 17 | 26/30 | [Chart](outputs/session_03/final/court_outcomes.png) · [Video](outputs/session_03/final/basketball.mp4) · [Shots](outputs/session_03/final/shot_results.csv) · [Hand-drawn](evaluation/results/session_03/handdrawn_comparison.png) · [Excel](evaluation/results/session_03/court_outcomes_comparison.png) |
 | `session_03-2` | 11 | 10 | 5 | 5 | 8/10 | [Chart](outputs/session_03-2/final/court_outcomes.png) · [Video](outputs/session_03-2/final/basketball.mp4) · [Shots](outputs/session_03-2/final/shot_results.csv) · [Hand-drawn](evaluation/results/session_03-2/handdrawn_comparison.png) · [Excel](evaluation/results/session_03-2/court_outcomes_comparison.png) |
-| **Total** | **88** | **88** | **43** | **45** | **79/87** | |
+| **Total** | **88** | **88** | **43** | **46** | **78/87** | |
 
 | Split | Detection precision | Recall | F1 | Make/Miss on matches | End-to-end |
 |---|---:|---:|---:|---:|---:|
-| Development | 100.00% | 100.00% | 100.00% | 45/47 (95.74%) | 45/47 (95.74%) |
+| Development | 100.00% | 100.00% | 100.00% | 44/47 (93.62%) | 44/47 (93.62%) |
 | Held out | 97.56% | 97.56% | 97.56% | 34/40 (85.00%) | 34/41 (82.93%) |
-| All sessions | 98.86% | 98.86% | 98.86% | 79/87 (90.80%) | 79/88 (89.77%) |
+| All sessions | 98.86% | 98.86% | 98.86% | 78/87 (89.66%) | 78/88 (88.64%) |
 
 The equal totals hide two detection errors. [Session 03](evaluation/results/session_03/evaluation.json)
 had an extra candidate, shot 23, classified as Miss. [Session 03-2](evaluation/results/session_03-2/evaluation.json)
 missed the annotated attempt at 70–73 seconds. Among the 87 matched shots,
-three makes were classified as misses and five misses as makes.
+three makes were classified as misses and six misses as makes.
 
 **Court alignment.** Each session passed at least one independent marking
 check at a P90 threshold of 15 source pixels. The table lists the strongest
@@ -301,21 +344,28 @@ passing marking and the number of shots outside each coverage region.
 | `session_01-2` | Left sideline | 1.5 | 5/7 | 4/7 |
 | `session_02` | Left sideline | 3.0 | 12/14 | 10/14 |
 | `session_02-2` | Left sideline | 3.0 | 10/12 | 9/12 |
-| `session_03` | Left sideline | 1.5 | 29/31 | 4/31 |
+| `session_03` | Left sideline | 1.5 | 28/31 | 4/31 |
 | `session_03-2` | Left sideline | 3.0 | 7/10 | 5/10 |
-| **Total** | | | **73/88** | **35/88** |
+| **Total** | | | **72/88** | **35/88** |
 
 `outside_fit_hull` uses fitting samples only and supports comparison with the
 baseline. `outside_validation_hull` adds samples from passing check markings.
 The chart, dashboard and evaluation use the latter for dashed rings.
-Compared with the fixed-view results at commit `07cc190`, shots outside the
-fit hull increased from 64 to 73. Including the passing check samples leaves
-35 outside. A change in coverage alone cannot establish better location accuracy.
+Coverage describes where the calibration has supporting observations.
+It does not measure the accuracy of an individual shot location.
 
-All 88 shot IDs, timings and outcome labels were unchanged. The median position
-shift was 0.48% of the sketch width. In [session 03](evaluation/results/session_03/handdrawn_comparison.png),
-shots 16, 17 and 31 moved from outside to inside the drawn three-point arc.
-The hand-drawn maps lack shot IDs, so these zone changes remain unverified.
+### Changes from the previous Mac results
+
+Compared with the published results at `f7ba4f2`, the six homographies,
+88 clip intervals and 88 release frames stayed the same. Rerunning pose
+estimation changed 19 shooting keyframes. The median position shift was
+0.016% of the sketch width and the largest was 2.12%.
+
+One outcome changed. For [shot 2 of session 02-2](evaluation/results/session_02-2/evaluation.json),
+the manual label is Miss. The normalized net motion score rose from 1.4595
+to 1.4790, crossing the unchanged 1.4605 threshold and changing the prediction
+to Make. This reduced the total correct count from 79 to 78. The two
+held-out recordings retained their previous 34 correct classifications.
 
 ### Technical references
 
@@ -336,9 +386,10 @@ The hand-drawn maps lack shot IDs, so these zone changes remain unverified.
   ground-point labels, including for shots inside the coverage hull.
 - Calibration quality and outcome classification are separate. The shot table
   can retain a Make/Miss result even when it cannot show a position.
-- Development sessions were used to select parameters. The held-out split
-  excludes those sessions. Earlier unlabeled outputs were inspected during
-  development, as recorded in the [Stage 1 report](stage1/STAGE1_RESULTS.md).
+- Development sessions were used to select parameters. The original split
+  designates both session 03 views as held out. Their results were reviewed
+  during cross-platform debugging and codec comparisons. Treat these scores
+  as regression measurements. An independent estimate needs new recordings.
 
 | Calibration status | Interpretation |
 |---|---|

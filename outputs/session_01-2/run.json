@@ -13,34 +13,34 @@
   "status": "completed",
   "configuration": {
     "reference_frame_id": 0,
-    "requested_device": "mps",
+    "requested_device": "auto",
     "classifier": "two_class_vote",
     "calibration": "automatic_court_geometry"
   },
   "stages": {
     "verify_models": {
       "status": "completed",
-      "elapsed_seconds": 1.0819595000357367
+      "elapsed_seconds": 1.2314537919592112
     },
     "track_and_detect_shots": {
       "status": "completed",
-      "elapsed_seconds": 330.1584319170215
+      "elapsed_seconds": 397.9397880829638
     },
     "calibrate_court": {
       "status": "completed",
-      "elapsed_seconds": 0.9325346670229919
+      "elapsed_seconds": 1.1183420839952305
     },
     "classify_shots": {
       "status": "completed",
-      "elapsed_seconds": 1.1187340420437977
+      "elapsed_seconds": 3.773957416997291
     },
     "export_results": {
       "status": "completed",
-      "elapsed_seconds": 0.006107374967541546
+      "elapsed_seconds": 0.006917165999766439
     },
     "render_video": {
       "status": "completed",
-      "elapsed_seconds": 82.78865733300336
+      "elapsed_seconds": 92.89091829204699
     }
   },
   "artifacts": {
@@ -78,5 +78,5 @@
     "fg_percent": 42.86,
     "position_not_drawable": 0
   },
-  "elapsed_seconds": 416.09152566699777
+  "elapsed_seconds": 496.9668196249986
 }

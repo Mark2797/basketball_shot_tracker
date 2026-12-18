@@ -13,34 +13,34 @@
   "status": "completed",
   "configuration": {
     "reference_frame_id": 0,
-    "requested_device": "mps",
+    "requested_device": "auto",
     "classifier": "two_class_vote",
     "calibration": "automatic_court_geometry"
   },
   "stages": {
     "verify_models": {
       "status": "completed",
-      "elapsed_seconds": 1.1062502500135452
+      "elapsed_seconds": 1.0542823339928873
     },
     "track_and_detect_shots": {
       "status": "completed",
-      "elapsed_seconds": 675.8032638750155
+      "elapsed_seconds": 682.2726249169791
     },
     "calibrate_court": {
       "status": "completed",
-      "elapsed_seconds": 0.8002040000283159
+      "elapsed_seconds": 0.7822102920035832
     },
     "classify_shots": {
       "status": "completed",
-      "elapsed_seconds": 2.302199333033059
+      "elapsed_seconds": 4.890886874985881
     },
     "export_results": {
       "status": "completed",
-      "elapsed_seconds": 0.009172042016871274
+      "elapsed_seconds": 0.0064500829903408885
     },
     "render_video": {
       "status": "completed",
-      "elapsed_seconds": 157.02761054196162
+      "elapsed_seconds": 157.98403608298395
     }
   },
   "artifacts": {
@@ -70,13 +70,13 @@
   "device": "mps",
   "calibration_status": "automatic_court_check_passed",
   "summary": {
-    "make": 8,
-    "miss": 4,
+    "make": 9,
+    "miss": 3,
     "unknown": 0,
     "attempts": 12,
     "invalid": 0,
-    "fg_percent": 66.67,
+    "fg_percent": 75.0,
     "position_not_drawable": 0
   },
-  "elapsed_seconds": 837.0533305830322
+  "elapsed_seconds": 846.9944622499752
 }

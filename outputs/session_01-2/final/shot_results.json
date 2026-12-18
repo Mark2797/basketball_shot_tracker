@@ -44,11 +44,11 @@
       "session": "session_01-2",
       "calibration_status": "automatic_court_check_passed",
       "source_time_s": 1.9352666666666667,
-      "image_x": 130.4576530456543,
+      "image_x": 130.02285766601562,
       "image_y": 434.8014221191406,
       "release_frame": 63,
-      "court_x_relative": -0.2916584181501258,
-      "court_y_relative": 0.3841426998570384,
+      "court_x_relative": -0.29176532050060233,
+      "court_y_relative": 0.3843364867394474,
       "outside_fit_hull": true,
       "outside_validation_hull": true,
       "outside_template_canvas": false,
@@ -61,7 +61,7 @@
         "evidence": [
           "through the hoop (above -> below within the hoop's width): yes",
           "hoop box changed after rim contact: yes (change 0.28, threshold 0.139)",
-          "net motion: yes (session-normalized 1.55, threshold 1.46)",
+          "net motion: yes (session-normalized 1.53, threshold 1.46)",
           "3 of 3 checks say make"
         ]
       }
@@ -89,11 +89,11 @@
       "session": "session_01-2",
       "calibration_status": "automatic_court_check_passed",
       "source_time_s": 8.141466666666666,
-      "image_x": 333.72254943847656,
+      "image_x": 333.11014556884766,
       "image_y": 472.2871398925781,
       "release_frame": 251,
-      "court_x_relative": -0.12755991823480417,
-      "court_y_relative": 0.3618202478715643,
+      "court_x_relative": -0.12771866280411195,
+      "court_y_relative": 0.3620728121097254,
       "outside_fit_hull": true,
       "outside_validation_hull": false,
       "outside_template_canvas": false,
@@ -106,7 +106,7 @@
         "evidence": [
           "through the hoop (above -> below within the hoop's width): no",
           "hoop box changed after rim contact: no (change 0.02, threshold 0.139)",
-          "net motion: no (session-normalized 0.45, threshold 1.46)",
+          "net motion: no (session-normalized 0.47, threshold 1.46)",
           "0 of 3 checks say make"
         ]
       }
@@ -122,10 +122,10 @@
         "source_timestamp": 13.246566666666666
       },
       "keyframe": {
-        "clip_frame_id": 51,
-        "clip_timestamp": 1.7017,
-        "source_frame_id": 385,
-        "source_timestamp": 12.846166666666667
+        "clip_frame_id": 50,
+        "clip_timestamp": 1.668333,
+        "source_frame_id": 384,
+        "source_timestamp": 12.8128
       },
       "point_method": "ankle_x_bbox_y",
       "localization_status": "estimated",
@@ -133,12 +133,12 @@
       "last_source_timestamp": 16.082733333333334,
       "session": "session_01-2",
       "calibration_status": "automatic_court_check_passed",
-      "source_time_s": 12.846166666666667,
-      "image_x": 908.3648223876953,
-      "image_y": 562.0448608398438,
+      "source_time_s": 12.8128,
+      "image_x": 907.3999824523926,
+      "image_y": 561.745849609375,
       "release_frame": 397,
-      "court_x_relative": 0.1949246834739419,
-      "court_y_relative": 0.2899716723473403,
+      "court_x_relative": 0.19427959401812978,
+      "court_y_relative": 0.2898310945055494,
       "outside_fit_hull": true,
       "outside_validation_hull": true,
       "outside_template_canvas": false,
@@ -179,11 +179,11 @@
       "session": "session_01-2",
       "calibration_status": "automatic_court_check_passed",
       "source_time_s": 23.023,
-      "image_x": 73.14836883544922,
+      "image_x": 70.2963752746582,
       "image_y": 537.3270874023438,
       "release_frame": 690,
-      "court_x_relative": -0.04799909854278617,
-      "court_y_relative": 0.5323111358590551,
+      "court_x_relative": -0.04861550966197165,
+      "court_y_relative": 0.5331531711815233,
       "outside_fit_hull": true,
       "outside_validation_hull": true,
       "outside_template_canvas": false,
@@ -196,7 +196,7 @@
         "evidence": [
           "through the hoop (above -> below within the hoop's width): no",
           "hoop box changed after rim contact: no (change 0.04, threshold 0.139)",
-          "net motion: no (session-normalized 0.14, threshold 1.46)",
+          "net motion: no (session-normalized 0.15, threshold 1.46)",
           "0 of 3 checks say make"
         ]
       }
@@ -224,11 +224,11 @@
       "session": "session_01-2",
       "calibration_status": "automatic_court_check_passed",
       "source_time_s": 36.26956666666667,
-      "image_x": 942.4578475952148,
+      "image_x": 942.8136024475098,
       "image_y": 490.137451171875,
       "release_frame": 1092,
-      "court_x_relative": 0.09118251829236265,
-      "court_y_relative": 0.12521855919010133,
+      "court_x_relative": 0.09129873417187519,
+      "court_y_relative": 0.1250425298803567,
       "outside_fit_hull": false,
       "outside_validation_hull": false,
       "outside_template_canvas": false,
@@ -241,7 +241,7 @@
         "evidence": [
           "through the hoop (above -> below within the hoop's width): yes",
           "hoop box changed after rim contact: yes (change 0.26, threshold 0.139)",
-          "net motion: yes (session-normalized 1.62, threshold 1.46)",
+          "net motion: yes (session-normalized 1.76, threshold 1.46)",
           "3 of 3 checks say make"
         ]
       }
@@ -269,11 +269,11 @@
       "session": "session_01-2",
       "calibration_status": "automatic_court_check_passed",
       "source_time_s": 43.209833333333336,
-      "image_x": 383.72893142700195,
+      "image_x": 383.64531326293945,
       "image_y": 478.1180419921875,
       "release_frame": 1307,
-      "court_x_relative": -0.09970149055603264,
-      "court_y_relative": 0.3511590350094533,
+      "court_x_relative": -0.09972344841065017,
+      "court_y_relative": 0.3511933875978006,
       "outside_fit_hull": false,
       "outside_validation_hull": false,
       "outside_template_canvas": false,
@@ -286,7 +286,7 @@
         "evidence": [
           "through the hoop (above -> below within the hoop's width): yes",
           "hoop box changed after rim contact: yes (change 0.17, threshold 0.139)",
-          "net motion: yes (session-normalized 1.64, threshold 1.46)",
+          "net motion: yes (session-normalized 1.67, threshold 1.46)",
           "3 of 3 checks say make"
         ]
       }
@@ -314,11 +314,11 @@
       "session": "session_01-2",
       "calibration_status": "automatic_court_check_passed",
       "source_time_s": 51.017633333333336,
-      "image_x": 1344.5836334228516,
+      "image_x": 1346.1510696411133,
       "image_y": 565.0763549804688,
       "release_frame": 1535,
-      "court_x_relative": 0.3280330575500164,
-      "court_y_relative": 0.12647024686942634,
+      "court_x_relative": 0.3285361489905852,
+      "court_y_relative": 0.12581498673118985,
       "outside_fit_hull": true,
       "outside_validation_hull": true,
       "outside_template_canvas": false,

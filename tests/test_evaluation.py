@@ -106,11 +106,14 @@ class EvaluationTests(TestCase):
         result = evaluate(subset, LOGS, self.root)
         overall = result["overall"]
         self.assertEqual([overall[k] for k in ("actual", "detected", "tp", "fp", "fn", "correct")],
-                         [88, 88, 87, 1, 1, 79])
+                         [88, 88, 87, 1, 1, 78])
         self.assertEqual(overall["confusion_matrix"],
-                         {"make": {"make": 40, "miss": 3}, "miss": {"make": 5, "miss": 39}})
+                         {"make": {"make": 40, "miss": 3}, "miss": {"make": 6, "miss": 38}})
         self.assertEqual(result["splits"]["held_out"]["classification_accuracy"], 34/40)
-        self.assertEqual(result["splits"]["development"]["classification_accuracy"], 45/47)
+        self.assertEqual(result["splits"]["development"]["classification_accuracy"], 44/47)
+        self.assertEqual(result["sessions"]["session_02-2"]["correct"], 10)
+        published = json.loads((ROOT / "evaluation/results/summary.json").read_bytes())
+        self.assertEqual(result, published)
         for name in result["sessions"]:
             if shutil.which("pdftoppm"):
                 with Image.open(self.root / name / "handdrawn_comparison.png") as sketch:
