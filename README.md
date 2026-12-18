@@ -7,7 +7,14 @@ estimated shooting position and Make/Miss decision.
 
 [Quick start](#quick-start) · [Directory structure](#directory-structure) · [Outputs](#outputs) · [Method](#method) · [Evaluation](#evaluation) · [Cross-platform verification](#cross-platform-verification) · [Results](#results) · [Limitations](#limitations) · [Repository guide](#repository-guide)
 
-## Current court calibration
+## Results at a glance
+
+Across six recordings, the tracker matched **87 of 88 annotated attempts**
+with one extra detection. It classified **78 of the 87 matches correctly
+(89.66%)**. Mac and Windows agreed on all 88 predicted outcomes.
+See the [per-session results](#results) and [cross-platform comparison](#cross-platform-verification).
+
+### Court calibration
 
 The tracker estimates a homography from the first frame of each recording.
 Keep the camera stationary and the court markings in view. The filename only
@@ -42,6 +49,7 @@ basketball_shot_tracker/
 │   ├── evaluate.py            # Compare predictions with manual labels
 │   ├── baseline.json          # Six-session regression baseline
 │   ├── results/               # Metrics and side-by-side comparisons
+│   ├── cross_platform/        # Mac and Windows timings and per-shot differences
 │   └── runs/                  # Optional custom evaluations (local only)
 ├── tests/                     # Unit and regression tests
 ├── stage1/                    # Original tracking research and notebooks
@@ -84,7 +92,7 @@ homographies.
 ### Windows with NVIDIA CUDA
 
 Use PowerShell with `uv` installed and an NVIDIA driver compatible with the
-PyTorch CUDA build. The two verified runs used an RTX 4070 SUPER, PyTorch
+PyTorch CUDA build. The six Windows runs used an RTX 4070 SUPER, PyTorch
 `2.15.0+cu132` and Torchvision `0.29.2+cu132`.
 
 ```powershell
@@ -93,12 +101,14 @@ uv pip install --python .venv\Scripts\python.exe --torch-backend=auto -r tracker
 .\.venv\Scripts\python.exe -c "import torch; print(torch.__version__); assert torch.cuda.is_available(); print(torch.cuda.get_device_name(0))"
 ```
 
-Reuse the environment for later runs. With the two recordings in `data\raw`,
-write results to a fresh `rerun` directory.
+With the original recordings in `data\raw`, run all six from the repository
+root. Choose a fresh output directory for each batch.
 
 ```powershell
-.\.venv\Scripts\python.exe tracker_pipeline\run.py --video data\raw\session_03.mp4 --output rerun --device cuda
-.\.venv\Scripts\python.exe tracker_pipeline\run.py --video data\raw\session_03-2.mp4 --output rerun --device cuda
+Get-ChildItem -Path .\data\raw -Filter 'session_*.mp4' -File | ForEach-Object {
+    .\.venv\Scripts\python.exe tracker_pipeline\run.py --video $_.FullName --output rerun --device cuda
+    if ($LASTEXITCODE -ne 0) { throw "Tracker failed on $($_.Name)" }
+}
 ```
 
 ### Standalone installation
@@ -282,28 +292,29 @@ python tests/compare_baseline.py outputs --non-spatial
 
 ## Cross-platform verification
 
-Two complete runs on each platform used identical input videos and model
-weights. The table covers only `session_03` and `session_03-2`. Times are
-wall-clock durations from the run logs, including dashboard rendering.
+We ran all six recordings on an Apple M5 Mac (MPS) and a Windows PC
+with an RTX 4070 SUPER (CUDA) using identical videos and model weights.
+Both systems passed all six court calibration checks and agreed on **88/88
+release frames and Make/Miss labels**. Both scored **98.86% detection F1**
+and **89.66% classification accuracy** against the manual logs.
 
-| Recording | Apple MPS | Windows RTX 4070 SUPER | Makes / attempts on both | Correct / matched on both |
-|---|---:|---:|---:|---:|
-| `session_03` | 33m 47s | 23m 43s | 17/31 | 26/30 |
-| `session_03-2` | 11m 01s | 7m 25s | 5/10 | 8/10 |
-| **Combined** | **44m 48s** | **31m 08s** | **22/41** | **34/40** |
+| Recording | Mac (MPS) | Windows (CUDA) | Speedup |
+|---|---:|---:|---:|
+| `session_01` | 17m 29s | 11m 18s | 1.55× |
+| `session_01-2` | 8m 17s | 5m 00s | 1.66× |
+| `session_02` | 17m 21s | 11m 31s | 1.51× |
+| `session_02-2` | 14m 07s | 9m 46s | 1.44× |
+| `session_03` | 33m 47s | 23m 43s | 1.42× |
+| `session_03-2` | 11m 01s | 7m 25s | 1.48× |
+| **Total** | **102m 02s** | **68m 44s** | **1.48×** |
 
-Windows took 30.5% less time overall (1.44× speedup). Stage 1 took 18m 07s
-on CUDA and 35m 58s on MPS. Dashboard rendering took 12m 32s on Windows
-and 8m 31s on Mac. These timings describe the two tested systems.
+Windows took **32.6% less time** across the six runs, including dashboard
+rendering. Stage 1 ran 2.04× faster on Windows, while the Mac rendered the
+dashboards 1.40× faster. These measurements describe the two tested systems.
 
-Both first-frame images and all 41 retained clips had identical SHA-256
-hashes across platforms. Calibration passed with the same P90 errors to
-one decimal place (1.5 and 3.0 pixels). All release frames, Make/Miss
-labels and coverage flags agreed. For shot 3 of `session_03-2`, the shooting
-keyframe was 495 on Mac and 496 on Windows. The largest projected position
-difference was 0.204% of the sketch width. The strict Mac baseline detects
-such differences, including changes to chart bytes. For cross-platform
-comparisons, review the per-shot values alongside the evaluation metrics.
+One clip ended two frames later on Windows, and three shooting keyframes
+differed by one frame. See the [verification report](evaluation/cross_platform/README.md)
+for the affected shots, position differences and timings by stage.
 
 ## Results
 
@@ -353,19 +364,6 @@ baseline. `outside_validation_hull` adds samples from passing check markings.
 The chart, dashboard and evaluation use the latter for dashed rings.
 Coverage describes where the calibration has supporting observations.
 It does not measure the accuracy of an individual shot location.
-
-### Changes from the previous Mac results
-
-Compared with the published results at `f7ba4f2`, the six homographies,
-88 clip intervals and 88 release frames stayed the same. Rerunning pose
-estimation changed 19 shooting keyframes. The median position shift was
-0.016% of the sketch width and the largest was 2.12%.
-
-One outcome changed. For [shot 2 of session 02-2](evaluation/results/session_02-2/evaluation.json),
-the manual label is Miss. The normalized net motion score rose from 1.4595
-to 1.4790, crossing the unchanged 1.4605 threshold and changing the prediction
-to Make. This reduced the total correct count from 79 to 78. The two
-held-out recordings retained their previous 34 correct classifications.
 
 ### Technical references
 
