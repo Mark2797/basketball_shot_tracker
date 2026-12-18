@@ -11,7 +11,11 @@ import math
 from pathlib import Path
 import tempfile
 
+from .video_processor import CONVERSION_FLAGS, VideoProcessor
 
+
+# x264 auto-selects thread counts from host hardware, affecting rate control.
+ENCODER_THREADS = 4
 TIME_BASE = Fraction(1, 1_000_000)
 TIMESTAMP_TOLERANCE = 2e-6  # allow source/MP4 time-base rounding
 
@@ -71,7 +75,7 @@ def plan_clips(tracked, shot_candidates):
 
 
 class _ClipWriter:
-    """Own a single output container; encode explicitly timed BGR frames."""
+    """Own a single output container and encode independently timed YUV frames."""
     def __init__(self, path, width, height, rate, crf, preset):
         import av
         self.path = path
@@ -87,7 +91,9 @@ class _ClipWriter:
             self.stream.time_base = TIME_BASE
             self.stream.codec_context.time_base = TIME_BASE
             self.stream.codec_context.max_b_frames = 0
-            self.stream.options = {'crf': str(crf), 'preset': preset}
+            self.stream.codec_context.thread_count = ENCODER_THREADS
+            self.stream.options = {'crf': str(crf), 'preset': preset,
+                                   'x264-params': 'cpu-independent=1'}
             self.records = []
             self.last_pts = None
         except BaseException:
@@ -103,7 +109,16 @@ class _ClipWriter:
         # silently drop, duplicate, or retime coincident timestamps.
         if self.last_pts is not None and pts <= self.last_pts:
             raise ValueError(f'Clip has coincident timestamps at source frame {source["frame_id"]}')
-        frame = av.VideoFrame.from_ndarray(source['image'], format='bgr24')
+        # Preserve native YUV samples. Each overlapping clip needs its own
+        # frame with independent PTS and no inherited source picture type.
+        fmt = self.stream.pix_fmt
+        decoded = source['frame']
+        if not self.records and decoded.format.name == fmt:
+            # Native samples must keep their original matrix and range tags.
+            self.stream.codec_context.colorspace = decoded.colorspace
+            self.stream.codec_context.color_range = decoded.color_range
+        samples = decoded.to_ndarray(format=fmt, interpolation=CONVERSION_FLAGS)
+        frame = av.VideoFrame.from_ndarray(samples, format=fmt)
         frame.pts = pts
         frame.time_base = TIME_BASE
         for packet in self.stream.encode(frame):
@@ -160,18 +175,18 @@ def _validate_encoded_clip(path, records, width, height):
 class ShotExtractor:
     """Extract candidates in one sequential source decode, then verify outputs.
 
+    Default to lossless coding to preserve small changes in the net between
+    frames. This uses more intermediate disk space than lossy H.264.
     Output directory must not exist. A failed run leaves no published partial
     output. Returned paths are relative to that directory.
     """
-    def __init__(self, crf=18, preset='fast'):
+    def __init__(self, crf=0, preset='veryfast'):
         if not isinstance(crf, int) or not 0 <= crf <= 51:
             raise ValueError('CRF must be an integer in [0, 51]')
         self.crf = crf
         self.preset = preset
 
     def process_video(self, video_path, tracked, shot_candidates, output_dir):
-        from .video_processor import VideoProcessor
-
         processor = VideoProcessor(video_path)
         metadata = processor.get_metadata()
         if metadata != tracked['metadata']:
@@ -196,7 +211,7 @@ class ShotExtractor:
             root = Path(tmp) / 'result'
             (root / 'shots').mkdir(parents=True)
             try:
-                with closing(processor.frames()) as source_frames:
+                with closing(processor.frames(native=True)) as source_frames:
                     for source in source_frames:
                         i = source['frame_id']
                         if i != decoded or i >= len(frames):
@@ -239,7 +254,8 @@ class ShotExtractor:
                     if (bisect_left(actual_times, p['start']), bisect_left(actual_times, p['end'])) != (p['first'], p['stop']):
                         raise ValueError(f"Source timing changes candidate boundaries: {p['candidate_id']}")
                 result = dict(metadata=metadata, configuration=dict(codec='libx264', crf=self.crf,
-                    preset=self.preset, video_only=True, time_base=str(TIME_BASE),
+                    preset=self.preset, threads=ENCODER_THREADS, cpu_independent=True,
+                    video_only=True, time_base=str(TIME_BASE),
                     timestamp_tolerance_seconds=TIMESTAMP_TOLERANCE),
                     summary=dict(decoded_source_frames=decoded, candidates=len(plans),
                                  exported_clips=len(summaries),

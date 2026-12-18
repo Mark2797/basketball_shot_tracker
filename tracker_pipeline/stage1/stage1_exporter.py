@@ -53,6 +53,7 @@ def validate_image(path, meta):
     image = cv2.imread(str(path), cv2.IMREAD_COLOR)
     if image is None or image.shape != (meta['height'], meta['width'], 3):
         raise ValueError(f'Invalid image dimensions or PNG: {path}')
+    return image
 
 
 def reference_frame(video, tracked, frame_id, path):
@@ -70,7 +71,8 @@ def reference_frame(video, tracked, frame_id, path):
                     raise OSError(f'Cannot write reference PNG: {path}')
                 validate_image(path, tracked['metadata'])
                 return dict(path='reference_frame.png', source_frame_id=frame_id,
-                            source_timestamp=f['timestamp'])
+                            source_timestamp=f['timestamp'],
+                            bgr_sha256=hashlib.sha256(f['image'].tobytes()).hexdigest())
     raise ValueError('Reference frame was not decoded')
 
 
@@ -101,7 +103,9 @@ def validate_stage1_output(root):
         paths.add(rel)
         return p
     ref = manifest['reference_frame']
-    validate_image(asset(ref['path']), meta)
+    image = validate_image(asset(ref['path']), meta)
+    if 'bgr_sha256' in ref and hashlib.sha256(image).hexdigest() != ref['bgr_sha256']:
+        raise ValueError('Reference image pixels differ from decoded source')
     if (type(ref['source_frame_id']) is not int or ref['source_frame_id'] < 0 or
             not math.isfinite(ref['source_timestamp']) or ref['source_timestamp'] < 0):
         raise ValueError('Invalid reference frame identity')

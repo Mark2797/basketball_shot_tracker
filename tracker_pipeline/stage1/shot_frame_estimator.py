@@ -15,6 +15,7 @@ from time import perf_counter
 
 import numpy as np
 
+from .video_processor import bgr_image
 from .shot_extractor import load_json, save_json, TIMESTAMP_TOLERANCE
 
 # Frozen, previously evaluated parameters. The offset is used ONLY when no
@@ -339,7 +340,7 @@ def pose_inference(shot, model, device, metadata):
             if p is not None:
                 margin=CONFIG['crop_margin']*(p[3]-p[1]); x1=max(0,int(np.floor(p[0]-margin))); y1=max(0,int(np.floor(p[1]-margin))); x2=min(width,int(np.ceil(p[2]+margin))); y2=min(height,int(np.ceil(p[3]+margin)))
                 if x2>x1 and y2>y1:
-                    crop=f.to_ndarray(format='bgr24')[y1:y2,x1:x2]
+                    crop=bgr_image(f)[y1:y2,x1:x2]
                     result=model.predict(crop,imgsz=CONFIG['pose_imgsz'],conf=CONFIG['pose_conf'],device=device,verbose=False)[0]
                     if result.keypoints is not None and len(result.boxes):
                         boxes=result.boxes.xyxy.cpu().numpy()+np.array([x1,y1,x1,y1]); overlaps=[iou(p,b) for b in boxes]; j=int(np.argmax(overlaps))
@@ -445,7 +446,7 @@ def export_frames(shot, metadata, prediction, folder):
             count += 1
             names = [name for name, idx in wanted.items() if idx == i]
             if names:
-                image = f.to_ndarray(format='bgr24')
+                image = bgr_image(f)
                 for name in names:
                     if not cv2.imwrite(str(folder/name), image):
                         raise OSError(f'Could not write {folder/name}')

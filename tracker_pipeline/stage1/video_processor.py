@@ -10,6 +10,49 @@ import math
 from pathlib import Path
 
 import av
+from av.video.reformatter import Interpolation
+import cv2
+import numpy as np
+
+
+# Pin swscale rounding and interpolation across CPU architectures.
+CONVERSION_FLAGS = Interpolation.BILINEAR | Interpolation.ACCURATE_RND | Interpolation.BITEXACT
+
+
+def _channel_table(offset, coefficient):
+    # Coefficients are scaled by 2**13. Keep one fractional bit per term
+    # before summing, matching the original ARM conversion.
+    values = np.arange(256, dtype=np.int32) - offset
+    return ((values * coefficient) >> 12).astype(np.int16)
+
+
+_LUMA = _channel_table(16, 9539)
+# Limited-range YUV matrices, in B<-U, G<-U, G<-V, R<-V order.
+_BT709 = tuple(_channel_table(128, k) for k in (17305, -1747, -4366, 14686))
+_BT601 = tuple(_channel_table(128, k) for k in (16525, -3209, -6659, 13075))
+
+
+def bgr_image(frame):
+    """Keep 8-bit 4:2:0 conversion independent of swscale's SIMD dispatch."""
+    w, h = frame.width, frame.height
+    # FFmpeg matrix IDs: BT.709, unspecified (SD default), BT.470BG, SMPTE 170M.
+    if (frame.format.name == "yuv420p" and frame.color_range in (0, 1)
+            and frame.colorspace in (1, 2, 5, 6) and not (w % 2 or h % 2)):
+        ub, ug, vg, vr = _BT709 if frame.colorspace == 1 else _BT601
+        samples = frame.to_ndarray()
+        y = cv2.LUT(samples[:h], _LUMA)
+        u, v = samples[h:].reshape(2, h // 2, w // 2)
+
+        def combine(chroma):
+            full = cv2.resize(chroma, (w, h), interpolation=cv2.INTER_NEAREST)
+            # The exact 1/4 bias rounds half-integers up without ties.
+            return cv2.addWeighted(y, 0.5, full, 0.5, 0.25, dtype=cv2.CV_8U)
+
+        return cv2.merge([combine(cv2.LUT(u, ub)),
+                          combine(cv2.LUT(u, ug) + cv2.LUT(v, vg)),
+                          combine(cv2.LUT(v, vr))])
+
+    return frame.to_ndarray(format="bgr24", interpolation=CONVERSION_FLAGS)
 
 
 class VideoProcessor:
@@ -69,17 +112,19 @@ class VideoProcessor:
                 "codec": stream.codec_context.name
             }
 
-    def frames(self, start_time=0.0, end_time=None):
+    def frames(self, start_time=0.0, end_time=None, *, native=False):
         """Yield decoded frames in the half-open interval [start_time, end_time).
 
         Args:
             start_time (float): Inclusive start in source-relative seconds.
             end_time (float or None): Exclusive end in seconds; None reads
                 until the end of the stream.
+            native (bool): Return the decoded PyAV frame under "frame" instead
+                of converting it to a BGR "image" for inference.
 
         Yields:
             dict: Zero-based source frame_id, timestamp in seconds, and image
-                as a BGR24 NumPy array with shape (height, width, 3).
+                as a BGR24 NumPy array or the native frame.
 
         Raises:
             ValueError: If the interval is invalid or a decoded frame has no
@@ -136,8 +181,9 @@ class VideoProcessor:
                     break
 
                 # Convert only the frames that will actually be consumed.
-                yield {
-                    "frame_id": frame_id,
-                    "timestamp": timestamp,
-                    "image": frame.to_ndarray(format="bgr24")
-                }
+                record = {"frame_id": frame_id, "timestamp": timestamp}
+                if native:
+                    record["frame"] = frame
+                else:
+                    record["image"] = bgr_image(frame)
+                yield record
